@@ -1,0 +1,10 @@
+{
+  "include": ["src", "scripts", "tests"],
+  "exclude": ["data", "models", "results", "**/__pycache__"],
+  "extraPaths": ["src"],
+  "typeCheckingMode": "standard",
+  "reportMissingImports": "error",
+  "reportUnusedImport": "warning",
+  "reportUnusedVariable": "warning",
+  "pythonVersion": "3.10"
+}

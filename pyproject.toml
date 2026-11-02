@@ -1,0 +1,32 @@
+[project]
+name = "thesis"
+version = "0.1.0"
+description = "Attribution guided mixed precision quantization for DFER"
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+dev = ["ruff", "pyright", "pytest", "pre-commit"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 88
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "SIM", "C90", "D"]
+ignore = ["D100", "D104"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 8
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
