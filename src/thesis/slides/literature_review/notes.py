@@ -33,8 +33,9 @@ NOTES: dict[int, tuple[str, ...]] = {
         "Appendix Table 11: the class is read by mean pooling over the representative "
         "tokens. There is no CLS token.",
         "Public code, fine tuned checkpoints, MIT license (GitHub page).",
-        "Not in the paper: quantization, heat maps, CPU speed, per class recall (text "
-        "search of the PDF).",
+        "Not in the paper: quantization, heat maps, CPU speed (text search of the "
+        "PDF). Per class accuracy IS in the appendix, Tables 12 to 14. DFEW: Disgust "
+        "18.62, Fear 42.35. We add per class recall for the shrunk model.",
         "Newer model S4D (IEEE TAFFC 2025): fine tuned weights not confirmed.",
     ),
     4: (

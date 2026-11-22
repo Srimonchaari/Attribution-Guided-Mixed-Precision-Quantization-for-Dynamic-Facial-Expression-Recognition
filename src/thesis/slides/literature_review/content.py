@@ -92,7 +92,7 @@ SLIDES = (
             Row(DID, "Learned from over 1 million unlabeled face videos"),
             Row(DATA, "DFEW, FERV39k, MAFW"),
             Row(USE, "Its blocks are the parts we shrink"),
-            Row(MISSING, "CPU speed, per class scores"),
+            Row(MISSING, "CPU speed, quantization, heat maps"),
         ),
         "d1_fig1.png",
         "Table 5: DFEW UAR 63.41, WAR 74.43. About 85 million parameters.",

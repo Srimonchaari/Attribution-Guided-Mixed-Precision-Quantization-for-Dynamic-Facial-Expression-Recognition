@@ -25,7 +25,7 @@ AT_A_GLANCE = (
         "Learns from unlabeled face videos, then fine tunes",
         "DFEW, FERV39k, MAFW",
         "DFEW UAR 63.41, WAR 74.43",
-        "No quantization, heat map, CPU time or per class recall",
+        "No quantization, heat map or CPU time",
     ),
     Glance(
         "DFEW [2]",

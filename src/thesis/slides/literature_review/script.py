@@ -144,8 +144,8 @@ SCRIPT: dict[int, tuple[Chunk, ...]] = {
         ),
         Chunk(
             "Not in paper",
-            "The paper gives no CPU speed and no score for each emotion. We will "
-            "measure those ourselves.",
+            "The paper has no CPU speed, no quantization and no heat maps. We will "
+            "measure the speed ourselves.",
             "[1] text search of the PDF",
         ),
         Chunk(
