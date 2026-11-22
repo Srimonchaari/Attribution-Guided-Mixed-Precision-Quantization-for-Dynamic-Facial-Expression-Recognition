@@ -5,6 +5,7 @@ from pathlib import Path
 
 from thesis.slides import visuals
 from thesis.slides.palette import load_palette
+from thesis.slides.plan import PLAN_ROWS
 from thesis.slides.render import html_to_pdf
 
 SLIDES = Path(__file__).resolve().parents[1] / "docs" / "slides"
@@ -13,15 +14,6 @@ TITLE = (
     "Attribution Guided Mixed Precision Quantization "
     "for Dynamic Facial Expression Recognition"
 )
-PLAN_ROWS = [
-    ("Setup: model, data, baseline", 1, 4, "main"),
-    ("Uniform quantization", 5, 7, "main"),
-    ("Component analysis", 8, 11, "main"),
-    ("Attribution guided mixed precision", 12, 15, "main"),
-    ("Evaluation and comparison", 16, 17, "main"),
-    ("Writing and defense", 8, 20, "light"),
-    ("Optional research paper", 18, 24, "optional"),
-]
 STEPS = [
     ("Model", "Start from an established DFER model", "1, 5"),
     ("Quantize", "Uniformly, then one component at a time", "3, 4"),

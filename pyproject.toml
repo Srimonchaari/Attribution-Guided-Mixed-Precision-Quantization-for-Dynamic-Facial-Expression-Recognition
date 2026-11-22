@@ -6,6 +6,7 @@ requires-python = ">=3.10"
 
 [project.optional-dependencies]
 dev = ["ruff", "pyright", "pytest", "pre-commit"]
+slides = ["python-pptx"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
