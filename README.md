@@ -94,13 +94,13 @@ To be updated as each paper is analysed in detail.
 
 | # | Problem addressed | How and which dataset | Architecture | Main results | Limitations |
 | --- | --- | --- | --- | --- | --- |
-| 1 | To be updated | To be updated | To be updated | To be updated | To be updated |
-| 2 | To be updated | To be updated | To be updated | To be updated | To be updated |
-| 3 | To be updated | To be updated | To be updated | To be updated | To be updated |
-| 4 | To be updated | To be updated | To be updated | To be updated | To be updated |
-| 5 | To be updated | To be updated | To be updated | To be updated | To be updated |
-| 6 | To be updated | To be updated | To be updated | To be updated | To be updated |
-| 7 | To be updated | To be updated | To be updated | To be updated | To be updated |
+| 1 | Recognize emotions in face videos with a strong pretrained model. | DFEW, FERV39k and MAFW, in the wild video clips. | CLIP image encoder, a small temporal transformer, and CLIP text prompts built from facial behaviour descriptions. | Best scores at the time. DFEW UAR 59.61 and WAR 71.25. | No model size or speed reported. Per class results only as confusion matrices in the appendix. |
+| 2 | Choosing a bit width per layer has an exponential number of options. | CIFAR 10 with ResNet20. ImageNet with Inception V3, ResNet50 and SqueezeNext. | No new network. Rank blocks by the top Hessian eigenvalue and give more bits to sharp blocks. | Inception V3 75.52 against 69.76 for direct rounding, at 12.04 times compression. | Needs fine tuning and about 20 backward passes per block. Image CNNs only. |
+| 3 | Large models are hard to run on small devices. How can quantization shrink them with little loss? | A review of quantization methods. It has no experiments and no dataset. | None. It covers uniform and non uniform, symmetric and asymmetric, QAT, PTQ and mixed precision. | A map of the field. Mixed precision methods fall into search based, model characteristic based and learning based groups. | No numbers to compare against. No attribution, no facial expressions. Lower bit widths can degrade accuracy. |
+| 4 | Plain post training quantization loses over 1 percent on vision transformers at 8 bit. | ImageNet with ViT, DeiT and Swin. 32 calibration images. | No new network. Twin uniform quantization and a Hessian guided scale search. | ViT S/224 at 8 bit loses 0.38 points, against 0.91 for base PTQ. | Weak at 4 bit. Image classification only. |
+| 5 | Facial emotion models are too big for edge devices. | FER2013, CK+ and JAFFE with ResNet 18, 34 and 50. | Prune filters by L1 norm, then 8 bit quantization aware training. | ResNet 18 goes from 44.59 MB to 2.60 MB. Accuracy goes from 70.18 to 66.02 percent. | Uniform precision. Images only. No per class results. |
+| 6 | HAWQ gives only a relative order, uses only the top eigenvalue and ignores activations. | ImageNet and COCO 2017. | No new network. Average Hessian trace per block and a Pareto step to pick the bits. | ResNet50 75.76 at 7.99 MB, against HAWQ 75.48 at 7.96 MB. | Gains over HAWQ under 0.4 points. CNNs only. Results use fine tuning. |
+| 7 | Deep CNNs are accurate but cannot explain their decisions. Which image regions made the model choose a class? | Gradients flow back to the last convolutional layer and are averaged into weights for the feature maps. Tested on ILSVRC 15, PASCAL VOC and COCO. | No new network. A recipe on top of a trained CNN such as VGG 16, AlexNet or GoogleNet. | Best top 1 localization error on VGG 16, 56.51 percent. Pointing game 70.58 against 60.30 percent for c MWP. | Coarse map. Explains the output layer only. CNNs and images only. Rank correlation with occlusion is 0.254. |
 
 ## Project structure
 
