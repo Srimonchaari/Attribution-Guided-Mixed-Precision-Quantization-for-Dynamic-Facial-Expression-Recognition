@@ -241,7 +241,7 @@
 <rect x="26" y="1108" width="38" height="22" rx="5" fill="#ffe14d" stroke="#b59000"/>
 <text x="45" y="1124" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">T6</text>
 <text x="74" y="1125" font-size="18" fill="#1f2328" text-anchor="start" font-weight="bold">The result so far</text>
-<text x="74" y="1146" font-size="14" fill="#59636e" text-anchor="start">DFEW fold 1, 2,341 test clips. Simulated, sizes calculated. CPU time is still open.</text>
+<text x="74" y="1146" font-size="14" fill="#59636e" text-anchor="start">DFEW fold 1, 2,341 test clips. Simulated, sizes calculated. CPU time: one Mac, one thread.</text>
 <rect x="74" y="1160" width="256" height="23" rx="0" fill="#e9edf2" stroke="#8c959f"/>
 <text x="202.0" y="1176" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">Model</text>
 <rect x="330" y="1160" width="120" height="23" rx="0" fill="#e9edf2" stroke="#8c959f"/>
@@ -251,7 +251,7 @@
 <rect x="570" y="1160" width="130" height="23" rx="0" fill="#e9edf2" stroke="#8c959f"/>
 <text x="635.0" y="1176" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">Size in MB</text>
 <rect x="700" y="1160" width="130" height="23" rx="0" fill="#e9edf2" stroke="#8c959f"/>
-<text x="765.0" y="1176" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">CPU time</text>
+<text x="765.0" y="1176" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">CPU time in ms</text>
 <rect x="74" y="1183" width="256" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
 <text x="202.0" y="1199" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">Full (T1)</text>
 <rect x="330" y="1183" width="120" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
@@ -261,7 +261,7 @@
 <rect x="570" y="1183" width="130" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
 <text x="635.0" y="1199" font-size="13" fill="#1f2328" text-anchor="middle">339.5</text>
 <rect x="700" y="1183" width="130" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
-<text x="765.0" y="1199" font-size="13" fill="#1f2328" text-anchor="middle">?</text>
+<text x="765.0" y="1199" font-size="13" fill="#1f2328" text-anchor="middle">229</text>
 <rect x="74" y="1206" width="256" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
 <text x="202.0" y="1222" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">Uniform 8 bit</text>
 <rect x="330" y="1206" width="120" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
@@ -271,7 +271,7 @@
 <rect x="570" y="1206" width="130" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
 <text x="635.0" y="1222" font-size="13" fill="#1f2328" text-anchor="middle">86.0</text>
 <rect x="700" y="1206" width="130" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
-<text x="765.0" y="1222" font-size="13" fill="#1f2328" text-anchor="middle">?</text>
+<text x="765.0" y="1222" font-size="13" fill="#1f2328" text-anchor="middle">989</text>
 <rect x="74" y="1229" width="256" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
 <text x="202.0" y="1245" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">Uniform 4 bit</text>
 <rect x="330" y="1229" width="120" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
@@ -281,7 +281,7 @@
 <rect x="570" y="1229" width="130" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
 <text x="635.0" y="1245" font-size="13" fill="#1f2328" text-anchor="middle">44.1</text>
 <rect x="700" y="1229" width="130" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
-<text x="765.0" y="1245" font-size="13" fill="#1f2328" text-anchor="middle">?</text>
+<text x="765.0" y="1245" font-size="13" fill="#1f2328" text-anchor="middle">1272</text>
 <rect x="74" y="1252" width="256" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
 <text x="202.0" y="1268" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">Uniform 3 bit</text>
 <rect x="330" y="1252" width="120" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
@@ -291,7 +291,7 @@
 <rect x="570" y="1252" width="130" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
 <text x="635.0" y="1268" font-size="13" fill="#1f2328" text-anchor="middle">33.6</text>
 <rect x="700" y="1252" width="130" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
-<text x="765.0" y="1268" font-size="13" fill="#1f2328" text-anchor="middle">?</text>
+<text x="765.0" y="1268" font-size="13" fill="#1f2328" text-anchor="middle">1576</text>
 <rect x="74" y="1275" width="256" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
 <text x="202.0" y="1291" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">Chosen by score drop</text>
 <rect x="330" y="1275" width="120" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
@@ -301,7 +301,7 @@
 <rect x="570" y="1275" width="130" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
 <text x="635.0" y="1291" font-size="13" fill="#1f2328" text-anchor="middle">36.2</text>
 <rect x="700" y="1275" width="130" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
-<text x="765.0" y="1291" font-size="13" fill="#1f2328" text-anchor="middle">?</text>
+<text x="765.0" y="1291" font-size="13" fill="#1f2328" text-anchor="middle">1500</text>
 <rect x="74" y="1298" width="256" height="23" rx="0" fill="#eaf2ff" stroke="#8c959f"/>
 <text x="202.0" y="1314" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">Chosen by heatmap (ours)</text>
 <rect x="330" y="1298" width="120" height="23" rx="0" fill="#eaf2ff" stroke="#8c959f"/>
@@ -311,7 +311,7 @@
 <rect x="570" y="1298" width="130" height="23" rx="0" fill="#eaf2ff" stroke="#8c959f"/>
 <text x="635.0" y="1314" font-size="13" fill="#1f2328" text-anchor="middle">36.2</text>
 <rect x="700" y="1298" width="130" height="23" rx="0" fill="#eaf2ff" stroke="#8c959f"/>
-<text x="765.0" y="1314" font-size="13" fill="#1f2328" text-anchor="middle">?</text>
+<text x="765.0" y="1314" font-size="13" fill="#1f2328" text-anchor="middle">1499</text>
 <rect x="12" y="1340" width="856" height="30" rx="8" fill="#fff8c5" stroke="#b59000"/>
 <rect x="20" y="1344" width="38" height="22" rx="5" fill="#ffe14d" stroke="#b59000"/>
 <text x="39" y="1360" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">T7</text>

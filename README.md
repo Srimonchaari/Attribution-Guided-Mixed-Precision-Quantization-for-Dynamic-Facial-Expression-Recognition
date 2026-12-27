@@ -16,7 +16,7 @@
 | 3 | Shrink selected blocks one at a time, compare heatmap change with sensitivity | T3 | Done for fold 1 |
 | 4 | Keep the important blocks precise | T4 | Done for fold 1 |
 | 5 | Compare the three small models at comparable budgets | T5 | First result for fold 1 |
-| 6 | Report scores, size and CPU latency, then write | T6 | Not started |
+| 6 | Report scores, size and CPU latency, then write | T6 | Started |
 
 T1 to T7 are the numbers in the picture. T7 (choose without test data) holds for steps 3 and 4.
 Step 1, full model on the 2,341 test clips of fold 1:
@@ -40,7 +40,22 @@ activations have 8 bit. The shrinking is simulated and the sizes are calculated.
 | 4 blocks at 4 bit, chosen by heatmap change | 36.2 MB | 72.32 | 59.98 |
 | 4 blocks at 4 bit, chosen by score drop | 36.2 MB | 73.09 | 60.80 |
 
-One fold only. Here the choice by score drop is slightly better. CPU latency is not measured yet.
+One fold only. Here the choice by score drop is slightly better.
+
+CPU time and size of really shrunk models (Apple M5, one thread, one clip, median of 12 rounds):
+
+| Model | Real size | CPU time |
+| --- | --- | --- |
+| Full model | 339.5 MB | 229 ms |
+| All blocks 8 bit | 89.0 MB | 989 ms |
+| All blocks 4 bit | 47.0 MB | 1272 ms |
+| All blocks 3 bit | 36.5 MB | 1576 ms |
+| 4 blocks at 4 bit, chosen by heatmap change | 39.2 MB | 1499 ms |
+| 4 blocks at 4 bit, chosen by score drop | 39.2 MB | 1500 ms |
+
+The small models need much less memory but are slower here. This is one computer and one tool
+([torchao](https://github.com/pytorch/ao) 0.18.0, built from source for its ARM parts). The first layer stays at 32 bit in this test.
+
 The recall for each emotion is in [results/step5_test.json](results/step5_test.json).
 
 ![Size and UAR of the small models on the test clips](thesis/graph_size_and_score.svg)

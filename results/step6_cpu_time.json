@@ -1,0 +1,57 @@
+{
+  "tool": "torchao 0.18.0+git5f2baf9, torch 2.16.0",
+  "machine": "Darwin arm64",
+  "threads": 1,
+  "rounds": 12,
+  "check_clips": 14,
+  "seed": 0,
+  "first_layer_bits": 32,
+  "models": {
+    "full": {
+      "real_size_mb": 339.5,
+      "ms_per_clip_median": 228.9,
+      "ms_per_clip_lowest": 227.7,
+      "ms_per_clip_highest": 233.9
+    },
+    "all_8_bit": {
+      "real_size_mb": 89.0,
+      "ms_per_clip_median": 988.6,
+      "ms_per_clip_lowest": 985.5,
+      "ms_per_clip_highest": 996.9,
+      "same_answer": 13,
+      "largest_chance_difference": 0.019
+    },
+    "all_4_bit": {
+      "real_size_mb": 47.0,
+      "ms_per_clip_median": 1271.8,
+      "ms_per_clip_lowest": 1270.3,
+      "ms_per_clip_highest": 1281.1,
+      "same_answer": 13,
+      "largest_chance_difference": 0.024
+    },
+    "all_3_bit": {
+      "real_size_mb": 36.5,
+      "ms_per_clip_median": 1576.0,
+      "ms_per_clip_lowest": 1573.9,
+      "ms_per_clip_highest": 1595.9,
+      "same_answer": 14,
+      "largest_chance_difference": 0.032
+    },
+    "heatmap_way": {
+      "real_size_mb": 39.2,
+      "ms_per_clip_median": 1499.0,
+      "ms_per_clip_lowest": 1498.4,
+      "ms_per_clip_highest": 1509.5,
+      "same_answer": 14,
+      "largest_chance_difference": 0.025
+    },
+    "score_drop_way": {
+      "real_size_mb": 39.2,
+      "ms_per_clip_median": 1499.6,
+      "ms_per_clip_lowest": 1497.9,
+      "ms_per_clip_highest": 1507.6,
+      "same_answer": 14,
+      "largest_chance_difference": 0.024
+    }
+  }
+}
