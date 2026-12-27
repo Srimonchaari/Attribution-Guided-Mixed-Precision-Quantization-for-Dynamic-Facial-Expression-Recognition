@@ -12,6 +12,12 @@ Can a change in the heatmap show which parts of an emotion recognition model nee
 * Mixed precision: some parts keep more bits than others.
 * Heatmap (Grad CAM): a picture of where the model looked.
 
+## Overview
+
+![Model and method](thesis/architecture.svg)
+
+Editable file: [thesis/architecture.drawio](thesis/architecture.drawio). 8 bit is a proposed setting.
+
 ## Steps
 
 1. Run a published model and match its score.

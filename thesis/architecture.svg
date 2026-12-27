@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="860" viewBox="0 0 1200 860" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="1200" height="860" fill="#ffffff"/>
+<text x="60" y="50" font-size="18" font-weight="bold">The model (we do not train it)</text>
+<text x="60" y="240" font-size="18" font-weight="bold">The method (blocks are chosen on validation clips, scores reported on test clips)</text>
+<line x1="310" y1="130.0" x2="400" y2="130.0" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="800" y1="130.0" x2="890" y2="130.0" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="360" y1="320.0" x2="450" y2="320.0" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="750" y1="320.0" x2="840" y2="320.0" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="990.0" y1="360" x2="410.0" y2="440" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="990.0" y1="360" x2="790.0" y2="440" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="410.0" y1="520" x2="600.0" y2="570" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="790.0" y1="520" x2="600.0" y2="570" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="320.0" y1="520" x2="270.0" y2="680" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="880.0" y1="520" x2="930.0" y2="680" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="270.0" y1="750" x2="600.0" y2="780" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="930.0" y1="750" x2="600.0" y2="780" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="60" y="90" width="250" height="80" rx="12" fill="#f5f5f5" stroke="#666666" stroke-width="1.5"/>
+<text x="185.0" y="126.0" font-size="17" font-weight="bold" text-anchor="middle">Face video (DFEW)</text>
+<text x="185.0" y="150.0" font-size="14" text-anchor="middle">16 frames, 160 x 160</text>
+<rect x="400" y="90" width="400" height="80" rx="12" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.5"/>
+<text x="600.0" y="126.0" font-size="17" font-weight="bold" text-anchor="middle">MAE DFER</text>
+<text x="600.0" y="150.0" font-size="14" text-anchor="middle">video Transformer, 16 LGI Former blocks</text>
+<rect x="890" y="90" width="250" height="80" rx="12" fill="#f5f5f5" stroke="#666666" stroke-width="1.5"/>
+<text x="1015.0" y="126.0" font-size="17" font-weight="bold" text-anchor="middle">7 emotions</text>
+<text x="1015.0" y="150.0" font-size="14" text-anchor="middle">happy, sad, neutral, angry ...</text>
+<rect x="60" y="280" width="300" height="80" rx="12" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.5"/>
+<text x="210.0" y="316.0" font-size="17" font-weight="bold" text-anchor="middle">1. Full precision</text>
+<text x="210.0" y="340.0" font-size="14" text-anchor="middle">baseline score and heatmaps</text>
+<rect x="450" y="280" width="300" height="80" rx="12" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.5"/>
+<text x="600.0" y="316.0" font-size="17" font-weight="bold" text-anchor="middle">2. Shrink everything</text>
+<text x="600.0" y="340.0" font-size="14" text-anchor="middle">uniform 8 bit</text>
+<rect x="840" y="280" width="300" height="80" rx="12" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.5"/>
+<text x="990.0" y="316.0" font-size="17" font-weight="bold" text-anchor="middle">3. Shrink one block</text>
+<text x="990.0" y="340.0" font-size="14" text-anchor="middle">one at a time</text>
+<rect x="260" y="440" width="300" height="80" rx="12" fill="#fff2cc" stroke="#d6b656" stroke-width="1.5"/>
+<text x="410.0" y="476.0" font-size="17" font-weight="bold" text-anchor="middle">Accuracy drop</text>
+<text x="410.0" y="500.0" font-size="14" text-anchor="middle">sensitivity</text>
+<rect x="640" y="440" width="300" height="80" rx="12" fill="#fff2cc" stroke="#d6b656" stroke-width="1.5"/>
+<text x="790.0" y="476.0" font-size="17" font-weight="bold" text-anchor="middle">Heatmap change</text>
+<text x="790.0" y="500.0" font-size="14" text-anchor="middle">Grad CAM, before and after</text>
+<rect x="450" y="570" width="300" height="60" rx="12" fill="#f5f5f5" stroke="#666666" stroke-width="1.5"/>
+<text x="600.0" y="606.0" font-size="17" font-weight="bold" text-anchor="middle">Do the two agree?</text>
+<rect x="120" y="680" width="300" height="70" rx="12" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/>
+<text x="270.0" y="711.0" font-size="17" font-weight="bold" text-anchor="middle">Sensitivity guided mix</text>
+<text x="270.0" y="735.0" font-size="14" text-anchor="middle">keeps blocks with large drop</text>
+<rect x="780" y="680" width="300" height="70" rx="12" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/>
+<text x="930.0" y="711.0" font-size="17" font-weight="bold" text-anchor="middle">Attribution guided mix</text>
+<text x="930.0" y="735.0" font-size="14" text-anchor="middle">keeps blocks with large change</text>
+<rect x="300" y="780" width="600" height="66" rx="12" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/>
+<text x="600.0" y="809.0" font-size="17" font-weight="bold" text-anchor="middle">Compare with uniform, same budget</text>
+<text x="600.0" y="833.0" font-size="14" text-anchor="middle">WAR, UAR, per class recall, size, CPU latency</text>
+</svg>
