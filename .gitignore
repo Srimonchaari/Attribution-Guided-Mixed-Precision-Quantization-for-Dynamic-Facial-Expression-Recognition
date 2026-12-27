@@ -13,7 +13,6 @@ models/*
 !.gitkeep
 
 # Private: not ours to publish, or working notes.
-CLAUDE.md
 task_sheet.pdf
 notes/
 archive/private/
