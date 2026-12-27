@@ -4,7 +4,7 @@
 
 **In one line:** make a face emotion video model smaller, and test if heatmaps can show which parts must stay precise.
 
-![The idea in three steps](thesis/architecture.svg)
+![How the thesis works, steps T1 to T7](thesis/method_steps.svg)
 
 ## Where we are
 
