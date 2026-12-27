@@ -1,53 +1,76 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="860" viewBox="0 0 1200 860" font-family="Helvetica, Arial, sans-serif">
-<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
-<rect width="1200" height="860" fill="#ffffff"/>
-<text x="60" y="50" font-size="18" font-weight="bold">The model (we do not train it)</text>
-<text x="60" y="240" font-size="18" font-weight="bold">The method (blocks are chosen on validation clips, scores reported on test clips)</text>
-<line x1="310" y1="130.0" x2="400" y2="130.0" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="800" y1="130.0" x2="890" y2="130.0" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="360" y1="320.0" x2="450" y2="320.0" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="750" y1="320.0" x2="840" y2="320.0" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="990.0" y1="360" x2="410.0" y2="440" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="990.0" y1="360" x2="790.0" y2="440" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="410.0" y1="520" x2="600.0" y2="570" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="790.0" y1="520" x2="600.0" y2="570" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="320.0" y1="520" x2="270.0" y2="680" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="880.0" y1="520" x2="930.0" y2="680" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="270.0" y1="750" x2="600.0" y2="780" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<line x1="930.0" y1="750" x2="600.0" y2="780" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
-<rect x="60" y="90" width="250" height="80" rx="12" fill="#f5f5f5" stroke="#666666" stroke-width="1.5"/>
-<text x="185.0" y="126.0" font-size="17" font-weight="bold" text-anchor="middle">Face video (DFEW)</text>
-<text x="185.0" y="150.0" font-size="14" text-anchor="middle">16 frames, 160 x 160</text>
-<rect x="400" y="90" width="400" height="80" rx="12" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.5"/>
-<text x="600.0" y="126.0" font-size="17" font-weight="bold" text-anchor="middle">MAE DFER</text>
-<text x="600.0" y="150.0" font-size="14" text-anchor="middle">video Transformer, 16 LGI Former blocks</text>
-<rect x="890" y="90" width="250" height="80" rx="12" fill="#f5f5f5" stroke="#666666" stroke-width="1.5"/>
-<text x="1015.0" y="126.0" font-size="17" font-weight="bold" text-anchor="middle">7 emotions</text>
-<text x="1015.0" y="150.0" font-size="14" text-anchor="middle">happy, sad, neutral, angry ...</text>
-<rect x="60" y="280" width="300" height="80" rx="12" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.5"/>
-<text x="210.0" y="316.0" font-size="17" font-weight="bold" text-anchor="middle">1. Full precision</text>
-<text x="210.0" y="340.0" font-size="14" text-anchor="middle">baseline score and heatmaps</text>
-<rect x="450" y="280" width="300" height="80" rx="12" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.5"/>
-<text x="600.0" y="316.0" font-size="17" font-weight="bold" text-anchor="middle">2. Shrink everything</text>
-<text x="600.0" y="340.0" font-size="14" text-anchor="middle">uniform 8 bit</text>
-<rect x="840" y="280" width="300" height="80" rx="12" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.5"/>
-<text x="990.0" y="316.0" font-size="17" font-weight="bold" text-anchor="middle">3. Shrink one block</text>
-<text x="990.0" y="340.0" font-size="14" text-anchor="middle">one at a time</text>
-<rect x="260" y="440" width="300" height="80" rx="12" fill="#fff2cc" stroke="#d6b656" stroke-width="1.5"/>
-<text x="410.0" y="476.0" font-size="17" font-weight="bold" text-anchor="middle">Accuracy drop</text>
-<text x="410.0" y="500.0" font-size="14" text-anchor="middle">sensitivity</text>
-<rect x="640" y="440" width="300" height="80" rx="12" fill="#fff2cc" stroke="#d6b656" stroke-width="1.5"/>
-<text x="790.0" y="476.0" font-size="17" font-weight="bold" text-anchor="middle">Heatmap change</text>
-<text x="790.0" y="500.0" font-size="14" text-anchor="middle">Grad CAM, before and after</text>
-<rect x="450" y="570" width="300" height="60" rx="12" fill="#f5f5f5" stroke="#666666" stroke-width="1.5"/>
-<text x="600.0" y="606.0" font-size="17" font-weight="bold" text-anchor="middle">Do the two agree?</text>
-<rect x="120" y="680" width="300" height="70" rx="12" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/>
-<text x="270.0" y="711.0" font-size="17" font-weight="bold" text-anchor="middle">Sensitivity guided mix</text>
-<text x="270.0" y="735.0" font-size="14" text-anchor="middle">keeps blocks with large drop</text>
-<rect x="780" y="680" width="300" height="70" rx="12" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/>
-<text x="930.0" y="711.0" font-size="17" font-weight="bold" text-anchor="middle">Attribution guided mix</text>
-<text x="930.0" y="735.0" font-size="14" text-anchor="middle">keeps blocks with large change</text>
-<rect x="300" y="780" width="600" height="66" rx="12" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/>
-<text x="600.0" y="809.0" font-size="17" font-weight="bold" text-anchor="middle">Compare with uniform, same budget</text>
-<text x="600.0" y="833.0" font-size="14" text-anchor="middle">WAR, UAR, per class recall, size, CPU latency</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1130" width="900" height="1130" font-family="Helvetica, Arial, sans-serif">
+<rect width="900" height="1130" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444444"/></marker></defs>
+<text x="30" y="35" font-size="18" font-weight="bold" text-anchor="start" fill="#1f1f1f">The model: video goes in, emotion comes out</text>
+<text x="30" y="190" font-size="18" font-weight="bold" text-anchor="start" fill="#1f1f1f">The method: 6 steps</text>
+<text x="450" y="875" font-size="14" text-anchor="middle" fill="#555555">Blocks are chosen with validation clips only.</text>
+<polyline points="260,100 335,100" fill="none" stroke="#444444" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="297" y="90" font-size="13" text-anchor="middle" fill="#444444">16 frames</text>
+<polyline points="565,100 640,100" fill="none" stroke="#444444" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="602" y="90" font-size="13" text-anchor="middle" fill="#444444">predicts</text>
+<polyline points="450,290 450,335" fill="none" stroke="#444444" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="460" y="317" font-size="13" text-anchor="start" fill="#444444">same clips</text>
+<polyline points="450,405 450,450" fill="none" stroke="#444444" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="460" y="432" font-size="13" text-anchor="start" fill="#444444">same clips</text>
+<polyline points="250,485 165,485 165,590" fill="none" stroke="#444444" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="175" y="545" font-size="13" text-anchor="start" fill="#444444">measure 1</text>
+<polyline points="650,485 735,485 735,590" fill="none" stroke="#444444" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="725" y="545" font-size="13" text-anchor="end" fill="#444444">measure 2</text>
+<polyline points="300,630 345,630" fill="none" stroke="#444444" stroke-width="1.8" marker-end="url(#a)" stroke-dasharray="6 5"/>
+<polyline points="600,630 555,630" fill="none" stroke="#444444" stroke-width="1.8" marker-end="url(#a)" stroke-dasharray="6 5"/>
+<polyline points="165,670 165,750" fill="none" stroke="#444444" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="175" y="715" font-size="13" text-anchor="start" fill="#444444">keep blocks with large drop</text>
+<polyline points="735,670 735,750" fill="none" stroke="#444444" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="725" y="715" font-size="13" text-anchor="end" fill="#444444">keep blocks with large change</text>
+<polyline points="165,830 165,940 200,940" fill="none" stroke="#444444" stroke-width="1.8" marker-end="url(#a)"/>
+<polyline points="735,830 735,940 700,940" fill="none" stroke="#444444" stroke-width="1.8" marker-end="url(#a)"/>
+<polyline points="450,980 450,1030" fill="none" stroke="#444444" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="460" y="1010" font-size="13" text-anchor="start" fill="#444444">final scores</text>
+<rect x="30" y="60" width="230" height="80" rx="8" fill="#f5f5f5" stroke="#666666" stroke-width="1.5"/>
+<text x="145.0" y="96.5" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f1f1f">Face video clip</text>
+<text x="145.0" y="115.5" font-size="13" text-anchor="middle" fill="#1f1f1f">from the DFEW dataset</text>
+<rect x="335" y="60" width="230" height="80" rx="8" fill="#dae8fc" stroke="#5b7db1" stroke-width="1.5"/>
+<text x="450.0" y="96.5" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f1f1f">MAE DFER model</text>
+<text x="450.0" y="115.5" font-size="13" text-anchor="middle" fill="#1f1f1f">16 blocks, not trained by us</text>
+<rect x="640" y="60" width="230" height="80" rx="8" fill="#f5f5f5" stroke="#666666" stroke-width="1.5"/>
+<text x="755.0" y="96.5" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f1f1f">1 of 7 emotions</text>
+<text x="755.0" y="115.5" font-size="13" text-anchor="middle" fill="#1f1f1f">for example: happy</text>
+<rect x="250" y="220" width="400" height="70" rx="8" fill="#dae8fc" stroke="#5b7db1" stroke-width="1.5"/>
+<text x="450.0" y="251.5" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f1f1f">Step 1: Full precision</text>
+<text x="450.0" y="270.5" font-size="13" text-anchor="middle" fill="#1f1f1f">save the score and the heatmaps</text>
+<rect x="250" y="335" width="400" height="70" rx="8" fill="#dae8fc" stroke="#5b7db1" stroke-width="1.5"/>
+<text x="450.0" y="366.5" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f1f1f">Step 2: Uniform quantization</text>
+<text x="450.0" y="385.5" font-size="13" text-anchor="middle" fill="#1f1f1f">all of the model in 8 bit</text>
+<rect x="250" y="450" width="400" height="70" rx="8" fill="#dae8fc" stroke="#5b7db1" stroke-width="1.5"/>
+<text x="450.0" y="481.5" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f1f1f">Step 3: Quantize one block only</text>
+<text x="450.0" y="500.5" font-size="13" text-anchor="middle" fill="#1f1f1f">repeat for each block</text>
+<rect x="30" y="590" width="270" height="80" rx="8" fill="#fff2cc" stroke="#c19b2e" stroke-width="1.5"/>
+<text x="165.0" y="618.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f1f1f">Accuracy drop</text>
+<text x="165.0" y="637.0" font-size="13" text-anchor="middle" fill="#1f1f1f">how much worse is the score?</text>
+<text x="165.0" y="654.0" font-size="13" text-anchor="middle" fill="#1f1f1f">this is the sensitivity</text>
+<rect x="345" y="595" width="210" height="70" rx="8" fill="#f5f5f5" stroke="#666666" stroke-width="1.5"/>
+<text x="450.0" y="626.5" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f1f1f">Do they agree?</text>
+<text x="450.0" y="645.5" font-size="13" text-anchor="middle" fill="#1f1f1f">compare the two</text>
+<rect x="600" y="590" width="270" height="80" rx="8" fill="#fff2cc" stroke="#c19b2e" stroke-width="1.5"/>
+<text x="735.0" y="618.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f1f1f">Heatmap change</text>
+<text x="735.0" y="637.0" font-size="13" text-anchor="middle" fill="#1f1f1f">how different is Grad CAM</text>
+<text x="735.0" y="654.0" font-size="13" text-anchor="middle" fill="#1f1f1f">from step 1?</text>
+<rect x="30" y="750" width="270" height="80" rx="8" fill="#d5e8d4" stroke="#5f9a4a" stroke-width="1.5"/>
+<text x="165.0" y="778.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f1f1f">Step 4: Other method</text>
+<text x="165.0" y="797.0" font-size="13" text-anchor="middle" fill="#1f1f1f">sensitivity guided</text>
+<text x="165.0" y="814.0" font-size="13" text-anchor="middle" fill="#1f1f1f">mixed precision</text>
+<rect x="600" y="750" width="270" height="80" rx="8" fill="#d5e8d4" stroke="#5f9a4a" stroke-width="1.5"/>
+<text x="735.0" y="778.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f1f1f">Step 4: Our method</text>
+<text x="735.0" y="797.0" font-size="13" text-anchor="middle" fill="#1f1f1f">attribution guided</text>
+<text x="735.0" y="814.0" font-size="13" text-anchor="middle" fill="#1f1f1f">mixed precision</text>
+<rect x="200" y="900" width="500" height="80" rx="8" fill="#d5e8d4" stroke="#5f9a4a" stroke-width="1.5"/>
+<text x="450.0" y="936.5" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f1f1f">Step 5: Compare at the same budget</text>
+<text x="450.0" y="955.5" font-size="13" text-anchor="middle" fill="#1f1f1f">uniform (step 2), sensitivity guided, attribution guided</text>
+<rect x="200" y="1030" width="500" height="70" rx="8" fill="#f5f5f5" stroke="#666666" stroke-width="1.5"/>
+<text x="450.0" y="1061.5" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f1f1f">Step 6: Report on test clips</text>
+<text x="450.0" y="1080.5" font-size="13" text-anchor="middle" fill="#1f1f1f">WAR, UAR, per class recall, model size, CPU latency</text>
+<rect x="30" y="1112" width="14" height="14" fill="#dae8fc" stroke="#5b7db1"/><text x="50" y="1124" font-size="13" text-anchor="start" fill="#1f1f1f">run the model</text>
+<rect x="230" y="1112" width="14" height="14" fill="#fff2cc" stroke="#c19b2e"/><text x="250" y="1124" font-size="13" text-anchor="start" fill="#1f1f1f">measure</text>
+<rect x="390" y="1112" width="14" height="14" fill="#d5e8d4" stroke="#5f9a4a"/><text x="410" y="1124" font-size="13" text-anchor="start" fill="#1f1f1f">build and compare</text>
+<line x1="590" y1="1119" x2="630" y2="1119" stroke="#444444" stroke-width="1.8" stroke-dasharray="6 5"/><text x="640" y="1124" font-size="13" text-anchor="start" fill="#1f1f1f">a check only</text>
 </svg>
