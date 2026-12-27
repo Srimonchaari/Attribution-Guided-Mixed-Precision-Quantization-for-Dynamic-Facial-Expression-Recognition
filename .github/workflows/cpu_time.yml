@@ -1,0 +1,60 @@
+# Measures the CPU time of the small models on GitHub's computers.
+# Random weights and a random clip: no DFEW data and no trained weights are used.
+name: CPU time
+
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/cpu_time.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: github_linux_arm, runner: ubuntu-24.04-arm }
+          - { name: github_mac_m1, runner: macos-15 }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    env:
+      OMP_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PyTorch and the packages
+        run: |
+          pip install torch==2.16.0 torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install timm einops numpy pillow setuptools wheel ninja cmake
+      - name: Get the model code of the authors
+        run: |
+          git clone -q https://github.com/sunlicai/MAE-DFER authors
+          git -C authors checkout -q 81fcf589bb584a7a255e47af0e802c12b25f9eba
+          mkdir -p models/mae_dfer
+          cp authors/modeling_finetune.py models/mae_dfer/
+      - name: Build torchao with its ARM parts
+        env:
+          BUILD_TORCHAO_EXPERIMENTAL: 1
+          TORCHAO_BUILD_CPU_AARCH64: 1
+          TORCHAO_ENABLE_ARM_NEON_DOT: 1
+        run: |
+          git clone -q --depth 1 -b v0.18.0 https://github.com/pytorch/ao ao_source
+          pip install --no-build-isolation --no-deps ./ao_source
+      - name: Measure
+        run: python -W ignore code/step6_cpu_time.py ${{ matrix.name }}
+      - name: Show the result
+        run: |
+          python - <<'PY'
+          import json
+          data = json.load(open("results/step6_cpu_time_${{ matrix.name }}.json"))
+          print("::notice title=${{ matrix.name }}::" + json.dumps(data))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: results/step6_cpu_time_${{ matrix.name }}.json

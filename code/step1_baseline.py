@@ -23,30 +23,36 @@ MEAN = torch.tensor([0.485, 0.456, 0.406]).view(3, 1, 1, 1)
 STD = torch.tensor([0.229, 0.224, 0.225]).view(3, 1, 1, 1)
 
 
-def load_model() -> torch.nn.Module:
-    """Build the authors' model and load the fold 1 weights safely."""
+def build_model(init_scale: float = 0.001) -> torch.nn.Module:
+    """Build the authors' model with random weights."""
     sys.path.insert(0, str(ROOT / "models/mae_dfer"))
     from modeling_finetune import (  # pyright: ignore[reportMissingImports]
         vit_base_dim512_no_depth_patch16_160,
     )
 
-    scalar = (np._core.multiarray.scalar, "numpy.core.multiarray.scalar")  # pyright: ignore
-    kinds = [np.dtype, type(np.dtype("f8")), type(np.dtype("i8"))]
-    torch.serialization.add_safe_globals([scalar, argparse.Namespace, *kinds])
-    saved = torch.load(WEIGHTS, map_location="cpu", weights_only=True)
     model = vit_base_dim512_no_depth_patch16_160(
         num_classes=7,
         all_frames=FRAMES,
         tubelet_size=2,
         depth=16,
         use_mean_pooling=True,
-        init_scale=saved["args"].init_scale,
+        init_scale=init_scale,
         attn_type="local_global",
         lg_region_size=[2, 5, 10],
         lg_first_attn_type="self",
         lg_third_attn_type="cross",
         lg_classify_token_type="region",
     )
+    return model.eval()
+
+
+def load_model() -> torch.nn.Module:
+    """Build the model and load the fold 1 weights safely."""
+    scalar = (np._core.multiarray.scalar, "numpy.core.multiarray.scalar")  # pyright: ignore
+    kinds = [np.dtype, type(np.dtype("f8")), type(np.dtype("i8"))]
+    torch.serialization.add_safe_globals([scalar, argparse.Namespace, *kinds])
+    saved = torch.load(WEIGHTS, map_location="cpu", weights_only=True)
+    model = build_model(saved["args"].init_scale)
     model.load_state_dict(saved["model"], strict=True)
     return model.eval()
 

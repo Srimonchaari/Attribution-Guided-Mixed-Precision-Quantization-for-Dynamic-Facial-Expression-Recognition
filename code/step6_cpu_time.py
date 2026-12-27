@@ -3,12 +3,17 @@
 Uses torchao with its ARM parts, built from source (version 0.18.0). All models use
 one CPU thread and take turns, so that a busy moment does not hit only one model.
 The first layer (Conv3d) stays at 32 bit here, because the tool shrinks Linear only.
+
+With a name, for example "step6_cpu_time.py github_linux_arm", it uses random weights
+and a random clip. So it runs on other computers without the data and the model file.
 """
 
 import copy
 import json
 import platform
 import statistics
+import subprocess
+import sys
 import time
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -23,7 +28,14 @@ from torchao.quantization.quantize_.workflows.intx.intx_unpacked_to_int8_tensor 
     IntxUnpackedToInt8TensorActivationQuantization as Flow,
 )
 
-from step1_baseline import ROOT, SEED, load_clip, load_model, pick_clips
+from step1_baseline import (
+    ROOT,
+    SEED,
+    build_model,
+    load_clip,
+    load_model,
+    pick_clips,
+)
 from step2_shrink_all import shrunk_flow
 from step2_uniform import EDGE_BITS, shrink_mixed
 from step5_test import PLAN
@@ -107,17 +119,43 @@ def measure(models: dict, video: torch.Tensor) -> dict[str, list[float]]:
     return times
 
 
+def cpu_name() -> str:
+    """Return the name of the processor."""
+    if platform.system() == "Darwin":
+        command = ["sysctl", "-n", "machdep.cpu.brand_string"]
+        return subprocess.check_output(command, text=True).strip()
+    lines = subprocess.check_output(["lscpu"], text=True).splitlines()
+    names = [line.split(":")[1].strip() for line in lines if "Model name" in line]
+    return names[0] if names else "unknown"
+
+
+def check(real: torch.nn.Module, full, bits: list[int], videos: list) -> dict:
+    """Compare a real small model with the simulated one, with ordered inputs."""
+    with inputs_in_order():
+        answers = chances(real, videos)
+    simulated, _ = shrink_mixed(full, bits)
+    with shrunk_flow(8):
+        return compare(answers, chances(simulated, videos))
+
+
 def main() -> None:
     """Check the answers, then measure size and time."""
     torch.set_num_threads(1)
-    full = load_model()
-    videos = [load_clip(folder) for folder, _ in pick_clips("validation", CLIPS)]
+    torch.manual_seed(SEED)
+    name = sys.argv[1] if len(sys.argv) > 1 else ""
+    if name:
+        full, videos = build_model(), [torch.randn(2, 3, 16, 160, 160)]
+    else:
+        full = load_model()
+        videos = [load_clip(folder) for folder, _ in pick_clips("validation", CLIPS)]
     result: dict = {
         "tool": f"torchao {torchao.__version__}, torch {torch.__version__}",
         "machine": f"{platform.system()} {platform.machine()}",
+        "cpu": cpu_name(),
+        "random_weights_and_clip": bool(name),
         "threads": 1,
         "rounds": ROUNDS,
-        "check_clips": CLIPS,
+        "check_clips": 0 if name else CLIPS,
         "seed": SEED,
         "first_layer_bits": 32,
         "models": {},
@@ -125,24 +163,20 @@ def main() -> None:
     models = {"full": full}
     checks: dict[str, dict] = {"full": {}}
     with torch.inference_mode():
-        for name, bits in PLAN.items():
-            models[name] = shrink_really(full, bits)
-            with inputs_in_order():
-                real = chances(models[name], videos)
-            simulated, _ = shrink_mixed(full, bits)
-            with shrunk_flow(8):
-                checks[name] = compare(real, chances(simulated, videos))
+        for key, bits in PLAN.items():
+            models[key] = shrink_really(full, bits)
+            checks[key] = {} if name else check(models[key], full, bits, videos)
         with inputs_in_order():
             times = measure(models, videos[0])
-    for name, model in models.items():
-        result["models"][name] = {
+    for key, model in models.items():
+        result["models"][key] = {
             "real_size_mb": real_size_mb(model),
-            "ms_per_clip_median": round(statistics.median(times[name]), 1),
-            "ms_per_clip_lowest": round(min(times[name]), 1),
-            "ms_per_clip_highest": round(max(times[name]), 1),
-        } | checks[name]
+            "ms_per_clip_median": round(statistics.median(times[key]), 1),
+            "ms_per_clip_lowest": round(min(times[key]), 1),
+            "ms_per_clip_highest": round(max(times[key]), 1),
+        } | checks[key]
     text = json.dumps(result, indent=2)
-    (ROOT / "results/step6_cpu_time.json").write_text(text + "\n")
+    (ROOT / f"results/step6_cpu_time{name and '_' + name}.json").write_text(text + "\n")
     print(text)
 
 
