@@ -11,8 +11,8 @@
 | Step | What we do | Task sheet | Status |
 | --- | --- | --- | --- |
 | 0 | Get the data | | Done |
-| 1 | Run the full model | T1, T2 | Started |
-| 2 | Shrink everything the same way, compare scores and heatmaps | T2 | Not started |
+| 1 | Run the full model, score and heatmaps | T1, T2 | Done for fold 1 |
+| 2 | Shrink everything the same way, compare scores and heatmaps | T2 | Started |
 | 3 | Shrink selected blocks one at a time, compare heatmap change with sensitivity | T3 | Not started |
 | 4 | Keep the important blocks precise | T4 | Not started |
 | 5 | Compare the three small models at comparable budgets | T5 | Not started |
@@ -26,7 +26,10 @@ Step 1, full model on the 2,341 test clips of fold 1:
 | Our run | 74.97 | 62.20 |
 | Authors | 74.88 | 62.59 |
 
-The heatmaps are not done yet. Nothing is shrunk yet.
+Heatmap check on 100 training clips: hiding the red places lowers the model's confidence by
+22 points, hiding random places by 7. So the heatmap marks places the model uses.
+
+Nothing is shrunk yet.
 
 ## Research question
 

@@ -22,3 +22,6 @@ archive/private/
 
 # per clip answers hold DFEW labels, keep them local
 results/*.csv
+
+# faces from DFEW, keep them local
+results/heatmaps/

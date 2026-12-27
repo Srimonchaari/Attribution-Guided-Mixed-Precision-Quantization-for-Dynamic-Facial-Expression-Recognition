@@ -1,0 +1,37 @@
+{
+  "hide_10_percent": {
+    "drop_red": 14.8,
+    "drop_random": 3.1,
+    "difference": 11.7,
+    "interval_95": [
+      8.8,
+      14.8
+    ],
+    "clips_red_hurts_more": 81
+  },
+  "hide_20_percent": {
+    "drop_red": 22.1,
+    "drop_random": 6.6,
+    "difference": 15.6,
+    "interval_95": [
+      12.3,
+      18.9
+    ],
+    "clips_red_hurts_more": 85
+  },
+  "hide_40_percent": {
+    "drop_red": 32.9,
+    "drop_random": 12.1,
+    "difference": 20.7,
+    "interval_95": [
+      17.3,
+      24.2
+    ],
+    "clips_red_hurts_more": 92
+  },
+  "passed": true,
+  "clips": 100,
+  "split": "train",
+  "block": 15,
+  "seed": 0
+}
