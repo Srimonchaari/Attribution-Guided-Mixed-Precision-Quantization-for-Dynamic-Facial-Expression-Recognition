@@ -6,27 +6,17 @@ __pycache__/
 .ruff_cache/
 *.egg-info/
 
-# Large files stay out of git. The folders are kept with .gitkeep.
+# Large files stay out of git.
 data/raw/*
 data/processed/*
 models/*
-results/logs/*
 !.gitkeep
 
-# Papers and the task description are not ours to publish.
-sources/
-References/
-Objective/
-Literature Review/
+# Private: not ours to publish, or working notes.
+CLAUDE.md
+task_sheet.pdf
+notes/
+archive/private/
 
-# Working notes and guide files stay local.
-guides/
-docs/notes/
-docs/thesis/THESIS_BLUEPRINT.md
-DECISIONS.md
-VALIDATION.md
-LEARNINGS.md
-
-# Office lock files and temporary files.
 ~$*
 *.tmp

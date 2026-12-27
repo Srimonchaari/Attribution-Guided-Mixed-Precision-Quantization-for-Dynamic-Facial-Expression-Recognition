@@ -1,7 +1,7 @@
 {
-  "include": ["src", "scripts", "tests"],
-  "exclude": ["data", "models", "results", "**/__pycache__"],
-  "extraPaths": ["src"],
+  "include": ["code"],
+  "exclude": ["archive", "data", "models", "results", "**/__pycache__"],
+  "extraPaths": ["code"],
   "typeCheckingMode": "standard",
   "reportMissingImports": "error",
   "reportUnusedImport": "warning",
