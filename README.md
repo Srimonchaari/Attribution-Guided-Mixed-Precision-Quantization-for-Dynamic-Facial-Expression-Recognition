@@ -11,7 +11,7 @@
 | Step | What we do | Task sheet | Status |
 | --- | --- | --- | --- |
 | 0 | Get the data | | Done |
-| 1 | Run the full model | T1, T2 | Not started |
+| 1 | Run the full model | T1, T2 | Started |
 | 2 | Shrink everything the same way, compare scores and heatmaps | T2 | Not started |
 | 3 | Shrink selected blocks one at a time, compare heatmap change with sensitivity | T3 | Not started |
 | 4 | Keep the important blocks precise | T4 | Not started |
@@ -19,7 +19,14 @@
 | 6 | Report scores, size and CPU latency, then write | T6 | Not started |
 
 T1 to T7 are the numbers in the picture. T7 (choose without test data) holds for steps 3 and 4.
-There is no code and there are no results yet.
+Step 1, full model on the 2,341 test clips of fold 1:
+
+| | WAR | UAR |
+| --- | --- | --- |
+| Our run | 74.97 | 62.20 |
+| Authors | 74.88 | 62.59 |
+
+The heatmaps are not done yet. Nothing is shrunk yet.
 
 ## Research question
 
@@ -88,7 +95,7 @@ Proposed and not final (marked * in the picture or not named in the task sheet):
 <summary><b>Folders and setup</b></summary>
 
 ```text
-code/      one file for each step (empty for now)
+code/      one file for each step
 data/      the dataset (not in git)
 models/    the downloaded model (not in git)
 results/   numbers and figures

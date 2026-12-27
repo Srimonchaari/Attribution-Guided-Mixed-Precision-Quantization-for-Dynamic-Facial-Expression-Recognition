@@ -19,3 +19,6 @@ archive/private/
 
 ~$*
 *.tmp
+
+# per clip answers hold DFEW labels, keep them local
+results/*.csv

@@ -1,0 +1,19 @@
+{
+  "clips": 100,
+  "WAR": 94.0,
+  "UAR": 92.69,
+  "recall": {
+    "happy": 100.0,
+    "sad": 100.0,
+    "neutral": 86.36,
+    "angry": 100.0,
+    "surprise": 100.0,
+    "disgust": 100.0,
+    "fear": 62.5
+  },
+  "seconds_per_clip": 0.189,
+  "seed": 0,
+  "split": "train",
+  "fold": 1,
+  "device": "cpu"
+}
