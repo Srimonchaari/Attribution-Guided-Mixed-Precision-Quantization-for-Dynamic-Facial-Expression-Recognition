@@ -1,10 +1,6 @@
 # Attribution Guided Mixed Precision Quantization for Dynamic Facial Expression Recognition
 
-![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![PyTorch planned](https://img.shields.io/badge/PyTorch-planned-EE4C2C?logo=pytorch&logoColor=white)
-![Ruff](https://img.shields.io/badge/lint-Ruff-D7FF64?logo=ruff&logoColor=black)
-![Pyright](https://img.shields.io/badge/types-Pyright-2b5b84)
-![Status: planning](https://img.shields.io/badge/status-planning-lightgrey)
+![Python 3.10+, PyTorch planned, Ruff, Pyright, status planning](thesis/labels.svg)
 
 **In one line:** make a face emotion video model smaller, and test if heatmaps can show which parts must stay precise.
 
