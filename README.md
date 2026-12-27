@@ -1,6 +1,6 @@
 # Attribution Guided Mixed Precision Quantization for Dynamic Facial Expression Recognition
 
-![Python 3.10+, PyTorch planned, Ruff, Pyright, status planning](thesis/labels.svg)
+![Python 3.10+, PyTorch, Ruff, Pyright, status testing](thesis/labels.svg)
 
 **In one line:** make a face emotion video model smaller, and test if heatmaps can show which parts must stay precise.
 
@@ -12,10 +12,10 @@
 | --- | --- | --- | --- |
 | 0 | Get the data | | Done |
 | 1 | Run the full model, score and heatmaps | T1, T2 | Done for fold 1 |
-| 2 | Shrink everything the same way, compare scores and heatmaps | T2 | Started |
-| 3 | Shrink selected blocks one at a time, compare heatmap change with sensitivity | T3 | Not started |
-| 4 | Keep the important blocks precise | T4 | Not started |
-| 5 | Compare the three small models at comparable budgets | T5 | Not started |
+| 2 | Shrink everything the same way, compare scores and heatmaps | T2 | Done for fold 1 |
+| 3 | Shrink selected blocks one at a time, compare heatmap change with sensitivity | T3 | Done for fold 1 |
+| 4 | Keep the important blocks precise | T4 | Done for fold 1 |
+| 5 | Compare the three small models at comparable budgets | T5 | First result for fold 1 |
 | 6 | Report scores, size and CPU latency, then write | T6 | Not started |
 
 T1 to T7 are the numbers in the picture. T7 (choose without test data) holds for steps 3 and 4.
@@ -29,7 +29,28 @@ Step 1, full model on the 2,341 test clips of fold 1:
 Heatmap check on 100 training clips: hiding the red places lowers the model's confidence by
 22 points, hiding random places by 7. So the heatmap marks places the model uses.
 
-Nothing is shrunk yet.
+First comparison of small models on the same test clips (step 5). The first and last layer and the
+activations have 8 bit. The shrinking is simulated and the sizes are calculated.
+
+| Model | Size | WAR | UAR |
+| --- | --- | --- | --- |
+| All blocks 8 bit | 86.0 MB | 74.93 | 61.65 |
+| All blocks 4 bit | 44.1 MB | 74.20 | 61.77 |
+| All blocks 3 bit | 33.6 MB | 69.16 | 57.58 |
+| 4 blocks at 4 bit, chosen by heatmap change | 36.2 MB | 72.32 | 59.98 |
+| 4 blocks at 4 bit, chosen by score drop | 36.2 MB | 73.09 | 60.80 |
+
+One fold only. Here the choice by score drop is slightly better. CPU latency is not measured yet.
+
+![Size and UAR of the small models on the test clips](thesis/graph_size_and_score.svg)
+
+How the blocks were chosen, with validation clips only:
+
+![Heatmap change and UAR drop for each block at 2 bit](thesis/graph_heatmap_and_score.svg)
+
+![UAR after each block upgraded from 3 to 4 bit](thesis/graph_healing.svg)
+
+The graphs are drawn from the files in results/ by code/step6_graphs.py. No values are estimated by hand.
 
 ## Research question
 
@@ -69,7 +90,7 @@ Can that tell us which blocks to keep precise?
 
 The data and the model weights are not in this repository. Ask the DFEW authors for access.
 
-Proposed and not final (marked * in the picture or not named in the task sheet): the model, the dataset, 8 bit, and score drop as the sensitivity measure.
+Proposed and not final (marked * in the picture or not named in the task sheet): the model, the dataset, the bit numbers, and score drop as the sensitivity measure. The picture shows 8 bit as an example. The tests use 4 bit for the chosen blocks and 3 bit for the others.
 
 </details>
 

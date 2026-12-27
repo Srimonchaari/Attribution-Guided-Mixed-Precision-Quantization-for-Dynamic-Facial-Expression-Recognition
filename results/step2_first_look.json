@@ -1,0 +1,48 @@
+{
+  "clips": 100,
+  "split": "train",
+  "seed": 0,
+  "simulated": true,
+  "32_bit": {
+    "size_mb": 339.5,
+    "right": 93,
+    "same_answer_as_full": 100,
+    "confidence_drop": 0.0,
+    "heatmap_correlation": 1.0
+  },
+  "weights_8_activations_32": {
+    "size_mb": 86.0,
+    "right": 92,
+    "same_answer_as_full": 99,
+    "confidence_drop": 0.02,
+    "heatmap_correlation": 0.999
+  },
+  "weights_6_activations_32": {
+    "size_mb": 64.9,
+    "right": 91,
+    "same_answer_as_full": 98,
+    "confidence_drop": 0.31,
+    "heatmap_correlation": 0.984
+  },
+  "weights_4_activations_32": {
+    "size_mb": 43.7,
+    "right": 54,
+    "same_answer_as_full": 59,
+    "confidence_drop": 31.81,
+    "heatmap_correlation": 0.318
+  },
+  "weights_8_activations_8": {
+    "size_mb": 86.0,
+    "right": 93,
+    "same_answer_as_full": 100,
+    "confidence_drop": 0.15,
+    "heatmap_correlation": 0.995
+  },
+  "weights_4_activations_8": {
+    "size_mb": 43.7,
+    "right": 55,
+    "same_answer_as_full": 60,
+    "confidence_drop": 31.81,
+    "heatmap_correlation": 0.318
+  }
+}

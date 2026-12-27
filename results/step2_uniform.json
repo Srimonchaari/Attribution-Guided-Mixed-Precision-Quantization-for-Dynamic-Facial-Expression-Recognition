@@ -1,0 +1,36 @@
+{
+  "clips": 350,
+  "split": "validation, taken from train",
+  "seed": 0,
+  "simulated": true,
+  "first_and_last_layer_bits": 8,
+  "full_model_uar": 85.71,
+  "all_blocks_8_bit": {
+    "size_mb": 86.0,
+    "uar": 86.0,
+    "confidence_drop": 0.01,
+    "heatmap_change": 0.0011,
+    "clips_without_heatmap": 0
+  },
+  "all_blocks_4_bit": {
+    "size_mb": 44.1,
+    "uar": 84.57,
+    "confidence_drop": 1.74,
+    "heatmap_change": 0.1058,
+    "clips_without_heatmap": 0
+  },
+  "all_blocks_3_bit": {
+    "size_mb": 33.6,
+    "uar": 71.43,
+    "confidence_drop": 13.69,
+    "heatmap_change": 0.445,
+    "clips_without_heatmap": 0
+  },
+  "all_blocks_2_bit": {
+    "size_mb": 23.1,
+    "uar": 14.86,
+    "confidence_drop": 57.93,
+    "heatmap_change": 0.9902,
+    "clips_without_heatmap": 0
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "clips": 350,
+  "split": "validation, taken from train",
+  "bits": 4,
+  "seed": 0,
+  "simulated": true,
+  "full_model_uar": 85.71,
+  "first_layer_only": {
+    "uar": 49.71,
+    "confidence_drop": 33.74,
+    "heatmap_change": 0.6811
+  },
+  "last_layer_only": {
+    "uar": 85.71,
+    "confidence_drop": 0.23,
+    "heatmap_change": 0.0013
+  },
+  "blocks_1_to_16": {
+    "uar": 84.29,
+    "confidence_drop": 1.76,
+    "heatmap_change": 0.1055
+  },
+  "blocks_2_to_16": {
+    "uar": 85.71,
+    "confidence_drop": 0.91,
+    "heatmap_change": 0.0533
+  },
+  "everything": {
+    "uar": 49.14,
+    "confidence_drop": 35.14,
+    "heatmap_change": 0.6988
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "split": "test",
+  "fold": 1,
+  "simulated": true,
+  "activation_bits": 8,
+  "all_8_bit": {
+    "size_mb": 86.0,
+    "block_bits": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "clips": 2341,
+    "WAR": 74.93,
+    "UAR": 61.65,
+    "recall": {
+      "happy": 92.64,
+      "sad": 77.31,
+      "neutral": 76.03,
+      "angry": 77.47,
+      "surprise": 65.99,
+      "disgust": 3.45,
+      "fear": 38.67
+    },
+    "seed": 0
+  },
+  "all_4_bit": {
+    "size_mb": 44.1,
+    "block_bits": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "clips": 2341,
+    "WAR": 74.2,
+    "UAR": 61.77,
+    "recall": {
+      "happy": 91.62,
+      "sad": 77.31,
+      "neutral": 70.04,
+      "angry": 78.85,
+      "surprise": 68.03,
+      "disgust": 3.45,
+      "fear": 43.09
+    },
+    "seed": 0
+  },
+  "all_3_bit": {
+    "size_mb": 33.6,
+    "block_bits": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "clips": 2341,
+    "WAR": 69.16,
+    "UAR": 57.58,
+    "recall": {
+      "happy": 82.62,
+      "sad": 78.1,
+      "neutral": 63.48,
+      "angry": 80.46,
+      "surprise": 45.92,
+      "disgust": 0.0,
+      "fear": 52.49
+    },
+    "seed": 0
+  },
+  "heatmap_way": {
+    "size_mb": 36.2,
+    "block_bits": [
+      4,
+      3,
+      4,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      4,
+      4,
+      3
+    ],
+    "clips": 2341,
+    "WAR": 72.32,
+    "UAR": 59.98,
+    "recall": {
+      "happy": 86.71,
+      "sad": 82.59,
+      "neutral": 68.35,
+      "angry": 78.39,
+      "surprise": 59.52,
+      "disgust": 3.45,
+      "fear": 40.88
+    },
+    "seed": 0
+  },
+  "score_drop_way": {
+    "size_mb": 36.2,
+    "block_bits": [
+      4,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      4,
+      3,
+      4,
+      3,
+      4
+    ],
+    "clips": 2341,
+    "WAR": 73.09,
+    "UAR": 60.8,
+    "recall": {
+      "happy": 86.91,
+      "sad": 81.53,
+      "neutral": 71.91,
+      "angry": 77.93,
+      "surprise": 57.48,
+      "disgust": 3.45,
+      "fear": 46.41
+    },
+    "seed": 0
+  },
+  "uar_gaps": {
+    "heatmap_way_minus_score_drop_way": {
+      "value": -0.82,
+      "95_percent_range": [
+        -1.6,
+        -0.04
+      ]
+    },
+    "heatmap_way_minus_all_3_bit": {
+      "value": 2.4,
+      "95_percent_range": [
+        0.81,
+        4.08
+      ]
+    },
+    "heatmap_way_minus_all_4_bit": {
+      "value": -1.78,
+      "95_percent_range": [
+        -3.55,
+        0.01
+      ]
+    }
+  }
+}
