@@ -37,36 +37,38 @@ SCRIPT: dict[int, tuple[Chunk, ...]] = {
     1: (
         Chunk(
             "headline",
-            "Hello everyone. My thesis asks one question. Which parts of the model "
-            "need more bits? Can heat maps tell us?",
+            "Hello everyone. My thesis asks one question. Which parts of the "
+            "model need more bits? Can heat maps tell us?",
             SLIDE,
         ),
         Chunk(
             "why",
-            "Models that recognize emotions in face videos are big. We can shrink "
-            "them by storing their numbers with fewer bits. But this can cost "
-            "accuracy.",
+            "Models that read emotions in face videos are big. We can make "
+            "them smaller by using fewer bits. But this can cost accuracy.",
             TASK,
         ),
         Chunk(
             "heat",
-            "A heat map shows where the model looks. We want to see if it can tell "
-            "us where the extra bits should go.",
+            "A heat map shows where the model looks. Maybe it can tell us "
+            "where to keep more bits.",
             TASK,
         ),
         Chunk(
             "task",
-            "At the bottom you can read the exact research question from the task "
-            "description.",
+            "At the bottom is the exact question from the task description.",
             TASK,
         ),
         Chunk(
             "plan",
-            "Today I will go through six steps, with one paper for each step. At "
-            "the end I will show what is still missing.",
+            "Today there are six steps, one paper for each step. At the end, "
+            "I show what is still missing.",
             "our plan",
         ),
-        Chunk("bridge", "First, the big picture.", SLIDE),
+        Chunk(
+            "bridge",
+            "First, the big picture.",
+            SLIDE,
+        ),
     ),
     2: (
         Chunk(
@@ -76,20 +78,20 @@ SCRIPT: dict[int, tuple[Chunk, ...]] = {
         ),
         Chunk(
             "steps",
-            "One, the model: MAE DFER. Two, the data: DFEW. Three, shrink the model "
-            "evenly, with VideoIQ. This is our baseline.",
+            "One, the model: MAE DFER. Two, the data: DFEW. Three, shrink the"
+            " model evenly, with VideoIQ. We compare against this.",
             SLIDE,
         ),
         Chunk(
             "steps",
-            "Four, the heat map, with Chefer. Five, does shrinking change the heat "
-            "map? That is Kerkouri.",
+            "Four, the heat map, with Chefer. Five, does shrinking change the"
+            " heat map? That is Kerkouri.",
             SLIDE,
         ),
         Chunk(
             "steps",
-            "Six, pick the bits, with GMPQ and Mix QViT. This step is the idea of "
-            "the thesis.",
+            "Six, pick the bits, with GMPQ and Mix QViT. This step is the "
+            "idea of the thesis.",
             SLIDE,
         ),
         Chunk(
@@ -102,101 +104,109 @@ SCRIPT: dict[int, tuple[Chunk, ...]] = {
             "At the bottom, the thesis in one sentence from the task description.",
             TASK,
         ),
-        Chunk("bridge", "Let us start with step one.", SLIDE),
+        Chunk(
+            "bridge",
+            "Let us start with step one.",
+            SLIDE,
+        ),
     ),
     3: (
         Chunk(
             "headline",
-            "Step one, the model. We shrink MAE DFER. It is an established model, "
+            "Step one, the model. We shrink MAE DFER. It is a known model, "
             "and its weights are public.",
             "slide, [1] GitHub page",
         ),
         Chunk(
             "picture",
-            "Look at the picture. The lower part is MAE DFER. It first learns from "
-            "more than 1M videos without labels. A decoder rebuilds appearance and "
-            "motion.",
+            "Look at the picture. The lower part is MAE DFER. First it learns"
+            " from more than 1M videos without labels.",
             "[1] Figure 1",
         ),
         Chunk(
             "picture",
-            "Then it learns the emotions from about 10K labeled videos.",
+            "Then it learns emotions from about 10K videos with labels.",
             "[1] Figure 1",
         ),
         Chunk(
             "They did",
-            "In short, it learned from over 1 million unlabeled face videos.",
+            "It learned from over 1 million face videos.",
             "[1] Figure 1",
         ),
         Chunk(
             "Data",
-            "It was tested on DFEW, FERV39k and MAFW.",
+            "It was tested on three data sets, such as DFEW.",
             "[1] Tables 5 to 7",
         ),
         Chunk(
             "evidence",
-            "On DFEW the paper reports 63.41 UAR and 74.43 WAR. It has about 85 "
-            "million parameters.",
+            "On DFEW the paper reports two scores. Unweighted Average Recall,"
+            " UAR, is 63.41. Weighted Average Recall, WAR, is 74.43. The "
+            "model has about 85 million parameters.",
             "[1] Table 5",
         ),
         Chunk(
-            "We use it", "For us, its blocks are the parts we will shrink.", "our plan"
+            "We use it",
+            "Its blocks are the parts we will shrink.",
+            "our plan",
         ),
         Chunk(
             "Not in paper",
-            "The paper has no CPU speed, no quantization and no heat maps. We will "
-            "measure the speed ourselves.",
+            "The paper has no CPU speed, no quantization and no heat maps. We"
+            " will measure the speed ourselves.",
             "[1] text search of the PDF",
         ),
         Chunk(
             "task",
-            "This follows the task description: an established DFER architecture.",
+            "The task description says: use an established DFER model. DFER "
+            "means Dynamic Facial Expression Recognition.",
             TASK,
         ),
-        Chunk("bridge", "A model needs data. So, step two.", SLIDE),
+        Chunk(
+            "bridge",
+            "A model needs data. So, step two.",
+            SLIDE,
+        ),
     ),
     4: (
         Chunk(
             "headline",
-            "Step two, the data. We chose DFEW. It is the benchmark of our model, "
-            "and researchers can get it on request.",
+            "Step two, the data. We chose DFEW, and researchers can get it on request.",
             SLIDE,
         ),
         Chunk(
             "Why DFEW",
-            "Why DFEW? The paper of our model tests on it, and trained weights "
-            "exist for it.",
+            "Why DFEW? Our model's paper uses it, and trained weights exist.",
             "[1] Tables 5 to 7, GitHub page",
         ),
         Chunk(
             "Access",
-            "It is for research only, and it is not an open download. You send a "
-            "request.",
+            "It is for research only. It is not an open download. You send a request.",
             "[2] DFEW download page",
         ),
         Chunk(
             "evidence",
-            "It has clips from over 1,500 movies. 12,059 have one emotion label, "
-            "in seven emotions. Testing uses five folds.",
+            "It has clips from over 1,500 movies. 12,059 clips have one "
+            "emotion label, in seven emotions. Testing uses five folds.",
             "[2] Section 2, Table 2, experimental setup",
         ),
         Chunk(
             "chart",
-            "Look at the chart. Neutral has 2,709 clips. Disgust has only 146, "
-            "that is 1.22 percent. The paper calls this an imbalance problem.",
+            "Look at the chart. Neutral has 2,709 clips. Disgust has only "
+            "146, that is 1.22 percent. This is an imbalance problem.",
             "[2] Table 2, baseline results",
         ),
         Chunk(
             "We use it",
-            "The paper defines the scores WAR and UAR. We add the recall of each "
-            "emotion.",
+            "The paper defines two scores. WAR, Weighted Average Recall, is "
+            "the overall accuracy. UAR, Unweighted Average Recall, is the "
+            "average over emotions. We add each emotion.",
             "[2] experimental setup, task description",
         ),
         Chunk(
             "Open",
-            "Two things are open. We sent the request and wait. And there is no "
-            "validation split, so we must decide where our calibration clips "
-            "come from.",
+            "Two things are open. We sent the request and wait. And there is "
+            "no validation split, so we must choose our calibration clips.",
             "[2] experimental setup, our proposal",
         ),
         Chunk(
@@ -204,25 +214,29 @@ SCRIPT: dict[int, tuple[Chunk, ...]] = {
             "The task description says this choice must not use the test set.",
             TASK,
         ),
-        Chunk("bridge", "Now we have a model and data. Step three, shrinking.", SLIDE),
+        Chunk(
+            "bridge",
+            "Now we have a model and data. Step three, shrinking.",
+            SLIDE,
+        ),
     ),
     5: (
         Chunk(
             "headline",
-            "Step three, shrinking evenly. Shrinking a video model evenly to 2 bit "
-            "costs accuracy.",
+            "Step three, shrinking evenly. Shrinking a video model evenly to "
+            "2 bit costs accuracy.",
             SLIDE,
         ),
         Chunk(
             "picture",
             "Look at the picture, from the VideoIQ paper. The top row is the "
-            "traditional way. Every frame uses 32 bit.",
+            "usual way. Every frame uses 32 bit.",
             "[3] Figure 1",
         ),
         Chunk(
             "picture",
-            "The bottom row is VideoIQ. It picks 4 bit, 2 bit or 32 bit for each "
-            "frame, or it skips a frame.",
+            "The bottom row is VideoIQ. It picks 4 bit, 2 bit or 32 bit for "
+            "each frame, or skips a frame.",
             "[3] Figure 1",
         ),
         Chunk(
@@ -232,16 +246,20 @@ SCRIPT: dict[int, tuple[Chunk, ...]] = {
         ),
         Chunk(
             "Data",
-            "It was tested on four video recognition datasets.",
+            "It was tested on four video data sets.",
             "[3] Section 4.1",
         ),
         Chunk(
             "evidence",
-            "Now the important number. When every frame uses only 2 bit, the score "
-            "drops from 69.7 to 65.2 mAP.",
+            "Now the key number. With 2 bit for every frame, the score drops "
+            "from 69.7 to 65.2 mAP. mAP means mean Average Precision.",
             "[3] Table 1",
         ),
-        Chunk("We use it", "That evenly shrunk model is our baseline.", "our plan"),
+        Chunk(
+            "We use it",
+            "That evenly shrunk model is our baseline.",
+            "our plan",
+        ),
         Chunk(
             "Not in paper",
             "The paper has no Transformers, no faces and no CPU time.",
@@ -249,8 +267,7 @@ SCRIPT: dict[int, tuple[Chunk, ...]] = {
         ),
         Chunk(
             "task",
-            "The task description asks us to compare with a uniformly quantized "
-            "version.",
+            "The task description asks us to compare with an evenly shrunk model.",
             TASK,
         ),
         Chunk(
@@ -262,14 +279,14 @@ SCRIPT: dict[int, tuple[Chunk, ...]] = {
     6: (
         Chunk(
             "headline",
-            "Step four, where the model looks. A heat map made for Transformers "
-            "beat Grad CAM in the paper's tests.",
+            "Step four, where the model looks. A heat map made for "
+            "Transformers beat Grad CAM in the paper's tests.",
             SLIDE,
         ),
         Chunk(
             "picture",
-            "Look at the picture. Each row is one photo. Each column is a different "
-            "heat map method. The last column, Ours, is the new method.",
+            "Look at the picture. Each row is one photo. Each column is a "
+            "heat map method. The last one, Ours, is new.",
             "[4] Figure 2",
         ),
         Chunk(
@@ -284,20 +301,21 @@ SCRIPT: dict[int, tuple[Chunk, ...]] = {
         ),
         Chunk(
             "evidence",
-            "On a score called mIoU, Grad CAM got 40.82. The new method got 61.95.",
+            "A score called mIoU, mean Intersection over Union, shows how "
+            "well a map fits the object. Grad CAM got 40.82. The new method "
+            "got 61.95.",
             "[4] Table 2",
         ),
         Chunk(
             "We use it",
-            "For us, it shows how to make a heat map for a Transformer, and how to "
-            "test it.",
+            "For us, it shows how to make a heat map for a Transformer, and "
+            "how to test it.",
             "our plan",
         ),
         Chunk(
             "Open",
-            "But the method for our video model is still open. Our model is built "
-            "differently from the one in the paper, so this exact method needs "
-            "changes.",
+            "But the method for our video model is open. Our model is built "
+            "differently, so the method needs changes.",
             "[4] Section 3.4, [1] appendix Table 11",
         ),
         Chunk(
@@ -305,8 +323,16 @@ SCRIPT: dict[int, tuple[Chunk, ...]] = {
             "A newer method, LeGrad from 2025, is one option we will look at.",
             "[8] ICCV 2025",
         ),
-        Chunk("task", "This follows: attribution methods, such as Grad CAM.", TASK),
-        Chunk("bridge", "Now, does shrinking change the heat map? Step five.", SLIDE),
+        Chunk(
+            "task",
+            "This follows: attribution methods, such as Grad CAM.",
+            TASK,
+        ),
+        Chunk(
+            "bridge",
+            "Now, does shrinking change the heat map? Step five.",
+            SLIDE,
+        ),
     ),
     7: (
         Chunk(
@@ -316,14 +342,14 @@ SCRIPT: dict[int, tuple[Chunk, ...]] = {
         ),
         Chunk(
             "picture",
-            "Look at the picture. Each row is one model. The columns are float32, "
-            "int16 and int8. That means 32, 16 and 8 bit.",
+            "Look at the picture. Each row is one model. The columns are "
+            "float32, int16 and int8. That means 32, 16 and 8 bit.",
             "[5] Figure 2",
         ),
         Chunk(
             "picture",
-            "The heat map changes more at int8, and some models change more than "
-            "others.",
+            "The heat map changes more at int8, and some models change more "
+            "than others.",
             "[5] Figure 2",
         ),
         Chunk(
@@ -338,8 +364,8 @@ SCRIPT: dict[int, tuple[Chunk, ...]] = {
         ),
         Chunk(
             "evidence",
-            "At 8 bit, the similarity to the 32 bit map is 0.46 for EfficientNet. "
-            "For SqueezeNet it is 0.89. One means the same map.",
+            "At 8 bit, the similarity to the 32 bit map is 0.46 for "
+            "EfficientNet. For SqueezeNet it is 0.89. One means the same map.",
             "[5] Table 1",
         ),
         Chunk(
@@ -349,58 +375,63 @@ SCRIPT: dict[int, tuple[Chunk, ...]] = {
         ),
         Chunk(
             "We use it",
-            "They shrank the whole model at once. We will measure the change part "
-            "by part.",
+            "They shrank the whole model at once. We will measure the change "
+            "part by part.",
             "our plan",
         ),
         Chunk(
             "source",
-            "A 2026 preprint by Rabbi and others studies this too. It is not peer "
-            "reviewed.",
+            "A 2026 preprint by Rabbi and others studies this too. It is not "
+            "peer reviewed.",
             "[9] arXiv 2607.22872",
         ),
         Chunk(
             "task",
-            "This follows: attribution changes will be quantified to investigate "
-            "their relationship with quantization sensitivity.",
+            "This follows: attribution changes will be quantified, to see how"
+            " they relate to quantization sensitivity.",
             TASK,
         ),
-        Chunk("bridge", "Can that change guide the bit choice? Step six.", SLIDE),
+        Chunk(
+            "bridge",
+            "Can that change guide the bit choice? Step six.",
+            SLIDE,
+        ),
     ),
     8: (
         Chunk(
             "headline",
-            "Step six, choosing the bits. Heat maps already help choose bits. I "
-            "should be honest: this idea already exists.",
+            "Step six, choosing the bits. Heat maps already help choose bits."
+            " To be honest, this idea already exists.",
             SLIDE,
         ),
         Chunk(
             "picture",
-            "Look at the picture, from GMPQ. The left map is full precision. The "
-            "middle map uses the searched bits, and stays close. Its ARD is 9.84.",
+            "Look at the picture, from GMPQ. The left map is full precision. "
+            "The middle map uses the searched bits, and stays close. Its ARD "
+            "is 9.84.",
             "[6] Figure 1b",
         ),
         Chunk(
             "picture",
-            "The right map uses random bits, and drifts away. Its ARD is 36.78. A "
-            "smaller ARD means a closer map.",
+            "The right map uses random bits, and drifts away. Its ARD is "
+            "36.78. A smaller ARD means a closer map.",
             "[6] Figure 1b",
         ),
         Chunk(
             "They did",
-            "GMPQ uses Grad CAM ranks to search the bits. Mix QViT, from 2026, uses "
-            "relevance and accuracy loss.",
+            "GMPQ uses Grad CAM ranks to search the bits. Mix QViT, from "
+            "2026, uses relevance and accuracy loss.",
             "[6] abstract, [7] abstract",
         ),
         Chunk(
             "Data",
-            "GMPQ used ImageNet and VOC. Mix QViT used ImageNet and COCO.",
+            "Both used image data sets, such as ImageNet.",
             "[6] Section 4.1, [7] Section 4",
         ),
         Chunk(
             "evidence",
-            "GMPQ also beat HAWQ, a sensitivity method. It got 70.2 against 68.5, "
-            "in 0.5 GPU hours instead of 15.6.",
+            "GMPQ also beat HAWQ, a sensitivity method. It got 70.2 against "
+            "68.5, in 0.5 GPU hours instead of 15.6.",
             "[6] Table 1",
         ),
         Chunk(
@@ -408,14 +439,22 @@ SCRIPT: dict[int, tuple[Chunk, ...]] = {
             "Neither paper is about video or faces, and neither reports CPU time.",
             "[6], [7] text search of the PDFs",
         ),
-        Chunk("We use it", "We will test the same idea on video faces.", "our plan"),
+        Chunk(
+            "We use it",
+            "We will test the same idea on video faces.",
+            "our plan",
+        ),
         Chunk(
             "task",
-            "This follows: a mixed precision strategy, compared with sensitivity "
-            "guided allocation.",
+            "This follows: a mixed precision strategy, compared with "
+            "sensitivity guided allocation.",
             TASK,
         ),
-        Chunk("bridge", "Now let us put it together. What is still missing?", SLIDE),
+        Chunk(
+            "bridge",
+            "Now let us put it together. What is still missing?",
+            SLIDE,
+        ),
     ),
     9: (
         Chunk(
@@ -425,8 +464,8 @@ SCRIPT: dict[int, tuple[Chunk, ...]] = {
         ),
         Chunk(
             "grid",
-            "Each row is a paper. Each column is a step of our thesis. A filled dot "
-            "means the paper does it. An empty dot means partly.",
+            "Each row is a paper. Each column is a step of our thesis. A "
+            "filled dot means the paper does it. An empty dot means partly.",
             SLIDE,
         ),
         Chunk(
@@ -436,15 +475,15 @@ SCRIPT: dict[int, tuple[Chunk, ...]] = {
         ),
         Chunk(
             "grid",
-            "The closest paper is Mix QVLA. It compares heat maps before and after "
-            "shrinking, to choose the bits. But it is a preprint, and it is about "
-            "robot models.",
+            "The closest paper is Mix QVLA. It compares heat maps before and "
+            "after shrinking, to choose the bits. But it is a preprint, and "
+            "it is about robot models.",
             "[10] abstract",
         ),
         Chunk(
             "note",
-            "I want to be careful. This is what we found. It is not proof that "
-            "nobody has done it.",
+            "I want to be careful. This is what we found. It is not proof "
+            "that nobody has done it.",
             SLIDE,
         ),
         Chunk(
@@ -452,39 +491,44 @@ SCRIPT: dict[int, tuple[Chunk, ...]] = {
             "The task description says this relationship remains to be investigated.",
             TASK,
         ),
-        Chunk("bridge", "So, what do we do next?", SLIDE),
+        Chunk(
+            "bridge",
+            "So, what do we do next?",
+            SLIDE,
+        ),
     ),
     10: (
         Chunk(
             "headline",
-            "Next steps. First measure, then compare, then choose bits. But first "
-            "we need the data.",
+            "Next steps. First measure, then compare, then choose bits. But "
+            "first we need the data.",
             SLIDE,
         ),
         Chunk(
             "plan",
-            "On the left, the plan. One, measure the full model and the evenly "
-            "shrunk model. Two, shrink one part at a time and track the heat map "
-            "change.",
+            "On the left, the plan. One, measure the full model and the "
+            "evenly shrunk model. Two, shrink one part at a time and track "
+            "the heat map change.",
             TASK,
         ),
         Chunk(
             "plan",
-            "Three, build a mixed rule from those changes. Four, compare at the "
-            "same budget. Report WAR, UAR, per class recall, size and CPU time.",
+            "Three, build a mixed rule from those changes. Four, compare at "
+            "the same budget. Report WAR, UAR, the recall of each emotion, "
+            "size and CPU time.",
             TASK,
         ),
         Chunk(
             "open",
-            "On the right, what I need first. The DFEW access answer. Your advice "
-            "on the dataset. The heat map method for video. And where the "
-            "calibration clips come from.",
+            "On the right, what I need first. The DFEW access answer. Your "
+            "advice on the dataset. The heat map method for video. And where "
+            "the calibration clips come from.",
             "our plan",
         ),
         Chunk(
             "thread",
-            "To finish, the question again. Which parts of the model need more "
-            "bits? Can heat maps tell us?",
+            "To finish, the question again. Which parts of the model need "
+            "more bits? Can heat maps tell us?",
             SLIDE,
         ),
         Chunk(
@@ -492,7 +536,11 @@ SCRIPT: dict[int, tuple[Chunk, ...]] = {
             "At the bottom is the objective from the task description.",
             TASK,
         ),
-        Chunk("bridge", "Thank you. I am happy to take questions.", SLIDE),
+        Chunk(
+            "bridge",
+            "Thank you. I am happy to take questions.",
+            SLIDE,
+        ),
     ),
 }
 

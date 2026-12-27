@@ -6,13 +6,6 @@ rules, burgundy only on step numbers and marks.
 
 from html import escape
 
-from thesis.slides.literature_review.backup import (
-    AT_A_GLANCE,
-    FACTS,
-    NOT_CHECKED,
-    QUESTIONS,
-    REFERENCES,
-)
 from thesis.slides.literature_review.content import (
     ACCESS,
     CHAIN,
@@ -32,7 +25,6 @@ from thesis.slides.literature_review.content import (
 )
 
 MAIN_TOTAL = len(SLIDES)
-BACKUP_TOTAL = 4
 STEPS = 6
 MARKS = {2: "&#9679;", 1: "&#9675;", 0: ""}
 LABELS = {2: "Thesis in six steps", 9: "What is missing", 10: "Next steps"}
@@ -99,19 +91,6 @@ STYLE = """
 .plan .it { border-top: 1px solid var(--rule); padding: 0.09in 0; font-size: 21pt;
   line-height: 1.2; }
 .plan .it b { color: var(--accent); margin-right: 0.12in; }
-.bk { margin-top: 0.1in; font-size: 13.5pt; }
-.bk table { border-collapse: collapse; width: 100%; }
-.bk th { text-align: left; font-size: 10.5pt; letter-spacing: 0.08em;
-  text-transform: uppercase; color: var(--muted); font-weight: normal;
-  border-bottom: 1px solid var(--rule); padding: 0.04in 0.1in 0.04in 0; }
-.bk td { border-bottom: 1px solid var(--rule); padding: 0.05in 0.1in 0.05in 0;
-  vertical-align: top; line-height: 1.2; }
-.bk td.n { font-weight: bold; white-space: nowrap; }
-.qa { font-size: 13.5pt; }
-.qa .q { font-weight: bold; margin-top: 0.06in; }
-.qa .a { margin-bottom: 0.02in; }
-.nc { font-size: 13pt; margin-top: 0.12in; }
-.nc div { margin-bottom: 0.03in; }
 </style>"""
 
 
@@ -281,63 +260,6 @@ def plan_page(slide: Slide) -> str:
     )
 
 
-def backup_head(title: str, number: int) -> str:
-    """Return the title of a backup slide."""
-    label = f"Backup {number} of {BACKUP_TOTAL}, not presented"
-    top = f'<div class="top"><div class="prog">{label}</div></div>'
-    return f'{top}<h1 class="hl">{escape(title)}</h1>'
-
-
-def table(head_cells: tuple[str, ...], rows: list[tuple[str, ...]]) -> str:
-    """Return a small table for the backup slides."""
-    heads = "".join(f"<th>{escape(h)}</th>" for h in head_cells)
-    body = "".join(
-        "<tr>"
-        + "".join(
-            f'<td class="{"n" if i == 0 else ""}">{escape(c)}</td>'
-            for i, c in enumerate(row)
-        )
-        + "</tr>"
-        for row in rows
-    )
-    return f'<div class="bk"><table><tr>{heads}</tr>{body}</table></div>'
-
-
-def backup_pages() -> list[str]:
-    """Return the four backup slides."""
-    glance = table(
-        ("Paper", "Main idea", "Data", "Key number", "Limit"),
-        [(g.paper, g.idea, g.data, g.number, g.limit) for g in AT_A_GLANCE],
-    )
-    facts = table(
-        ("Claim", "Number", "Paper", "Where"),
-        [(f.claim, f.number, f.source, f.where) for f in FACTS],
-    )
-    qa = "".join(
-        f'<div class="q">{escape(q)}</div><div class="a">{escape(a)}</div>'
-        for q, a in QUESTIONS
-    )
-    refs = table(("", "Paper", "DOI or source"), [(n, t, d) for n, t, d in REFERENCES])
-    checks = "".join(f"<div>{escape(line)}</div>" for line in NOT_CHECKED)
-    bodies = [
-        ("Papers at a glance, with the limit of each", glance),
-        ("Where each number on the slides comes from", facts),
-        (
-            "Likely hard questions, with short honest answers",
-            f'<div class="qa">{qa}</div>',
-        ),
-        (
-            "References, and what we did not check",
-            f'{refs}<div class="nc"><b>Not checked:</b>{checks}</div>',
-        ),
-    ]
-    return [
-        f'<section class="page rv">{backup_head(title, i)}{content}'
-        f"{foot(NAME_LINE, f'Backup {i} of {BACKUP_TOTAL}')}</section>"
-        for i, (title, content) in enumerate(bodies, start=1)
-    ]
-
-
 def main_pages() -> list[str]:
     """Return the ten main slides in order."""
     makers = {
@@ -351,7 +273,7 @@ def main_pages() -> list[str]:
 
 def build_html(css_path: str) -> str:
     """Return the whole deck as one HTML document."""
-    pages = "".join(main_pages() + backup_pages())
+    pages = "".join(main_pages())
     return (
         '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
         f'<title>Literature review</title><link rel="stylesheet" href="{css_path}">'

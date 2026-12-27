@@ -9,7 +9,6 @@ from pathlib import Path
 from thesis.slides.figures import build_all as cut_figures
 from thesis.slides.literature_review.notes import notes_paragraphs
 from thesis.slides.literature_review.pages import (
-    BACKUP_TOTAL,
     MAIN_TOTAL,
     build_html,
 )
@@ -31,8 +30,7 @@ def build_all(root: Path) -> Path:
     html_to_pdf(html, pdf)
     with tempfile.TemporaryDirectory() as tmp:
         pages = pdf_to_pngs(pdf, Path(tmp))
-        total = MAIN_TOTAL + BACKUP_TOTAL
-        build_pptx(pages, out / "literature_review.pptx", notes_paragraphs, total)
+        build_pptx(pages, out / "literature_review.pptx", notes_paragraphs, MAIN_TOTAL)
     (out / "presentation_script.md").write_text(script_markdown())
     script_html = out / "presentation_script_ipad.html"
     script_html.write_text(script_pdf_html())

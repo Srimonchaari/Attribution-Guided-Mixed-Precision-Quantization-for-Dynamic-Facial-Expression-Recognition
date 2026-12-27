@@ -9,7 +9,7 @@ from html.parser import HTMLParser
 
 from thesis.slides.literature_review.pages import main_pages
 
-NUMBER = re.compile(r"(?<![A-Za-z])\d+(?:[,.]\d+)*")
+NUMBER = re.compile(r"(?<![A-Za-z0-9])\d+(?:[,.]\d+)*")
 # Acronyms (UAR, CNN) and joined names (LeGrad, EfficientNet).
 TERM = re.compile(r"\b(?:[A-Z]{2,}[A-Za-z0-9]*|[A-Z][a-z]+[A-Z][A-Za-z0-9]*)\b")
 SKIP_CLASSES = {"foot", "prog"}

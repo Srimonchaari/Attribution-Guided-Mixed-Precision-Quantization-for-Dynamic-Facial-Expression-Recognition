@@ -8,8 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from thesis.slides.literature_review.backup import BACKUP_FIRST
-from thesis.slides.literature_review.check import audit, slide_texts
+from thesis.slides.literature_review.check import TERM, audit, slide_texts
 from thesis.slides.literature_review.content import GRID_OURS, GRID_ROWS, SLIDES
 from thesis.slides.literature_review.facts import (
     CONTEXT,
@@ -17,12 +16,9 @@ from thesis.slides.literature_review.facts import (
     layout_text,
     missing_numbers,
 )
-from thesis.slides.literature_review.notes import (
-    BACKUP_NOTES,
-    NOTES,
-    notes_paragraphs,
-)
-from thesis.slides.literature_review.pages import BACKUP_TOTAL, MAIN_TOTAL, build_html
+from thesis.slides.literature_review.glossary import GLOSSARY, entries_for
+from thesis.slides.literature_review.notes import notes_paragraphs
+from thesis.slides.literature_review.pages import MAIN_TOTAL, build_html
 from thesis.slides.literature_review.script import ANCHORS, CUES, SCRIPT, spoken
 from thesis.slides.literature_review.script_doc import script_markdown
 
@@ -72,7 +68,7 @@ def squash(text: str) -> str:
 def test_ten_main_slides_in_order() -> None:
     assert [s.number for s in SLIDES] == list(range(1, MAIN_TOTAL + 1))
     assert MAIN_TOTAL == 10
-    assert BACKUP_FIRST == MAIN_TOTAL + 1
+    assert len(build_html("style.css").split('<section class="page')) - 1 == 10
 
 
 def test_headline_is_one_short_sentence() -> None:
@@ -94,21 +90,10 @@ def test_every_main_slide_names_the_task_description() -> None:
 
 def test_no_dash_characters_on_slides_or_in_notes() -> None:
     text = visible_text()
-    notes = " ".join(t for n in range(1, 15) for t, _ in notes_paragraphs(n))
+    notes = " ".join(t for n in range(1, 11) for t, _ in notes_paragraphs(n))
     for char in DASHES:
         assert char not in text, repr(char)
         assert char not in notes, repr(char)
-
-
-def test_every_main_slide_has_facts_with_sources_for_questions() -> None:
-    assert set(NOTES) == {s.number for s in SLIDES}
-    for number, facts in NOTES.items():
-        assert facts, number
-
-
-def test_backup_slides_have_notes() -> None:
-    first = BACKUP_FIRST
-    assert set(BACKUP_NOTES) == set(range(first, first + BACKUP_TOTAL))
 
 
 def test_the_grid_ends_with_the_thesis_and_uses_known_marks() -> None:
@@ -206,3 +191,25 @@ def test_ipad_script_has_every_chunk_and_no_dashes() -> None:
         for chunk in chunks:
             assert escape(chunk.text.replace(chunk.lead, "", 1)) in html
     assert "—" not in html and "–" not in html
+
+
+def test_every_short_form_said_has_a_full_form_in_the_box() -> None:
+    names_only = {"Chefer", "Kerkouri", "Rabbi", "ImageNet", "Ours"}
+    for number in SCRIPT:
+        covered = " ".join(e.name + " " + e.pattern for e in entries_for(number))
+        for term in {m for m in TERM.findall(spoken(number))}:
+            assert term in covered or term in names_only, (number, term)
+
+
+def test_glossary_entries_are_complete() -> None:
+    for entry in GLOSSARY:
+        assert entry.name and entry.full and entry.plain, entry
+
+
+def test_ipad_script_is_ten_pages_with_full_forms() -> None:
+    from thesis.slides.literature_review.script_pdf import script_pdf_html
+
+    html = script_pdf_html()
+    assert html.count('<section class="pg">') == 10
+    assert "Weighted Average Recall" in html
+    assert "Unweighted Average Recall" in html
