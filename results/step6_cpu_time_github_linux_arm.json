@@ -1,0 +1,49 @@
+{
+  "tool": "torchao 0.18.0+git5f2baf9, torch 2.16.0+cpu",
+  "machine": "Linux aarch64",
+  "cpu": "Neoverse-V3",
+  "random_weights_and_clip": true,
+  "threads": 1,
+  "rounds": 12,
+  "check_clips": 0,
+  "seed": 0,
+  "first_layer_bits": 32,
+  "models": {
+    "full": {
+      "real_size_mb": 339.5,
+      "ms_per_clip_median": 4287.9,
+      "ms_per_clip_lowest": 4275.7,
+      "ms_per_clip_highest": 4289.5
+    },
+    "all_8_bit": {
+      "real_size_mb": 89.0,
+      "ms_per_clip_median": 2122.5,
+      "ms_per_clip_lowest": 2115.9,
+      "ms_per_clip_highest": 2124.3
+    },
+    "all_4_bit": {
+      "real_size_mb": 47.0,
+      "ms_per_clip_median": 4408.5,
+      "ms_per_clip_lowest": 4402.7,
+      "ms_per_clip_highest": 4410.4
+    },
+    "all_3_bit": {
+      "real_size_mb": 36.5,
+      "ms_per_clip_median": 4843.4,
+      "ms_per_clip_lowest": 4839.1,
+      "ms_per_clip_highest": 4851.7
+    },
+    "heatmap_way": {
+      "real_size_mb": 39.2,
+      "ms_per_clip_median": 4736.3,
+      "ms_per_clip_lowest": 4728.1,
+      "ms_per_clip_highest": 4739.2
+    },
+    "score_drop_way": {
+      "real_size_mb": 39.2,
+      "ms_per_clip_median": 4736.2,
+      "ms_per_clip_lowest": 4731.9,
+      "ms_per_clip_highest": 4743.7
+    }
+  }
+}

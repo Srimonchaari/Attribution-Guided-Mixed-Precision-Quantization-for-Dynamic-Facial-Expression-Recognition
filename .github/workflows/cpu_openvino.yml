@@ -1,0 +1,53 @@
+# Measures the CPU time of the small models with OpenVINO on Intel and AMD computers.
+# Random weights and a random clip: no DFEW data and no trained weights are used.
+# GitHub gives an Intel or an AMD computer by chance, so the same job runs four times.
+name: CPU time OpenVINO
+
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/cpu_openvino.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    strategy:
+      fail-fast: false
+      matrix:
+        copy: [1, 2, 3, 4]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      OMP_NUM_THREADS: 1
+      NAME: github_linux_x64_${{ matrix.copy }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the packages
+        run: |
+          pip install torch==2.16.0 torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install openvino==2026.5.1 torchao==0.18.0 timm einops numpy pillow
+      - name: Get the model code of the authors
+        run: |
+          git clone -q https://github.com/sunlicai/MAE-DFER authors
+          git -C authors checkout -q 81fcf589bb584a7a255e47af0e802c12b25f9eba
+          mkdir -p models/mae_dfer
+          cp authors/modeling_finetune.py models/mae_dfer/
+      - name: Measure
+        run: python -W ignore code/step6_cpu_openvino.py "$NAME"
+      - name: Show the result
+        run: |
+          python - <<'PY'
+          import json, os
+          name = os.environ["NAME"]
+          data = json.load(open(f"results/step6_cpu_openvino_{name}.json"))
+          print(f"::notice title={name}::" + json.dumps(data))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.NAME }}
+          path: results/step6_cpu_openvino_${{ env.NAME }}.json
