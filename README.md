@@ -4,7 +4,7 @@
 
 **In one line:** make a face emotion video model smaller, and test if heatmaps can show which parts must stay precise.
 
-![How the thesis works, steps T1 to T7](thesis/method_steps.svg)
+![How the thesis works, steps T1 to T7](thesis/method_picture.svg)
 
 ## Where we are
 
@@ -41,6 +41,7 @@ activations have 8 bit. The shrinking is simulated and the sizes are calculated.
 | 4 blocks at 4 bit, chosen by score drop | 36.2 MB | 73.09 | 60.80 |
 
 One fold only. Here the choice by score drop is slightly better. CPU latency is not measured yet.
+The recall for each emotion is in [results/step5_test.json](results/step5_test.json).
 
 ![Size and UAR of the small models on the test clips](thesis/graph_size_and_score.svg)
 
@@ -90,7 +91,7 @@ Can that tell us which blocks to keep precise?
 
 The data and the model weights are not in this repository. Ask the DFEW authors for access.
 
-Proposed and not final (marked * in the picture or not named in the task sheet): the model, the dataset, the bit numbers, and score drop as the sensitivity measure. The picture shows 8 bit as an example. The tests use 4 bit for the chosen blocks and 3 bit for the others.
+Proposed and not final (marked * in the picture or not named in the task sheet): the model, the dataset, the bit numbers, and score drop as the sensitivity measure. The tests use 4 bit for the chosen blocks, 3 bit for the others and 8 bit for the first and last layer.
 
 </details>
 

@@ -1,0 +1,320 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1402" width="880" height="1402" font-family="Helvetica, Arial, sans-serif"><rect width="880" height="1402" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2328"/></marker></defs>
+<text x="440" y="32" font-size="24" fill="#1f2328" text-anchor="middle" font-weight="bold">How the thesis works, step by step</text>
+<rect x="150" y="46" width="9" height="24" rx="2" fill="#2f6fd0" stroke="none"/>
+<text x="168" y="66" font-size="14" fill="#1f2328" text-anchor="start">32 bit (full)</text>
+<rect x="300" y="54" width="9" height="16" rx="2" fill="#3f9b57" stroke="none"/>
+<text x="318" y="66" font-size="14" fill="#1f2328" text-anchor="start">4 bit*</text>
+<rect x="405" y="61" width="9" height="9" rx="2" fill="#d64541" stroke="none"/>
+<text x="423" y="66" font-size="14" fill="#1f2328" text-anchor="start">3 bit* (2 bit* in the T3 example)</text>
+<rect x="12" y="84" width="856" height="160" rx="12" fill="#f7f8fa" stroke="#c8ced6"/>
+<rect x="26" y="98" width="38" height="22" rx="5" fill="#ffe14d" stroke="#b59000"/>
+<text x="45" y="114" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">T1</text>
+<text x="74" y="115" font-size="18" fill="#1f2328" text-anchor="start" font-weight="bold">Run the model as it is</text>
+<text x="74" y="136" font-size="14" fill="#59636e" text-anchor="start">Video clips go in. The model is not trained again.</text>
+<rect x="58" y="168" width="46" height="56" rx="4" fill="#eef1f5" stroke="#59636e"/>
+<rect x="49" y="163" width="46" height="56" rx="4" fill="#eef1f5" stroke="#59636e"/>
+<rect x="40" y="158" width="46" height="56" rx="4" fill="#eef1f5" stroke="#59636e"/>
+<ellipse cx="63.0" cy="186.0" rx="16.0" ry="17.9" fill="#f6d7b8" stroke="#8a6a4f" opacity="1"/>
+<ellipse cx="57.2" cy="182.8" rx="1.4" ry="1.8" fill="#1f2328" stroke="none" opacity="1"/>
+<ellipse cx="68.8" cy="182.8" rx="1.4" ry="1.8" fill="#1f2328" stroke="none" opacity="1"/>
+<ellipse cx="63.0" cy="194.3" rx="5.4" ry="1.6" fill="#9c3b35" stroke="none" opacity="1"/>
+<line x1="115" y1="192" x2="152" y2="192" stroke="#1f2328" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="160" y="170" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="171" y="170" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="182" y="170" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="193" y="170" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="204" y="170" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="215" y="170" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="226" y="170" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="237" y="170" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="248" y="170" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="259" y="170" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="270" y="170" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="281" y="170" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="292" y="170" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="303" y="170" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="314" y="170" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="325" y="170" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<line x1="345" y1="192" x2="382" y2="192" stroke="#1f2328" stroke-width="2.5" marker-end="url(#a)"/>
+<ellipse cx="420.0" cy="190.0" rx="24.0" ry="26.9" fill="#f6d7b8" stroke="#8a6a4f" opacity="1"/>
+<ellipse cx="411.4" cy="185.2" rx="2.2" ry="2.6" fill="#1f2328" stroke="none" opacity="1"/>
+<ellipse cx="428.6" cy="185.2" rx="2.2" ry="2.6" fill="#1f2328" stroke="none" opacity="1"/>
+<ellipse cx="420.0" cy="202.5" rx="8.2" ry="2.4" fill="#9c3b35" stroke="none" opacity="1"/>
+<text x="478" y="195" font-size="14" fill="#1f2328" text-anchor="middle">happy</text>
+<rect x="590" y="124" width="262" height="78" rx="8" fill="#ffffff" stroke="#8c959f"/>
+<text x="604" y="146" font-size="13" fill="#2f6fd0" text-anchor="start" font-weight="bold">What we get</text>
+<text x="604" y="168" font-size="13" fill="#1f2328" text-anchor="start">1. A score: how many are right</text>
+<text x="604" y="188" font-size="13" fill="#1f2328" text-anchor="start">2. A heatmap for each clip</text>
+<rect x="12" y="256" width="856" height="150" rx="12" fill="#f7f8fa" stroke="#c8ced6"/>
+<rect x="26" y="270" width="38" height="22" rx="5" fill="#ffe14d" stroke="#b59000"/>
+<text x="45" y="286" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">T2</text>
+<text x="74" y="287" font-size="18" fill="#1f2328" text-anchor="start" font-weight="bold">Shrink ALL blocks</text>
+<text x="74" y="308" font-size="14" fill="#59636e" text-anchor="start">This is the simple way. It shows what we lose.</text>
+<rect x="74" y="336" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="85" y="336" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="96" y="336" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="107" y="336" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="118" y="336" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="129" y="336" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="140" y="336" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="151" y="336" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="162" y="336" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="173" y="336" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="184" y="336" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="195" y="336" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="206" y="336" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="217" y="336" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="228" y="336" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="239" y="336" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<line x1="270" y1="359" x2="314" y2="359" stroke="#1f2328" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="322" y="367" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="333" y="367" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="344" y="367" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="355" y="367" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="366" y="367" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="377" y="367" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="388" y="367" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="399" y="367" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="410" y="367" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="421" y="367" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="432" y="367" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="443" y="367" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="454" y="367" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="465" y="367" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="476" y="367" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="487" y="367" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="590" y="290" width="262" height="98" rx="8" fill="#ffffff" stroke="#8c959f"/>
+<text x="604" y="312" font-size="13" fill="#2f6fd0" text-anchor="start" font-weight="bold">What we get</text>
+<text x="604" y="334" font-size="13" fill="#1f2328" text-anchor="start">New score and new heatmaps.</text>
+<text x="604" y="354" font-size="13" fill="#1f2328" text-anchor="start">Compare with T1:</text>
+<text x="604" y="374" font-size="13" fill="#1f2328" text-anchor="start">what got worse?</text>
+<rect x="12" y="418" width="856" height="300" rx="12" fill="#f7f8fa" stroke="#c8ced6"/>
+<rect x="26" y="432" width="38" height="22" rx="5" fill="#ffe14d" stroke="#b59000"/>
+<text x="45" y="448" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">T3</text>
+<text x="74" y="449" font-size="18" fill="#1f2328" text-anchor="start" font-weight="bold">Shrink ONE block, all others stay full</text>
+<text x="74" y="470" font-size="14" fill="#59636e" text-anchor="start">Example: only block 1 is small. We tried 4, 3 and 2 bit.</text>
+<rect x="74" y="532" width="8" height="8" rx="2" fill="#d64541" stroke="none"/>
+<rect x="85" y="494" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="96" y="494" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="107" y="494" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="118" y="494" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="129" y="494" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="140" y="494" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="151" y="494" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="162" y="494" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="173" y="494" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="184" y="494" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="195" y="494" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="206" y="494" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="217" y="494" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="228" y="494" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<rect x="239" y="494" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
+<text x="84" y="560" font-size="12" fill="#d64541" text-anchor="middle" font-weight="bold">block 1</text>
+<text x="300" y="530" font-size="14" fill="#59636e" text-anchor="start">Then block 2, then 3, ...</text>
+<text x="74" y="588" font-size="14" fill="#1f2328" text-anchor="start">The heatmap is a colour picture drawn on top of the face.</text>
+<ellipse cx="130.0" cy="644.0" rx="30.0" ry="33.6" fill="#f6d7b8" stroke="#8a6a4f" opacity="1"/>
+<ellipse cx="130.0" cy="660.5" rx="18.6" ry="11.5" fill="#ffd54a" stroke="none" opacity="0.75"/>
+<ellipse cx="130.0" cy="660.5" rx="13.2" ry="8.2" fill="#ff8c2b" stroke="none" opacity="0.75"/>
+<ellipse cx="130.0" cy="660.5" rx="7.5" ry="4.7" fill="#e0301e" stroke="none" opacity="0.75"/>
+<ellipse cx="119.2" cy="638.0" rx="2.7" ry="3.3" fill="#1f2328" stroke="none" opacity="1"/>
+<ellipse cx="140.8" cy="638.0" rx="2.7" ry="3.3" fill="#1f2328" stroke="none" opacity="1"/>
+<ellipse cx="130.0" cy="659.6" rx="10.2" ry="3.0" fill="#9c3b35" stroke="none" opacity="1"/>
+<ellipse cx="290.0" cy="644.0" rx="30.0" ry="33.6" fill="#f6d7b8" stroke="#8a6a4f" opacity="1"/>
+<ellipse cx="290.0" cy="623.6" rx="18.6" ry="11.5" fill="#ffd54a" stroke="none" opacity="0.75"/>
+<ellipse cx="290.0" cy="623.6" rx="13.2" ry="8.2" fill="#ff8c2b" stroke="none" opacity="0.75"/>
+<ellipse cx="290.0" cy="623.6" rx="7.5" ry="4.7" fill="#e0301e" stroke="none" opacity="0.75"/>
+<ellipse cx="279.2" cy="638.0" rx="2.7" ry="3.3" fill="#1f2328" stroke="none" opacity="1"/>
+<ellipse cx="300.8" cy="638.0" rx="2.7" ry="3.3" fill="#1f2328" stroke="none" opacity="1"/>
+<ellipse cx="290.0" cy="659.6" rx="10.2" ry="3.0" fill="#9c3b35" stroke="none" opacity="1"/>
+<line x1="180" y1="644" x2="238" y2="644" stroke="#1f2328" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="130" y="696" font-size="12" fill="#59636e" text-anchor="middle">full model (T1)</text>
+<text x="290" y="696" font-size="12" fill="#59636e" text-anchor="middle">one block small</text>
+<text x="360" y="632" font-size="13" fill="#1f2328" text-anchor="start">The heatmap can move,</text>
+<text x="360" y="650" font-size="13" fill="#1f2328" text-anchor="start">here to the forehead.</text>
+<text x="360" y="670" font-size="12" fill="#59636e" text-anchor="start">(drawing, not a result)</text>
+<rect x="590" y="458" width="262" height="158" rx="8" fill="#ffffff" stroke="#8c959f"/>
+<text x="604" y="480" font-size="13" fill="#2f6fd0" text-anchor="start" font-weight="bold">What we get</text>
+<text x="604" y="502" font-size="13" fill="#1f2328" text-anchor="start">Two numbers for block 1 at 2 bit:</text>
+<text x="604" y="522" font-size="13" fill="#1f2328" text-anchor="start">A. score drop*: 72 UAR points</text>
+<text x="604" y="542" font-size="13" fill="#1f2328" text-anchor="start">    (this is sensitivity)</text>
+<text x="604" y="562" font-size="13" fill="#1f2328" text-anchor="start">B. heatmap change*: 0.98</text>
+<text x="604" y="582" font-size="13" fill="#1f2328" text-anchor="start">    (0 = same heatmap)</text>
+<text x="604" y="602" font-size="13" fill="#1f2328" text-anchor="start">Question: do A and B agree?</text>
+<rect x="12" y="730" width="856" height="190" rx="12" fill="#f7f8fa" stroke="#c8ced6"/>
+<rect x="26" y="744" width="38" height="22" rx="5" fill="#ffe14d" stroke="#b59000"/>
+<text x="45" y="760" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">T4</text>
+<text x="74" y="761" font-size="18" fill="#1f2328" text-anchor="start" font-weight="bold">Build a mixed model</text>
+<text x="74" y="782" font-size="14" fill="#59636e" text-anchor="start">The 4 blocks with the largest heatmap change get 4 bit, the rest 3 bit.</text>
+<text x="74" y="814" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold">Block 1</text>
+<text x="145" y="814" font-size="14" fill="#1f2328" text-anchor="start">heatmap change 0.98</text>
+<line x1="306" y1="809" x2="336" y2="809" stroke="#1f2328" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="344" y="814" font-size="14" fill="#3f9b57" text-anchor="start" font-weight="bold">4 bit</text>
+<text x="74" y="842" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold">Block 15</text>
+<text x="145" y="842" font-size="14" fill="#1f2328" text-anchor="start">heatmap change 0.28</text>
+<line x1="306" y1="837" x2="336" y2="837" stroke="#1f2328" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="344" y="842" font-size="14" fill="#3f9b57" text-anchor="start" font-weight="bold">4 bit</text>
+<text x="74" y="870" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold">Block 5</text>
+<text x="145" y="870" font-size="14" fill="#1f2328" text-anchor="start">heatmap change 0.10</text>
+<line x1="306" y1="865" x2="336" y2="865" stroke="#1f2328" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="344" y="870" font-size="14" fill="#d64541" text-anchor="start" font-weight="bold">3 bit</text>
+<text x="74" y="902" font-size="13" fill="#59636e" text-anchor="start">First and last layer: always 8 bit*</text>
+<rect x="400" y="842" width="7" height="28" rx="2" fill="#3f9b57" stroke="none"/>
+<rect x="410" y="855" width="7" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="420" y="842" width="7" height="28" rx="2" fill="#3f9b57" stroke="none"/>
+<rect x="430" y="855" width="7" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="440" y="855" width="7" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="450" y="855" width="7" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="460" y="855" width="7" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="470" y="855" width="7" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="480" y="855" width="7" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="490" y="855" width="7" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="500" y="855" width="7" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="510" y="855" width="7" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="520" y="855" width="7" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="530" y="842" width="7" height="28" rx="2" fill="#3f9b57" stroke="none"/>
+<rect x="540" y="842" width="7" height="28" rx="2" fill="#3f9b57" stroke="none"/>
+<rect x="550" y="855" width="7" height="15" rx="2" fill="#d64541" stroke="none"/>
+<text x="484" y="890" font-size="12" fill="#3f9b57" text-anchor="middle" font-weight="bold">4 bit: blocks 1, 3, 14, 15</text>
+<rect x="590" y="796" width="262" height="98" rx="8" fill="#ffffff" stroke="#8c959f"/>
+<text x="604" y="818" font-size="13" fill="#2f6fd0" text-anchor="start" font-weight="bold">What we get</text>
+<text x="604" y="840" font-size="13" fill="#1f2328" text-anchor="start">One new model: ours.</text>
+<text x="604" y="860" font-size="13" fill="#1f2328" text-anchor="start">A second one is built the same</text>
+<text x="604" y="880" font-size="13" fill="#1f2328" text-anchor="start">way, but using number A.</text>
+<rect x="12" y="932" width="856" height="150" rx="12" fill="#f7f8fa" stroke="#c8ced6"/>
+<rect x="26" y="946" width="38" height="22" rx="5" fill="#ffe14d" stroke="#b59000"/>
+<text x="45" y="962" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">T5</text>
+<text x="74" y="963" font-size="18" fill="#1f2328" text-anchor="start" font-weight="bold">Compare the small models</text>
+<text x="74" y="984" font-size="14" fill="#59636e" text-anchor="start">The two mixed models have the same size, so their comparison is fair.</text>
+<rect x="74" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="85" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="96" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="107" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="118" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="129" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="140" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="151" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="162" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="173" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="184" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="195" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="206" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="217" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="228" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="239" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<text x="161" y="1066" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">Uniform: all 3 bit</text>
+<rect x="335" y="1016" width="8" height="28" rx="2" fill="#3f9b57" stroke="none"/>
+<rect x="346" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="357" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="368" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="379" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="390" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="401" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="412" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="423" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="434" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="445" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="456" y="1016" width="8" height="28" rx="2" fill="#3f9b57" stroke="none"/>
+<rect x="467" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="478" y="1016" width="8" height="28" rx="2" fill="#3f9b57" stroke="none"/>
+<rect x="489" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="500" y="1016" width="8" height="28" rx="2" fill="#3f9b57" stroke="none"/>
+<text x="422" y="1066" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">Chosen by score drop</text>
+<rect x="596" y="1016" width="8" height="28" rx="2" fill="#3f9b57" stroke="none"/>
+<rect x="607" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="618" y="1016" width="8" height="28" rx="2" fill="#3f9b57" stroke="none"/>
+<rect x="629" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="640" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="651" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="662" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="673" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="684" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="695" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="706" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="717" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="728" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<rect x="739" y="1016" width="8" height="28" rx="2" fill="#3f9b57" stroke="none"/>
+<rect x="750" y="1016" width="8" height="28" rx="2" fill="#3f9b57" stroke="none"/>
+<rect x="761" y="1029" width="8" height="15" rx="2" fill="#d64541" stroke="none"/>
+<text x="683" y="1066" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">Chosen by heatmap (ours)</text>
+<rect x="12" y="1094" width="856" height="234" rx="12" fill="#f7f8fa" stroke="#c8ced6"/>
+<rect x="26" y="1108" width="38" height="22" rx="5" fill="#ffe14d" stroke="#b59000"/>
+<text x="45" y="1124" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">T6</text>
+<text x="74" y="1125" font-size="18" fill="#1f2328" text-anchor="start" font-weight="bold">The result so far</text>
+<text x="74" y="1146" font-size="14" fill="#59636e" text-anchor="start">DFEW fold 1, 2,341 test clips. Simulated, sizes calculated. CPU time is still open.</text>
+<rect x="74" y="1160" width="256" height="23" rx="0" fill="#e9edf2" stroke="#8c959f"/>
+<text x="202.0" y="1176" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">Model</text>
+<rect x="330" y="1160" width="120" height="23" rx="0" fill="#e9edf2" stroke="#8c959f"/>
+<text x="390.0" y="1176" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">WAR</text>
+<rect x="450" y="1160" width="120" height="23" rx="0" fill="#e9edf2" stroke="#8c959f"/>
+<text x="510.0" y="1176" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">UAR</text>
+<rect x="570" y="1160" width="130" height="23" rx="0" fill="#e9edf2" stroke="#8c959f"/>
+<text x="635.0" y="1176" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">Size in MB</text>
+<rect x="700" y="1160" width="130" height="23" rx="0" fill="#e9edf2" stroke="#8c959f"/>
+<text x="765.0" y="1176" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">CPU time</text>
+<rect x="74" y="1183" width="256" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
+<text x="202.0" y="1199" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">Full (T1)</text>
+<rect x="330" y="1183" width="120" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
+<text x="390.0" y="1199" font-size="13" fill="#1f2328" text-anchor="middle">74.97</text>
+<rect x="450" y="1183" width="120" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
+<text x="510.0" y="1199" font-size="13" fill="#1f2328" text-anchor="middle">62.20</text>
+<rect x="570" y="1183" width="130" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
+<text x="635.0" y="1199" font-size="13" fill="#1f2328" text-anchor="middle">339.5</text>
+<rect x="700" y="1183" width="130" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
+<text x="765.0" y="1199" font-size="13" fill="#1f2328" text-anchor="middle">?</text>
+<rect x="74" y="1206" width="256" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
+<text x="202.0" y="1222" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">Uniform 8 bit</text>
+<rect x="330" y="1206" width="120" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
+<text x="390.0" y="1222" font-size="13" fill="#1f2328" text-anchor="middle">74.93</text>
+<rect x="450" y="1206" width="120" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
+<text x="510.0" y="1222" font-size="13" fill="#1f2328" text-anchor="middle">61.65</text>
+<rect x="570" y="1206" width="130" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
+<text x="635.0" y="1222" font-size="13" fill="#1f2328" text-anchor="middle">86.0</text>
+<rect x="700" y="1206" width="130" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
+<text x="765.0" y="1222" font-size="13" fill="#1f2328" text-anchor="middle">?</text>
+<rect x="74" y="1229" width="256" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
+<text x="202.0" y="1245" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">Uniform 4 bit</text>
+<rect x="330" y="1229" width="120" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
+<text x="390.0" y="1245" font-size="13" fill="#1f2328" text-anchor="middle">74.20</text>
+<rect x="450" y="1229" width="120" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
+<text x="510.0" y="1245" font-size="13" fill="#1f2328" text-anchor="middle">61.77</text>
+<rect x="570" y="1229" width="130" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
+<text x="635.0" y="1245" font-size="13" fill="#1f2328" text-anchor="middle">44.1</text>
+<rect x="700" y="1229" width="130" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
+<text x="765.0" y="1245" font-size="13" fill="#1f2328" text-anchor="middle">?</text>
+<rect x="74" y="1252" width="256" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
+<text x="202.0" y="1268" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">Uniform 3 bit</text>
+<rect x="330" y="1252" width="120" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
+<text x="390.0" y="1268" font-size="13" fill="#1f2328" text-anchor="middle">69.16</text>
+<rect x="450" y="1252" width="120" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
+<text x="510.0" y="1268" font-size="13" fill="#1f2328" text-anchor="middle">57.58</text>
+<rect x="570" y="1252" width="130" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
+<text x="635.0" y="1268" font-size="13" fill="#1f2328" text-anchor="middle">33.6</text>
+<rect x="700" y="1252" width="130" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
+<text x="765.0" y="1268" font-size="13" fill="#1f2328" text-anchor="middle">?</text>
+<rect x="74" y="1275" width="256" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
+<text x="202.0" y="1291" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">Chosen by score drop</text>
+<rect x="330" y="1275" width="120" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
+<text x="390.0" y="1291" font-size="13" fill="#1f2328" text-anchor="middle">73.09</text>
+<rect x="450" y="1275" width="120" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
+<text x="510.0" y="1291" font-size="13" fill="#1f2328" text-anchor="middle">60.80</text>
+<rect x="570" y="1275" width="130" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
+<text x="635.0" y="1291" font-size="13" fill="#1f2328" text-anchor="middle">36.2</text>
+<rect x="700" y="1275" width="130" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
+<text x="765.0" y="1291" font-size="13" fill="#1f2328" text-anchor="middle">?</text>
+<rect x="74" y="1298" width="256" height="23" rx="0" fill="#eaf2ff" stroke="#8c959f"/>
+<text x="202.0" y="1314" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">Chosen by heatmap (ours)</text>
+<rect x="330" y="1298" width="120" height="23" rx="0" fill="#eaf2ff" stroke="#8c959f"/>
+<text x="390.0" y="1314" font-size="13" fill="#1f2328" text-anchor="middle">72.32</text>
+<rect x="450" y="1298" width="120" height="23" rx="0" fill="#eaf2ff" stroke="#8c959f"/>
+<text x="510.0" y="1314" font-size="13" fill="#1f2328" text-anchor="middle">59.98</text>
+<rect x="570" y="1298" width="130" height="23" rx="0" fill="#eaf2ff" stroke="#8c959f"/>
+<text x="635.0" y="1314" font-size="13" fill="#1f2328" text-anchor="middle">36.2</text>
+<rect x="700" y="1298" width="130" height="23" rx="0" fill="#eaf2ff" stroke="#8c959f"/>
+<text x="765.0" y="1314" font-size="13" fill="#1f2328" text-anchor="middle">?</text>
+<rect x="12" y="1340" width="856" height="30" rx="8" fill="#fff8c5" stroke="#b59000"/>
+<rect x="20" y="1344" width="38" height="22" rx="5" fill="#ffe14d" stroke="#b59000"/>
+<text x="39" y="1360" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">T7</text>
+<text x="455" y="1360" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">Choose blocks (T3, T4) with validation clips. Use test clips only for the table (T5, T6).</text>
+<text x="440" y="1390" font-size="12" fill="#59636e" text-anchor="middle">* our proposal, the task sheet does not name it. Bar heights are not to scale.</text>
+</svg>
