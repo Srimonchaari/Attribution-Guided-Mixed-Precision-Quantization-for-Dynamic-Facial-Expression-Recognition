@@ -1,6 +1,7 @@
 """Step 5: join the test results of all five folds. The rules are in D38.
 
 The main number is the mean over the folds of UAR heatmap way minus score drop way.
+It also writes the table of all folds into the README, between two hidden marks.
 """
 
 import csv
@@ -12,6 +13,19 @@ from step1_baseline import EMOTIONS, ROOT, SEED
 
 DRAWS = 2000
 FOLDS = range(1, 6)
+AUTHORS = {  # their README, one number for each fold
+    "WAR": [74.88, 72.49, 74.91, 74.05, 75.81],
+    "UAR": [62.59, 61.96, 64.00, 63.07, 65.42],
+}
+NAMES = {
+    "full": "Full model",
+    "all_8_bit": "All blocks 8 bit",
+    "all_4_bit": "All blocks 4 bit",
+    "all_3_bit": "All blocks 3 bit",
+    "heatmap_way": "4 blocks at 4 bit, chosen by heatmap change",
+    "score_drop_way": "4 blocks at 4 bit, chosen by score drop",
+}
+START, END = "<!-- five folds -->\n", "<!-- end of five folds -->\n"
 PAIRS = [
     ("heatmap_way", "score_drop_way"),
     ("heatmap_way", "all_3_bit"),
@@ -62,6 +76,59 @@ def gap(folds: list, first: str, second: str) -> dict:
     }
 
 
+def verdict(main_gap: dict) -> str:
+    """Say who is better by the rule of D38, fixed before the tests."""
+    low, high = main_gap["95_percent_range"]
+    if low <= 0 <= high:
+        return "The range contains 0, so there is no clear winner."
+    better = "heatmap change" if low > 0 else "score drop"
+    return f"The range does not contain 0, so the choice by {better} is better here."
+
+
+def readme_part(result: dict) -> str:
+    """Write the README table from the joined result."""
+    lines = [
+        "All five folds, 11,697 test clips, mean of the folds. The rules were fixed",
+        "before folds 2 to 5 were tested. Simulated, sizes are calculated.",
+        "",
+        "| Model | WAR | UAR | UAR in folds 1 to 5 |",
+        "| --- | --- | --- | --- |",
+    ]
+    rows = {"Full model, authors": AUTHORS}
+    rows |= {
+        NAMES[k]: {kind: m[kind]["folds"] for kind in ("WAR", "UAR")}
+        for k, m in result["models"].items()
+    }
+    for name, scores in rows.items():
+        war, uar = (float(np.mean(scores[kind])) for kind in ("WAR", "UAR"))
+        folds = ", ".join(f"{value:.2f}" for value in scores["UAR"])
+        lines.append(f"| {name} | {war:.2f} | {uar:.2f} | {folds} |")
+    gap_now = result["uar_gaps"]["heatmap_way_minus_score_drop_way"]
+    low, high = gap_now["95_percent_range"]
+    lines += [
+        "",
+        f"UAR by heatmap change minus UAR by score drop: {gap_now['mean']:.2f} points",
+        f"(95 percent range {low:.2f} to {high:.2f}). {verdict(gap_now)}",
+        "",
+        "![UAR of every model in all five folds](thesis/graph_five_folds.svg)",
+        "",
+    ]
+    return START + "\n".join(lines) + END
+
+
+def update_readme(part: str) -> None:
+    """Replace the old table in the README, or add it before the CPU times."""
+    file = ROOT / "README.md"
+    text = file.read_text()
+    if START in text:
+        before, rest = text.split(START)
+        text = before + part + rest.split(END)[1]
+    else:
+        place = "CPU time and size of really shrunk models"
+        text = text.replace(place, part + "\n" + place, 1)
+    file.write_text(text)
+
+
 def main() -> None:
     """Average the scores and compare the models over all folds."""
     tests = [
@@ -92,6 +159,7 @@ def main() -> None:
     result["uar_gaps"] = {f"{a}_minus_{b}": gap(folds, a, b) for a, b in PAIRS}
     text = json.dumps(result, indent=2)
     (ROOT / "results/step5_all_folds.json").write_text(text + "\n")
+    update_readme(readme_part(result))
     print(text)
 
 

@@ -4,6 +4,7 @@ import pytest
 
 import step6_graphs
 from step1_baseline import ROOT
+from step5_all_folds import readme_part
 from step6_graphs import read
 
 README = (ROOT / "README.md").read_text()
@@ -53,6 +54,12 @@ def test_cpu_times_on_github(file) -> None:
     models = read(file.stem)["models"].values()
     row = " | ".join(f"{model['ms_per_clip_median']:.0f}" for model in models)
     assert f" | {row} |" in README
+
+
+def test_five_folds() -> None:
+    """The table of all folds is the one made from the joined result."""
+    if (ROOT / "results/step5_all_folds.json").exists():
+        assert readme_part(read("step5_all_folds")) in README
 
 
 def test_graphs(monkeypatch, tmp_path) -> None:

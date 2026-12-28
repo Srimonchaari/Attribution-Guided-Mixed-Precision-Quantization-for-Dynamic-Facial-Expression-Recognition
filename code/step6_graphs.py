@@ -140,6 +140,42 @@ def healing() -> None:
     save(figure, "graph_healing")
 
 
+def five_folds() -> None:
+    """Graph 5: every fold as a small dot, the mean as a large one."""
+    data = read("step5_all_folds")
+    names = {
+        "full": ("Full model", INK),
+        "all_8_bit": ("All blocks 8 bit", GREY),
+        "all_4_bit": ("All blocks 4 bit", GREY),
+        "all_3_bit": ("All blocks 3 bit", GREY),
+        "heatmap_way": ("4 blocks by heatmap change", BLUE),
+        "score_drop_way": ("4 blocks by score drop", ORANGE),
+    }
+    figure, axis = canvas(
+        "All five folds: score of every model",
+        "DFEW, 11,697 test clips. Large dot: mean. Small dots: the folds. Simulated.",
+        "UAR in percent (axis does not start at 0)",
+        "",
+    )
+    figure.subplots_adjust(left=0.27)
+    for row, (key, (_, colour)) in enumerate(names.items()):
+        score = data["models"][key]["UAR"]
+        axis.scatter(score["folds"], [row] * 5, s=28, color=colour, alpha=0.45)
+        axis.scatter(score["mean"], row, color=colour, **DOT)
+        axis.annotate(
+            f"{score['mean']:.2f}",
+            (score["mean"], row),
+            (0, 9),
+            textcoords="offset points",
+            ha="center",
+            color=INK,
+        )
+    axis.set_yticks(range(len(names)), [label for label, _ in names.values()])
+    axis.tick_params(axis="y", colors=INK)
+    axis.set_ylim(5.5, -0.7)
+    save(figure, "graph_five_folds")
+
+
 def cpu_time() -> None:
     """Graph 4: CPU time of every model, one small graph for each computer."""
     bars = {
@@ -183,6 +219,8 @@ def main() -> None:
     heatmap_and_score()
     healing()
     cpu_time()
+    if (ROOT / "results/step5_all_folds.json").exists():
+        five_folds()
 
 
 if __name__ == "__main__":
