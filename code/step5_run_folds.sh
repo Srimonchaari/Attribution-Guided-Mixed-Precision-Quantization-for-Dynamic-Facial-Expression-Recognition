@@ -16,6 +16,15 @@ one_fold() {
         $RUN code/step5_test.py > /dev/null
 }
 
+push() {  # try again if the internet is away for a moment
+    for try in 1 2 3 4 5 6; do
+        git push -q origin "$1" && return 0
+        say "push of $1 did not work, try $try"
+        sleep 60
+    done
+    return 1
+}
+
 checks_are_green() {
     .venv/bin/python - "$(git rev-parse HEAD)" <<'PY'
 import json, sys, time, urllib.request
@@ -25,7 +34,7 @@ REPO = (
     "for-Dynamic-Facial-Expression-Recognition"
 )
 address = f"https://api.github.com/repos/{REPO}/commits/{sys.argv[1]}/check-runs"
-for _ in range(20):
+for _ in range(40):
     time.sleep(30)
     try:
         runs = json.load(urllib.request.urlopen(address, timeout=20))["check_runs"]
@@ -45,9 +54,9 @@ publish() {
         results/step5_all_folds.json &&
         git commit -qm "Add the test results of all five folds" || { say "no commit"; return; }
     say "graph is drawn and results are committed"
-    git push -q origin all-folds || { say "push failed, the work is saved here"; return; }
+    push all-folds || { say "push failed, the work is saved here"; return; }
     if checks_are_green; then
-        git push -q origin all-folds:main && say "all checks green, pushed to main"
+        push all-folds:main && say "all checks green, pushed to main"
     else
         say "checks not green, the work waits on the branch all-folds"
     fi
@@ -81,6 +90,12 @@ if [ "$1" = "shutdown" ]; then
         say "notes/keep_on exists, the Mac stays on"
     else
         say "shutting down"
+        sync
+        osascript -e 'tell application "System Events" to shut down'
+        sleep 180
+        say "still on, an app may block it. Closing the editor and trying again"
+        pkill -TERM -f "/Applications/Antigravity IDE.app/Contents/MacOS/"
+        sleep 20
         sync
         osascript -e 'tell application "System Events" to shut down' ||
             say "the Mac refused to shut down"
