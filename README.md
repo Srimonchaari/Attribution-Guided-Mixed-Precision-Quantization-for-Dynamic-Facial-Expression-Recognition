@@ -54,8 +54,27 @@ CPU time and size of really shrunk models (Apple M5, one thread, one clip, media
 | 4 blocks at 4 bit, chosen by heatmap change | 39.2 MB | 1499 ms |
 | 4 blocks at 4 bit, chosen by score drop | 39.2 MB | 1500 ms |
 
-The small models need much less memory but are slower here. This is one computer and one tool
-([torchao](https://github.com/pytorch/ao) 0.18.0, built from source for its ARM parts). The first layer stays at 32 bit in this test.
+The small models need much less memory but are slower on this Mac. The tool is
+[torchao](https://github.com/pytorch/ao) 0.18.0, built from source for its ARM parts.
+The first layer stays at 32 bit in all CPU tests.
+
+The same test on GitHub's computers, in ms for one clip:
+
+| Computer | Tool | Full | 8 bit | 4 bit | 3 bit | By heatmap | By score drop |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Apple M1, shared | torchao | 2318 | 2608 | 3239 | 3734 | 3616 | 3364 |
+| ARM Neoverse V3 | torchao | 4288 | 2122 | 4408 | 4843 | 4736 | 4736 |
+| AMD EPYC 7763 | OpenVINO | 2324 | 2511 | 2518 | 2489 | 2482 | 2483 |
+| AMD EPYC 7763, second run | OpenVINO | 2352 | 2506 | 2517 | 2520 | 2516 | 2509 |
+| AMD EPYC 9V74 | OpenVINO | 1954 | 979 | 971 | 944 | 950 | 954 |
+| AMD EPYC 9V45 | OpenVINO | 1120 | 677 | 674 | 644 | 656 | 651 |
+
+On the two newer AMD processors and [OpenVINO](https://github.com/openvinotoolkit/openvino) 2026.5.1 the
+mixed models are about 1.7 to 2.1 times faster than the full model. On the older AMD 7763 they are a little slower.
+So the speed depends on the processor and the tool. These runs use random weights and a random clip, so no DFEW data
+leaves my computer. No Intel processor was tested yet.
+
+![CPU time of all models on six computers](thesis/graph_cpu_time.svg)
 
 The recall for each emotion is in [results/step5_test.json](results/step5_test.json).
 

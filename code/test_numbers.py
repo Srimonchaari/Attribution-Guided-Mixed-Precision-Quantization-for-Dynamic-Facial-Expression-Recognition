@@ -47,6 +47,14 @@ def test_cpu_times(key: str) -> None:
     assert f"| {name} | {size:.1f} MB | {time:.0f} ms |" in README
 
 
+@pytest.mark.parametrize("file", sorted((ROOT / "results").glob("step6_*_github_*")))
+def test_cpu_times_on_github(file) -> None:
+    """The six times of each GitHub computer stand in one table row."""
+    models = read(file.stem)["models"].values()
+    row = " | ".join(f"{model['ms_per_clip_median']:.0f}" for model in models)
+    assert f" | {row} |" in README
+
+
 def test_graphs(monkeypatch, tmp_path) -> None:
     """Draw every graph again and compare it with the saved one."""
 

@@ -11,6 +11,14 @@ from step1_baseline import ROOT
 
 BLUE, ORANGE, GREY = "#257de0", "#f47230", "#8a8a8a"
 INK, SOFT = "#191919", "#666666"
+COMPUTERS = {
+    "step6_cpu_time": "Apple M5 (my Mac)",
+    "step6_cpu_time_github_mac_m1": "Apple M1 (shared, times vary)",
+    "step6_cpu_time_github_linux_arm": "ARM Neoverse V3",
+    "step6_cpu_openvino_github_linux_x64_1": "AMD EPYC 7763",
+    "step6_cpu_openvino_github_linux_x64_4": "AMD EPYC 9V74",
+    "step6_cpu_openvino_github_linux_x64_2": "AMD EPYC 9V45",
+}
 DOT = {"s": 90, "edgecolors": "white", "linewidths": 1.5, "zorder": 3}
 
 
@@ -132,12 +140,49 @@ def healing() -> None:
     save(figure, "graph_healing")
 
 
+def cpu_time() -> None:
+    """Graph 4: CPU time of every model, one small graph for each computer."""
+    bars = {
+        "full": ("Full model", INK),
+        "all_8_bit": ("All blocks 8 bit", GREY),
+        "all_4_bit": ("All blocks 4 bit", GREY),
+        "all_3_bit": ("All blocks 3 bit", GREY),
+        "heatmap_way": ("4 blocks by heatmap change", BLUE),
+        "score_drop_way": ("4 blocks by score drop", ORANGE),
+    }
+    names, colours = zip(*bars.values(), strict=True)
+    figure, axes = plt.subplots(2, 3, figsize=(10, 5.6), sharey=True)
+    figure.subplots_adjust(0.225, 0.05, 0.97, 0.8, wspace=0.12, hspace=0.35)
+    title = "Small models are faster on some processors and slower on others"
+    note = (
+        "Milliseconds for one clip, one thread, median of 12 rounds. Shorter is "
+        "faster. Dashed line: full model.\nEach computer has its own scale. "
+        "Top row: torchao. Bottom row: OpenVINO. GitHub computers use random weights."
+    )
+    figure.text(0.02, 0.945, title, fontsize=13, weight="bold", color=INK)
+    figure.text(0.02, 0.87, note, fontsize=9, color=SOFT)
+    for axis, (file, computer) in zip(axes.flat, COMPUTERS.items(), strict=True):
+        models = read(file)["models"]
+        times = [models[key]["ms_per_clip_median"] for key in bars]
+        drawn = axis.barh(names, times, color=colours, height=0.62)
+        axis.bar_label(drawn, fmt="%.0f", padding=4, color=INK, fontsize=9)
+        axis.axvline(times[0], color=INK, linewidth=1, linestyle=(0, (4, 3)))
+        axis.set_title(computer, fontsize=10, loc="left", color=INK)
+        axis.set(xlim=(0, 1.22 * max(times)), xticks=[])
+        axis.tick_params(colors=INK, length=0)
+        axis.spines[["top", "right", "bottom"]].set_visible(False)
+        axis.spines["left"].set_color("#cccccc")
+    axes[0, 0].invert_yaxis()
+    save(figure, "graph_cpu_time")
+
+
 def main() -> None:
     """Draw all graphs."""
     plt.rcParams.update({"font.size": 10, "svg.hashsalt": "thesis"})
     size_and_score()
     heatmap_and_score()
     healing()
+    cpu_time()
 
 
 if __name__ == "__main__":

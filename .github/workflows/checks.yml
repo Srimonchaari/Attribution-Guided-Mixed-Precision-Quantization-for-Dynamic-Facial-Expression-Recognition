@@ -43,7 +43,7 @@ jobs:
       - uses: actions/setup-python@v6
         with: { python-version: "3.14" }
       - run: pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
-      - run: pip install pytest==9.2.0 numpy==2.5.5 pillow==13.0.0 matplotlib==3.11.2
+      - run: pip install pytest==9.2.0 einops==0.8.2 numpy==2.5.5 pillow==13.0.0 matplotlib==3.11.2
       - run: pytest -v code/test_shrinking.py
 
   numbers_match:
@@ -55,7 +55,7 @@ jobs:
       - uses: actions/setup-python@v6
         with: { python-version: "3.14" }
       - run: pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
-      - run: pip install pytest==9.2.0 numpy==2.5.5 pillow==13.0.0 matplotlib==3.11.2
+      - run: pip install pytest==9.2.0 einops==0.8.2 numpy==2.5.5 pillow==13.0.0 matplotlib==3.11.2
       - run: pytest -v code/test_numbers.py
 
   no_private_data:

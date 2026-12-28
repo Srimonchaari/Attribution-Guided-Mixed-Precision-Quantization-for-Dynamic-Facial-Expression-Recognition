@@ -1,0 +1,55 @@
+{
+  "tool": "openvino 2026.5.1-23908-ab249a03430-releases/2026/5.1",
+  "machine": "Linux x86_64",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "capabilities": [
+    "FP32",
+    "INT8",
+    "BIN",
+    "EXPORT_IMPORT"
+  ],
+  "activation_group_size": 32,
+  "threads": 1,
+  "rounds": 12,
+  "seed": 0,
+  "random_weights_and_clip": true,
+  "first_layer_bits": 32,
+  "models": {
+    "full": {
+      "real_size_mb": 342.0,
+      "ms_per_clip_median": 2352.1,
+      "ms_per_clip_lowest": 2345.2,
+      "ms_per_clip_highest": 2371.6
+    },
+    "all_8_bit": {
+      "real_size_mb": 90.9,
+      "ms_per_clip_median": 2506.3,
+      "ms_per_clip_lowest": 2499.0,
+      "ms_per_clip_highest": 2524.8
+    },
+    "all_4_bit": {
+      "real_size_mb": 49.0,
+      "ms_per_clip_median": 2516.8,
+      "ms_per_clip_lowest": 2512.1,
+      "ms_per_clip_highest": 2545.3
+    },
+    "all_3_bit": {
+      "real_size_mb": 38.5,
+      "ms_per_clip_median": 2520.4,
+      "ms_per_clip_lowest": 2516.0,
+      "ms_per_clip_highest": 2536.2
+    },
+    "heatmap_way": {
+      "real_size_mb": 41.1,
+      "ms_per_clip_median": 2515.8,
+      "ms_per_clip_lowest": 2512.2,
+      "ms_per_clip_highest": 2523.7
+    },
+    "score_drop_way": {
+      "real_size_mb": 41.1,
+      "ms_per_clip_median": 2508.6,
+      "ms_per_clip_lowest": 2505.8,
+      "ms_per_clip_highest": 2518.2
+    }
+  }
+}
