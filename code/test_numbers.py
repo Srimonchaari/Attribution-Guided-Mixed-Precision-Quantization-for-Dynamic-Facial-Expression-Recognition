@@ -90,6 +90,34 @@ def test_answer() -> None:
         assert text in README
 
 
+def test_random_blocks() -> None:
+    """The comparison with 4 random blocks."""
+    data = read("step5_random")
+    ways = [data["heatmap_way"], data["score_drop_way"]]
+    keys = ("minus_random", "added_later_minus_random_with_block_1")
+    (first, second), others = ([way[key] for key in keys] for way in ways)
+    for gap, name in ((first, "All random sets"), (second, "Only random sets with")):
+        low, high = gap["95_percent_range"]
+        row = rf"\| {name}[^|]*\| \+{gap['mean']:.2f} \| {low:.2f} to {high:.2f} \|"
+        assert re.search(row, README)
+    assert first["mean"] == others[0]["mean"]  # "Both ways score ... higher"
+    assert f"(+{others[0]['mean']:.2f} and +{others[1]['mean']:.2f})" in README
+    assert f"Both ways score {first['mean']:.2f} points higher" in README
+    limits = read("step5_all_folds")["models"]["heatmap_way"]["UAR"]["folds"]
+    reach = [
+        name
+        for sets, limit in zip(data["uar_of_each_set"], limits, strict=True)
+        for name, score in sets.items()
+        if score >= limit
+    ]
+    assert len(reach) == ways[0]["random_sets_as_good_or_better"]
+    assert all(name.startswith("1_") for name in reach)
+    text = f"{len(reach)} of the {data['random_sets']} random sets score as high"
+    assert text in README and f"All {len(reach)} contain block 1" in README
+    count = data["with_block_1"]["sets"]
+    assert f"Only {count} of the {data['random_sets']} random sets contain" in README
+
+
 def test_answer_speed() -> None:
     """How much faster or slower the small model is, in the short answer."""
 

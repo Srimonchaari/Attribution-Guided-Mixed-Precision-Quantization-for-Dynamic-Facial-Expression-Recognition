@@ -1,6 +1,8 @@
 """Step 5: compare the two ways with 4 random blocks over all five folds.
 
 The rule is D42 and was fixed before the test. Run it after step5_random.py.
+One number was added after the result: the comparison with only those random sets
+that contain block 1 (D43).
 """
 
 import csv
@@ -39,12 +41,15 @@ def uar(right: np.ndarray, truth: np.ndarray) -> float:
     return 100 * float(np.mean([right[truth == k].mean() for k in np.unique(truth)]))
 
 
-def gap(folds: list, way: str) -> dict:
-    """UAR of one way minus the mean of the random sets. Draws clips and sets again."""
+def gap(folds: list, way: str, start: str = "random_") -> dict:
+    """UAR of one way minus the mean of the random sets. Draws clips and sets again.
+
+    Only sets whose name begins with start count. "random_1_" means with block 1.
+    """
     picker = np.random.default_rng(SEED)
     each, draws = [], np.zeros(DRAWS)
     for truth, ways, sets in folds:
-        chance = np.array(list(sets.values()))
+        chance = np.array([r for name, r in sets.items() if name.startswith(start)])
         each.append(uar(ways[way], truth) - uar(chance.mean(0), truth))
         groups = [np.flatnonzero(truth == k) for k in np.unique(truth)]
         for draw in range(DRAWS):
@@ -84,6 +89,7 @@ def join(folder: Path) -> dict:
         result[way] = {
             "minus_random": gap(folds, way),
             "random_sets_as_good_or_better": reach,
+            "added_later_minus_random_with_block_1": gap(folds, way, "random_1_"),
         }
     result["uar_of_each_set"] = [
         {n.removeprefix("random_"): round(v, 2) for n, v in one.items()}

@@ -17,21 +17,21 @@ Can this tell us which parts to protect?
 
 ## The answer
 
-**Heatmaps choose the parts about as well as the usual way, but not better.**
+**Heatmaps choose the parts about as well as the usual way, but not better.
+Both ways beat a random choice, because both find the most important part: block 1.**
 
 | | What we found |
 | --- | --- |
 | **Size** | The model gets about 9 times smaller: from 339.5 MB to 36.2 MB. |
 | **Score** | It loses 3.14 points: UAR goes from 63.31 to 60.17. |
 | **Heatmap way or usual way** | No clear winner. The difference is 0.00 points. |
+| **Better than chance** | Yes. Both ways score 1.35 points higher than 4 random blocks. |
 | **Speed** | 1.7 to 2.1 times faster on two newer AMD processors, but 6.5 times slower on my Mac. |
 
 The scores are the mean of five folds with 11,697 test clips.
 UAR is the average share of correct answers over the 7 emotions, so rare emotions count too. 100 is best.
 
 **Good to know:** if 86.0 MB is small enough, 8 bit in every block is the better choice. It keeps almost the full score (UAR 63.23).
-
-**Still open:** we did not test 4 random blocks. So we do not know yet if choosing blocks is better than chance.
 
 ## How it works
 
@@ -96,7 +96,22 @@ With block 1 at 2 bit the heatmap changes almost completely (0.98 of 1) and the 
 
 ![Score when 0, 1, 4 or 16 blocks are protected](thesis/graph_healing.svg)
 
-### 4. Smaller does not always mean faster
+### 4. Choosing is better than chance, because of block 1
+
+We also protected 4 random blocks: 10 random sets in each fold, 50 sets in total, all 36.2 MB.
+
+| Heatmap way compared with | Difference in UAR | 95 percent range | What it means |
+| --- | --- | --- | --- |
+| All random sets | +1.35 | 0.76 to 1.97 | Better than chance |
+| Only random sets with block 1 | +0.06 | -0.47 to 0.63 | No clear difference |
+
+So finding block 1 is what helps. We see no clear gain from how the other three blocks are chosen.
+The score drop way gives the same picture (+1.35 and +0.06).
+9 of the 50 random sets score as high as the heatmap way or higher. All 9 contain block 1.
+
+We fixed the first comparison before the test. We added the second one after we saw the result.
+
+### 5. Smaller does not always mean faster
 
 The speed depends on the processor and on the software.
 
@@ -135,7 +150,7 @@ These runs use random weights and a random clip, so no DFEW data leaves my compu
 
 </details>
 
-### 5. The heatmaps show places the model uses
+### 6. The heatmaps show places the model uses
 
 We hid parts of the face in 100 training clips. Hiding the places the heatmap marks lowers the model's
 confidence by 22 points, hiding random places by 7. So the marked places matter more to the model.
@@ -172,6 +187,7 @@ Clip: [Smiling](https://commons.wikimedia.org/wiki/File:20140529_-_Smiling.webm)
 * 4 bit in every block scores 2.29 points higher than the heatmap way, but it needs 44.1 MB, not 36.2 MB.
 * The scores come from simulated shrinking: the numbers are rounded, but still stored with 32 bit.
 * The published model has already seen our validation clips in its training. The test clips are new to it.
+* The random test came after we knew the scores of the two ways. Only 17 of the 50 random sets contain block 1.
 * We tested one model and one dataset, and no Intel processor.
 
 ## Where we are
@@ -183,7 +199,7 @@ Clip: [Smiling](https://commons.wikimedia.org/wiki/File:20140529_-_Smiling.webm)
 | 2 | Shrink everything the same way, compare scores and heatmaps | T2 | Done. Scores: 5 folds, heatmaps: fold 1 |
 | 3 | Shrink selected blocks one at a time, compare heatmap change with sensitivity | T3 | Done for 5 folds |
 | 4 | Keep the important blocks precise | T4 | Done for 5 folds |
-| 5 | Compare the three small models at comparable budgets | T5 | Done for 5 folds |
+| 5 | Compare the three small models at comparable budgets | T5 | Done for 5 folds. Extra check with random blocks done |
 | 6 | Report scores, size and CPU latency, then write | T6 | Scores, size and CPU time done. Writing is next |
 
 T7 (choose without test data) holds for steps 3 and 4. The three small models in step 5 are uniform 3 bit, the heatmap way and the score drop way.
@@ -269,12 +285,14 @@ python code/step2_validation_clips.py                                 # set 350 
 python code/step3_one_block.py 2                                      # shrink one block at a time to 2 bit
 python code/step1_baseline.py --split test --count 0 --device mps     # full model
 python code/step5_test.py                                             # small models
+python code/step5_random.py                                           # 10 random sets of 4 blocks
 ```
 
 After all five folds:
 
 ```bash
 python code/step5_all_folds.py        # result 1
+python code/step5_random_join.py      # result 4
 python code/step6_graphs.py           # charts
 python code/step6_method_figures.py   # Figures 1 and 2
 pytest code                           # are the numbers here the same as in results/?
