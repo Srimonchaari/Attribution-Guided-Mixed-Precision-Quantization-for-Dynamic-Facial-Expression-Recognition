@@ -100,6 +100,8 @@ With block 1 at 2 bit the heatmap changes almost completely (0.98 of 1) and the 
 
 We also protected 4 random blocks: 10 random sets in each fold, 50 sets in total, all 36.2 MB.
 
+![Points won by our way, the usual way and random blocks, with and without block 1](thesis/graph_random_blocks.svg)
+
 | Heatmap way compared with | Difference in UAR | 95 percent range | What it means |
 | --- | --- | --- | --- |
 | All random sets | +1.35 | 0.76 to 1.97 | Better than chance |

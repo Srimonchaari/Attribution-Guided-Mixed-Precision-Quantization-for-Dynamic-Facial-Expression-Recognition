@@ -317,6 +317,67 @@ def healing() -> None:
     save(figure, "graph_healing")
 
 
+def random_blocks() -> None:
+    """Chart 5: points won by our choice and by random blocks, mean of five folds."""
+    data, models = read("step5_random"), read("step5_all_folds")["models"]
+    base = models["all_3_bit"]["UAR"]["mean"]
+    size = models["heatmap_way"]["size_mb"]
+
+    def mean(with_1: tuple) -> float:
+        """Mean of the random sets inside each fold, then over the folds."""
+        folds = [
+            [v for name, v in sets.items() if name.startswith("1_") in with_1]
+            for sets in data["uar_of_each_set"]
+        ]
+        return sum(sum(fold) / len(fold) for fold in folds) / len(folds)
+
+    count, with_1 = data["random_sets"], data["with_block_1"]["sets"]
+    rows = [
+        ("Our way\n(by heatmap)", models["heatmap_way"]["UAR"]["mean"], BLUE),
+        ("Usual way\n(by score drop)", models["score_drop_way"]["UAR"]["mean"], ORANGE),
+        (f"Random, all\n{count} sets", mean((True, False)), GREY),
+        (f"Random, {with_1} sets\nwith block 1", mean((True,)), GREY),
+        (f"Random, {count - with_1} sets\nwithout block 1", mean((False,)), GREY),
+    ]
+    names, scores, colours = zip(*rows, strict=True)
+    won = [score - base for score in scores]
+    figure, (axis,) = page(
+        "Better than chance, because of block 1",
+        [
+            ("Question", "Is our choice of 4 blocks better than 4 random blocks?"),
+            ("What we did", "We protect 4 blocks (4 bit). The other 12 get 3 bit."),
+            ("", "We choose the 4 blocks in our way, the usual way or by chance."),
+            (
+                "Answer",
+                f"Yes, by {won[0] - won[2]:.2f} points. But random sets with block 1",
+            ),
+            ("", "do about as well. So finding block 1 is what helps."),
+        ],
+        [
+            (BLUE, "Our way: the heatmap chooses the 4 blocks"),
+            (ORANGE, "Usual way: the score drop chooses the 4 blocks"),
+            (GREY, "Random: chance chooses the 4 blocks"),
+        ],
+        [
+            ("How to read", "Points won compared with protecting no block"),
+            ("", f"(all 16 blocks at 3 bit, score {base:.1f}). Longer is better."),
+            ("Tested on", "All 5 folds (test rounds) together: 11,697 test videos,"),
+            ("", f"10 random sets in each fold. All these models have {size} MB."),
+            ("Score", "Right answers in percent, mean of the 7 emotions (UAR)."),
+            ("Note", "Simulated. Scores are averaged inside each fold first. We added"),
+            ("", "this for the sets with and without block 1 after the result."),
+        ],
+        3.4,
+    )
+    words = [
+        f"+{gain:.1f} points  (score {score:.1f})"
+        for gain, score in zip(won, scores, strict=True)
+    ]
+    bars(axis, "Points won", won, list(colours), words, 1.5)
+    axis.set_yticks(range(len(names)), names)
+    save(figure, "graph_random_blocks")
+
+
 def main() -> None:
     """Draw all charts."""
     plt.rcParams.update({"font.size": 10.5, "svg.hashsalt": "thesis"})
@@ -324,6 +385,7 @@ def main() -> None:
     cpu_time()
     two_tests()
     healing()
+    random_blocks()
 
 
 if __name__ == "__main__":
