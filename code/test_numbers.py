@@ -149,6 +149,28 @@ def test_which_size() -> None:
     assert f"{text} (UAR {four['UAR']['mean']})" in README
 
 
+def test_why_4_blocks() -> None:
+    """A quarter of the space, two thirds of the score, and the clips that flip."""
+    data = read("step4_healing")
+    score, size = data["uar"]["heatmap"], data["size_mb"]
+    assert round((size[4] - size[0]) / (size[16] - size[0]), 2) == 0.25
+    assert round((score[4] - score[0]) / (score[16] - score[0]), 2) == 0.67
+    assert "need a quarter of the extra space between 3 and 4 bit" in README
+    assert "bring back two thirds of the score between them" in README
+    clips = data["clips"]  # 50 of each emotion, so UAR is the share of right clips
+    fewer = round((score[10] - score[12]) * clips / 100)
+    assert f"From 10 to 12 blocks we lose {fewer} of {clips} clips" in README
+
+
+def test_block_1_at_4_bit() -> None:
+    """Block 1 alone at the precision of the final model."""
+    data = read("step3_one_block")
+    assert data["bits"] == 4
+    first = data["blocks"][0]
+    text = f"by only {first['heatmap_change']:.2f} and costs {first['uar_drop']:.1f}"
+    assert text in README
+
+
 def test_answer_speed() -> None:
     """How much faster or slower the small model is, in the short answer."""
 

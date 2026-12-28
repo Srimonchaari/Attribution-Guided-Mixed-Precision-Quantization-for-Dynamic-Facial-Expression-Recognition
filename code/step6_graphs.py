@@ -37,14 +37,23 @@ def block_names(numbers: list[int]) -> str:
     return ", ".join(str(number) for number in sorted(numbers))
 
 
-def page(title: str, top: list, key: list, bottom: list, tall: float, columns=1):
-    """Start a chart. top and bottom hold (word, text), key holds (colour, text)."""
+def page(
+    title: str, top: list, key: list, bottom: list, tall: float, columns=1, under=0.0
+):
+    """Start a chart. top and bottom hold (word, text), key holds (colour, text).
+
+    under is free space below the axis, for rows of numbers.
+    """
     head = 0.75 + LINE * (len(top) + len(key)) + 0.5
     foot = 0.3 + LINE * len(bottom)
-    height = head + tall + foot
+    height = head + tall + under + foot
     figure, axes = plt.subplots(1, columns, figsize=(WIDTH, height), squeeze=False)
     figure.subplots_adjust(
-        left=0.25, right=0.97, top=1 - head / height, bottom=foot / height, wspace=0.1
+        left=0.25,
+        right=0.97,
+        top=1 - head / height,
+        bottom=(foot + under) / height,
+        wspace=0.1,
     )
 
     def write(x: float, y: float, text: str, size: float = 10.5, weight="normal"):
@@ -261,59 +270,79 @@ def two_tests() -> None:
 
 
 def healing() -> None:
-    """Chart 4: how much of the lost score comes back when blocks are protected."""
+    """Chart 4: score and size when 0 to 16 blocks are protected, best blocks first."""
     data = read("step4_healing")
-    heat, drop = data["uar"]["heatmap"], data["uar"]["score_drop"]
-    by_heat, by_drop = data["orders"]["heatmap"][:4], data["orders"]["score_drop"][:4]
-    full = data["full_model_uar"]
-    rows = [
-        ("Full model\n(nothing is shrunk)", full, INK),
-        ("No block protected\n(all 16 at 3 bit)", heat[0], GREY),
-        ("Protect block 1", heat[1], GREY),
-        (f"Protect blocks\n{block_names(by_drop)}", drop[4], ORANGE),
-        (f"Protect blocks\n{block_names(by_heat)}", heat[4], BLUE),
-        ("Protect all 16\n(all at 4 bit)", heat[16], GREY),
-    ]
-    names, scores, colours = zip(*rows, strict=True)
-    lost, back = full - heat[0], heat[1] - heat[0]
+    scores, sizes = data["uar"]["heatmap"], data["size_mb"]
+    full, low = data["full_model_uar"], scores[0]
+    lost, back = full - low, scores[1] - low
     if round(back / lost, 1) != 0.5:
         raise ValueError("the title says half, the result file does not")
     figure, (axis,) = page(
         "Protecting block 1 brings back half of the lost score",
         [
-            ("Question", "How much does it help to protect the important blocks?"),
+            ("Question", "How many of the 16 blocks should we protect?"),
             (
                 "What we did",
-                "We shrink all 16 blocks to 3 bit. Then we protect some of them:",
+                "We shrink all 16 blocks to 3 bit. Then we protect them one",
             ),
-            ("", "a protected block gets 4 bit, so it stays more exact."),
+            ("", "by one with 4 bit. The block with the largest heatmap change"),
+            ("", "comes first."),
             (
                 "Answer",
-                f"Shrinking costs {lost:.1f} points. Block 1 brings back {back:.1f}.",
+                f"The first block helps most: +{back:.1f} points. More blocks give",
             ),
+            ("", "a better score, but a larger model. We chose 4."),
         ],
         [
-            (ORANGE, "The 4 blocks the usual way chooses (by score drop)"),
-            (BLUE, "The 4 blocks our way chooses (by heatmap)"),
+            (BLUE, "Our way: the heatmap chooses which block comes next"),
+            (INK, "Full model: the original, nothing is shrunk"),
         ],
         [
-            ("How to read", "The number is the score. Longer is better."),
+            ("How to read", "Higher is better. Further right is a larger model."),
+            ("Score", "Right answers in percent, mean of the 7 emotions (UAR)."),
+            ("", "The score axis starts at 68, so small steps look large."),
             (
                 "Tested on",
                 f"Fold 1 (one of 5 test rounds), {data['clips']} validation videos.",
             ),
             ("Note", "The model saw these videos in training, so all scores here are"),
-            ("", "higher than in the real test. Simulated."),
+            ("", "higher than in the real test. Simulated, sizes are calculated."),
         ],
-        3.9,
+        5.0,
+        under=0.85,
     )
-    words = [
-        f"{score:.1f}  ({score - heat[0]:.1f} points came back)" for score in scores
+    numbers = range(len(scores))
+    axis.axhline(full, color=INK, linewidth=1.5, linestyle=(0, (5, 4)))
+    axis.plot(numbers, scores, color=BLUE, linewidth=2, marker="o", markersize=6)
+    axis.plot(4, scores[4], "o", color=BLUE, markersize=14)
+    axis.text(0, full + 0.35, f"Full model: {full:.1f}", va="bottom", color=INK)
+    for number, words, right, up in (
+        (0, f"No block protected: {low:.1f}", 0.35, -0.3),
+        (1, f"Block 1 protected: {scores[1]:.1f}", 0.35, -1.6),
+        (4, f"Our choice, 4 blocks: {scores[4]:.1f}", -2.4, 1.6),
+        (16, f"All 16: {scores[16]:.1f}", -2.0, -1.9),
+    ):
+        place = (number + right, scores[number] + up)
+        axis.text(*place, words, weight="bold", color=INK, va="center")
+    axis.set_title("Score (UAR)", loc="left", fontsize=11, weight="bold", pad=6)
+    axis.set(xlim=(-0.5, 16.6), ylim=(68, 88), yticks=range(70, 90, 5))
+    axis.grid(axis="y", color="#e6e6e6")
+    axis.set_axisbelow(True)
+    axis.spines["bottom"].set(visible=True, color="#cccccc")
+    rows = [
+        ("Blocks at 4 bit", [str(number) for number in numbers], "bold"),
+        ("Size in MB", [f"{size:.1f}" for size in sizes], "normal"),
+        ("Score (UAR)", [f"{score:.1f}" for score in scores], "normal"),
     ]
-    words[0] = f"{full:.1f}"
-    words[1] = f"{heat[0]:.1f}  ({lost:.1f} points lost)"
-    bars(axis, "Score out of 100", list(scores), list(colours), words, 1.5)
-    axis.set_yticks(range(len(names)), names)
+    height = figure.get_figheight()
+    for line, (name, words, weight) in enumerate(rows):
+        y = axis.get_position().y0 - (0.2 + 0.25 * line) / height
+        figure.text(0.03, y, name, weight="bold", color=INK, va="center")
+        for number, word in zip(numbers, words, strict=True):
+            box = axis.get_position()
+            x = box.x0 + box.width * (number + 0.5) / 17.1
+            style = "bold" if number == 4 else weight
+            figure.text(x, y, word, size=9, weight=style, ha="center", va="center")
     save(figure, "graph_healing")
 
 

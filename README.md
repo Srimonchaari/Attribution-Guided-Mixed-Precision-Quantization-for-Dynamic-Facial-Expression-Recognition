@@ -75,12 +75,61 @@ This needs Python 3.14, the version we test with. Some tests are skipped, becaus
 ## How it works
 
 1. **Test.** Shrink one block of the model at a time. See how much the heatmap changes and how much the score drops.
-2. **Choose.** The 4 blocks with the largest change get 4 bit. The other 12 blocks get 3 bit.
+2. **Choose.** The 4 blocks with the largest change get 4 bit. The other 12 blocks get 3 bit. ([Why 4?](#why-4-blocks))
 3. **Compare.** Test every model on clips that were not used to choose the blocks.
 
 ![Method in three panels: test every block alone, give the 4 most sensitive blocks more bits, compare on unseen clips](thesis/method_picture.svg)
 
 **Figure 1. The method.** Blue is the heatmap way, orange is the usual way (score drop). T1 to T7 are the points of the task sheet.
+
+## Questions people asked
+
+<details>
+<summary><b>Do the mouth and the eyes get more bits than the hair?</b></summary>
+
+No. The bits belong to a block, not to a place in the face. Every block works on the whole face.
+The heatmap only tells us which block matters: if we shrink a block and the model looks somewhere else, this block is important.
+
+</details>
+
+<details>
+<summary><b>How does a heatmap become one number?</b></summary>
+
+The video is cut into 800 small pieces, and the heatmap gives each piece a value: how much did it help the answer?
+We compare the 800 values before and after we shrink a block. Heatmap change = 1 minus the correlation.
+0 means the model looks at the same places. Near 1 means it looks somewhere else.
+
+</details>
+
+<details>
+<summary><b>How is the heatmap made? Does it need training?</b></summary>
+
+No training. We use Grad CAM, a known method. It uses the gradient: if a piece changes a little, how much does the score of the emotion change?
+The heatmap covers all 16 frames, not only one. We also checked it by hiding parts of the face ([result 6](#6-the-heatmaps-show-places-the-model-uses)).
+
+</details>
+
+<details>
+<summary><b>Why do you test with 2 bit, if the final model has 3 and 4 bit?</b></summary>
+
+2 bit is a stress test, like a crash test for a car. The damage is large, so we see clearly which block is weak.
+In the final model block 1 has 4 bit. Block 1 alone at 4 bit changes the heatmap by only 0.06 and costs 0.6 points (fold 1, validation clips).
+
+</details>
+
+<details>
+<summary><b>Why a mix of 3 and 4 bit?</b></summary>
+
+4 bit in every block costs little, 3 bit in every block costs a lot. So this is the range where it matters which blocks we protect.
+
+</details>
+
+<details>
+<summary><b>Why not remove the unimportant blocks?</b></summary>
+
+That is another method, called pruning. The task is quantization, so every block stays and only gets fewer bits.
+
+</details>
 
 ## Results
 
@@ -91,6 +140,9 @@ Heatmap way minus score drop way: 0.00 UAR points
 (95 percent range -0.45 to 0.47). The range contains 0, so there is no clear winner.
 
 ![Score and size of every model, five folds](thesis/graph_five_folds.svg)
+
+<details>
+<summary><b>All numbers: WAR, UAR and every fold</b></summary>
 
 Mean of all five folds, 11,697 test clips:
 
@@ -106,6 +158,8 @@ Mean of all five folds, 11,697 test clips:
 
 The first and last layer and the activations have 8 bit in every small model.
 The sizes are calculated. We fixed the rules before we tested folds 2 to 5.
+
+</details>
 
 <details>
 <summary><b>Recall for each emotion</b></summary>
@@ -129,15 +183,39 @@ Correct clips of each emotion in percent, mean of the five folds.
 With block 1 at 2 bit the heatmap changes almost completely (0.98 of 1) and the UAR drops by 72 points.
 (Fold 1, 350 validation clips.) Both ways protect block 1 in all five folds. They only partly agree on the other three blocks.
 
-**Is a large heatmap change also a large score drop?** Mostly yes at 2 bit, the setting we use to choose.
+![Heatmap change and lost score points for each of the 16 blocks](thesis/graph_two_tests.svg)
+
+<details>
+<summary><b>Is a large heatmap change also a large score drop?</b></summary>
+
+Mostly yes at 2 bit, the setting we use to choose.
 We put the 16 blocks in order by heatmap change and by score drop and compare the two orders (Spearman, 1 = same order, 0 = no relation).
 The mean of the five folds is 0.69 (0.48 to 0.87). At 3 and 4 bit we only tested fold 1. There the match is weaker: 0.20 and 0.45.
 
-![Heatmap change and lost score points for each of the 16 blocks](thesis/graph_two_tests.svg)
+</details>
 
 ### 3. Protecting block 1 alone brings back half of the lost score
 
-![Score when 0, 1, 4 or 16 blocks are protected](thesis/graph_healing.svg)
+![Score and model size when 0 to 16 blocks have 4 bit](thesis/graph_healing.svg)
+
+#### Why 4 blocks?
+
+It is our own choice. We fixed it before the test. It makes sense for three reasons:
+
+* **Much gain for little space.** 4 blocks need a quarter of the extra space between 3 and 4 bit, and bring back two thirds of the score between them (fold 1, validation clips).
+* **We can compare.** With only 1 block both ways choose block 1, so both models would be the same.
+* **It is fair.** Both ways protect 4 blocks, so both models have the same size.
+
+4 is not the best number. More blocks give a better score, but a larger model.
+
+<details>
+<summary><b>Why does the score sometimes fall when more blocks are protected?</b></summary>
+
+The steps are small. From 10 to 12 blocks we lose 7 of 350 clips, and this can be chance.
+More bits bring the model closer to the original, but a close answer can still flip from right to wrong.
+So we trust the trend, not a single step.
+
+</details>
 
 ### 4. Choosing is better than chance, because of block 1
 
@@ -322,19 +400,6 @@ The small models on the same clips:
 | Score drop way | 36.2 MB | 73.09 | 60.80 |
 
 In fold 1 alone the score drop way is slightly better. Over all five folds this is gone.
-
-</details>
-
-<details>
-<summary><b>Rules for a fair result</b></summary>
-
-1. Choose blocks with validation clips only.
-2. Use test clips only for the final numbers.
-3. Compare the two ways at the same size.
-4. Use the same splits, seeds and preprocessing for every model.
-5. Report WAR, UAR, recall for each emotion, model size and CPU time.
-6. Every number comes from a saved result file.
-7. A negative result is also a result.
 
 </details>
 
