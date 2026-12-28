@@ -1,0 +1,19 @@
+{
+  "clips": 2340,
+  "WAR": 74.83,
+  "UAR": 63.91,
+  "recall": {
+    "happy": 93.25,
+    "sad": 79.16,
+    "neutral": 72.85,
+    "angry": 81.84,
+    "surprise": 56.8,
+    "disgust": 20.69,
+    "fear": 42.78
+  },
+  "seconds_per_clip": 0.118,
+  "seed": 0,
+  "split": "test",
+  "fold": 3,
+  "device": "mps"
+}

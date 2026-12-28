@@ -1,0 +1,21 @@
+{
+  "clips": 350,
+  "WAR": 86.57,
+  "UAR": 86.57,
+  "recall": {
+    "happy": 98.0,
+    "sad": 90.0,
+    "neutral": 88.0,
+    "angry": 94.0,
+    "surprise": 88.0,
+    "disgust": 66.0,
+    "fear": 82.0
+  },
+  "seconds_per_clip": 0.124,
+  "seed": 0,
+  "split": "validation, taken from train",
+  "fold": 5,
+  "per_emotion": 50,
+  "also_in_test": 0,
+  "device": "mps"
+}

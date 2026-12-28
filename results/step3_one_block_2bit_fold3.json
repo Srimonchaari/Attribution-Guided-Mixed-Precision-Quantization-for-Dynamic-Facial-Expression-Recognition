@@ -1,0 +1,125 @@
+{
+  "clips": 350,
+  "split": "validation, taken from train",
+  "bits": 2,
+  "seed": 0,
+  "simulated": true,
+  "full_model_uar": 84.0,
+  "largest_difference_after_putting_blocks_back": 2.220446049250313e-16,
+  "order_match_heatmap_and_uar_drop": 0.867,
+  "order_match_heatmap_and_confidence_drop": 0.879,
+  "blocks": [
+    {
+      "block": 1,
+      "uar_drop": 70.86,
+      "confidence_drop": 56.04,
+      "heatmap_change": 0.9952,
+      "clips_without_heatmap": 0
+    },
+    {
+      "block": 2,
+      "uar_drop": 2.29,
+      "confidence_drop": 3.2,
+      "heatmap_change": 0.1507,
+      "clips_without_heatmap": 0
+    },
+    {
+      "block": 3,
+      "uar_drop": 5.71,
+      "confidence_drop": 3.95,
+      "heatmap_change": 0.2293,
+      "clips_without_heatmap": 0
+    },
+    {
+      "block": 4,
+      "uar_drop": 2.0,
+      "confidence_drop": 1.16,
+      "heatmap_change": 0.1248,
+      "clips_without_heatmap": 0
+    },
+    {
+      "block": 5,
+      "uar_drop": 2.0,
+      "confidence_drop": 1.81,
+      "heatmap_change": 0.1058,
+      "clips_without_heatmap": 0
+    },
+    {
+      "block": 6,
+      "uar_drop": 1.14,
+      "confidence_drop": 1.68,
+      "heatmap_change": 0.103,
+      "clips_without_heatmap": 0
+    },
+    {
+      "block": 7,
+      "uar_drop": 1.43,
+      "confidence_drop": 2.11,
+      "heatmap_change": 0.1129,
+      "clips_without_heatmap": 0
+    },
+    {
+      "block": 8,
+      "uar_drop": -0.0,
+      "confidence_drop": 3.36,
+      "heatmap_change": 0.1456,
+      "clips_without_heatmap": 0
+    },
+    {
+      "block": 9,
+      "uar_drop": 1.71,
+      "confidence_drop": 3.27,
+      "heatmap_change": 0.1401,
+      "clips_without_heatmap": 0
+    },
+    {
+      "block": 10,
+      "uar_drop": 3.71,
+      "confidence_drop": 3.31,
+      "heatmap_change": 0.1521,
+      "clips_without_heatmap": 0
+    },
+    {
+      "block": 11,
+      "uar_drop": 2.0,
+      "confidence_drop": 1.42,
+      "heatmap_change": 0.1297,
+      "clips_without_heatmap": 0
+    },
+    {
+      "block": 12,
+      "uar_drop": 6.57,
+      "confidence_drop": 4.13,
+      "heatmap_change": 0.189,
+      "clips_without_heatmap": 0
+    },
+    {
+      "block": 13,
+      "uar_drop": 2.57,
+      "confidence_drop": 2.44,
+      "heatmap_change": 0.1654,
+      "clips_without_heatmap": 0
+    },
+    {
+      "block": 14,
+      "uar_drop": 7.14,
+      "confidence_drop": 4.37,
+      "heatmap_change": 0.2479,
+      "clips_without_heatmap": 0
+    },
+    {
+      "block": 15,
+      "uar_drop": 4.86,
+      "confidence_drop": 5.75,
+      "heatmap_change": 0.2729,
+      "clips_without_heatmap": 0
+    },
+    {
+      "block": 16,
+      "uar_drop": 6.0,
+      "confidence_drop": 8.51,
+      "heatmap_change": 0.1663,
+      "clips_without_heatmap": 0
+    }
+  ]
+}

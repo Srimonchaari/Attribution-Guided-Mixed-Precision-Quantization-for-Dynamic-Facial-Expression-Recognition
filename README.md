@@ -43,6 +43,26 @@ activations have 8 bit. The shrinking is simulated and the sizes are calculated.
 
 One fold only. Here the choice by score drop is slightly better.
 
+<!-- five folds -->
+All five folds, 11,697 test clips, mean of the folds. The rules were fixed
+before folds 2 to 5 were tested. Simulated, sizes are calculated.
+
+| Model | WAR | UAR | UAR in folds 1 to 5 |
+| --- | --- | --- | --- |
+| Full model, authors | 74.43 | 63.41 | 62.59, 61.96, 64.00, 63.07, 65.42 |
+| Full model | 74.45 | 63.31 | 62.20, 62.05, 63.91, 62.95, 65.42 |
+| All blocks 8 bit | 74.53 | 63.23 | 61.65, 61.83, 63.96, 62.88, 65.82 |
+| All blocks 4 bit | 73.87 | 62.46 | 61.77, 61.07, 62.67, 62.19, 64.62 |
+| All blocks 3 bit | 67.70 | 57.42 | 57.58, 55.69, 56.64, 58.24, 58.93 |
+| 4 blocks at 4 bit, chosen by heatmap change | 71.25 | 60.17 | 59.98, 58.19, 59.78, 60.79, 62.11 |
+| 4 blocks at 4 bit, chosen by score drop | 71.40 | 60.17 | 60.80, 58.64, 59.14, 60.26, 62.00 |
+
+UAR by heatmap change minus UAR by score drop: 0.00 points
+(95 percent range -0.45 to 0.47). The range contains 0, so there is no clear winner.
+
+![UAR of every model in all five folds](thesis/graph_five_folds.svg)
+<!-- end of five folds -->
+
 CPU time and size of really shrunk models (Apple M5, one thread, one clip, median of 12 rounds):
 
 | Model | Real size | CPU time |
