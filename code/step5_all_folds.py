@@ -89,20 +89,27 @@ def readme_part(result: dict) -> str:
     """Write the README table from the joined result."""
     lines = [
         "All five folds, 11,697 test clips, mean of the folds. The rules were fixed",
-        "before folds 2 to 5 were tested. Simulated, sizes are calculated.",
+        "before folds 2 to 5 were tested. In the small models the first and last",
+        "layer and the activations have 8 bit. Simulated, sizes are calculated.",
         "",
-        "| Model | WAR | UAR | UAR in folds 1 to 5 |",
-        "| --- | --- | --- | --- |",
+        "| Model | Size | WAR | UAR | UAR in folds 1 to 5 |",
+        "| --- | --- | --- | --- | --- |",
     ]
     rows = {"Full model, authors": AUTHORS}
     rows |= {
         NAMES[k]: {kind: m[kind]["folds"] for kind in ("WAR", "UAR")}
         for k, m in result["models"].items()
     }
+    first_look = json.loads((ROOT / "results/step2_first_look.json").read_text())
+    sizes = {"Full model": first_look["32_bit"]["size_mb"]}
+    sizes |= {
+        NAMES[k]: m["size_mb"] for k, m in result["models"].items() if k != "full"
+    }
     for name, scores in rows.items():
+        size = f"{sizes[name]:.1f} MB" if name in sizes else ""
         war, uar = (float(np.mean(scores[kind])) for kind in ("WAR", "UAR"))
         folds = ", ".join(f"{value:.2f}" for value in scores["UAR"])
-        lines.append(f"| {name} | {war:.2f} | {uar:.2f} | {folds} |")
+        lines.append(f"| {name} | {size} | {war:.2f} | {uar:.2f} | {folds} |")
     gap_now = result["uar_gaps"]["heatmap_way_minus_score_drop_way"]
     low, high = gap_now["95_percent_range"]
     lines += [

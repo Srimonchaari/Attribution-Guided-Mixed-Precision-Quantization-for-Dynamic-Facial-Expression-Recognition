@@ -93,7 +93,7 @@
 <rect x="26" y="432" width="38" height="22" rx="5" fill="#ffe14d" stroke="#b59000"/>
 <text x="45" y="448" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">T3</text>
 <text x="74" y="449" font-size="18" fill="#1f2328" text-anchor="start" font-weight="bold">Shrink ONE block, all others stay full</text>
-<text x="74" y="470" font-size="14" fill="#59636e" text-anchor="start">Example: only block 1 is small. We tried 4, 3 and 2 bit.</text>
+<text x="74" y="470" font-size="14" fill="#59636e" text-anchor="start">Example from fold 1: only block 1 is small. We tried 4, 3 and 2 bit.</text>
 <rect x="74" y="532" width="8" height="8" rx="2" fill="#d64541" stroke="none"/>
 <rect x="85" y="494" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
 <rect x="96" y="494" width="8" height="46" rx="2" fill="#2f6fd0" stroke="none"/>
@@ -240,8 +240,8 @@
 <rect x="12" y="1094" width="856" height="234" rx="12" fill="#f7f8fa" stroke="#c8ced6"/>
 <rect x="26" y="1108" width="38" height="22" rx="5" fill="#ffe14d" stroke="#b59000"/>
 <text x="45" y="1124" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">T6</text>
-<text x="74" y="1125" font-size="18" fill="#1f2328" text-anchor="start" font-weight="bold">The result so far</text>
-<text x="74" y="1146" font-size="14" fill="#59636e" text-anchor="start">DFEW fold 1, 2,341 test clips. Simulated, sizes calculated. CPU time: one Mac, one thread.</text>
+<text x="74" y="1125" font-size="18" fill="#1f2328" text-anchor="start" font-weight="bold">The result: a tie between the two ways of choosing</text>
+<text x="74" y="1146" font-size="14" fill="#59636e" text-anchor="start">DFEW, mean of 5 folds, 11,697 test clips. Simulated, sizes calculated. CPU time: one Mac, one thread.</text>
 <rect x="74" y="1160" width="256" height="23" rx="0" fill="#e9edf2" stroke="#8c959f"/>
 <text x="202.0" y="1176" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">Model</text>
 <rect x="330" y="1160" width="120" height="23" rx="0" fill="#e9edf2" stroke="#8c959f"/>
@@ -255,9 +255,9 @@
 <rect x="74" y="1183" width="256" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
 <text x="202.0" y="1199" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">Full (T1)</text>
 <rect x="330" y="1183" width="120" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
-<text x="390.0" y="1199" font-size="13" fill="#1f2328" text-anchor="middle">74.97</text>
+<text x="390.0" y="1199" font-size="13" fill="#1f2328" text-anchor="middle">74.45</text>
 <rect x="450" y="1183" width="120" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
-<text x="510.0" y="1199" font-size="13" fill="#1f2328" text-anchor="middle">62.20</text>
+<text x="510.0" y="1199" font-size="13" fill="#1f2328" text-anchor="middle">63.31</text>
 <rect x="570" y="1183" width="130" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
 <text x="635.0" y="1199" font-size="13" fill="#1f2328" text-anchor="middle">339.5</text>
 <rect x="700" y="1183" width="130" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
@@ -265,9 +265,9 @@
 <rect x="74" y="1206" width="256" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
 <text x="202.0" y="1222" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">Uniform 8 bit</text>
 <rect x="330" y="1206" width="120" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
-<text x="390.0" y="1222" font-size="13" fill="#1f2328" text-anchor="middle">74.93</text>
+<text x="390.0" y="1222" font-size="13" fill="#1f2328" text-anchor="middle">74.53</text>
 <rect x="450" y="1206" width="120" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
-<text x="510.0" y="1222" font-size="13" fill="#1f2328" text-anchor="middle">61.65</text>
+<text x="510.0" y="1222" font-size="13" fill="#1f2328" text-anchor="middle">63.23</text>
 <rect x="570" y="1206" width="130" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
 <text x="635.0" y="1222" font-size="13" fill="#1f2328" text-anchor="middle">86.0</text>
 <rect x="700" y="1206" width="130" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
@@ -275,9 +275,9 @@
 <rect x="74" y="1229" width="256" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
 <text x="202.0" y="1245" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">Uniform 4 bit</text>
 <rect x="330" y="1229" width="120" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
-<text x="390.0" y="1245" font-size="13" fill="#1f2328" text-anchor="middle">74.20</text>
+<text x="390.0" y="1245" font-size="13" fill="#1f2328" text-anchor="middle">73.87</text>
 <rect x="450" y="1229" width="120" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
-<text x="510.0" y="1245" font-size="13" fill="#1f2328" text-anchor="middle">61.77</text>
+<text x="510.0" y="1245" font-size="13" fill="#1f2328" text-anchor="middle">62.46</text>
 <rect x="570" y="1229" width="130" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
 <text x="635.0" y="1245" font-size="13" fill="#1f2328" text-anchor="middle">44.1</text>
 <rect x="700" y="1229" width="130" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
@@ -285,9 +285,9 @@
 <rect x="74" y="1252" width="256" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
 <text x="202.0" y="1268" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">Uniform 3 bit</text>
 <rect x="330" y="1252" width="120" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
-<text x="390.0" y="1268" font-size="13" fill="#1f2328" text-anchor="middle">69.16</text>
+<text x="390.0" y="1268" font-size="13" fill="#1f2328" text-anchor="middle">67.70</text>
 <rect x="450" y="1252" width="120" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
-<text x="510.0" y="1268" font-size="13" fill="#1f2328" text-anchor="middle">57.58</text>
+<text x="510.0" y="1268" font-size="13" fill="#1f2328" text-anchor="middle">57.42</text>
 <rect x="570" y="1252" width="130" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
 <text x="635.0" y="1268" font-size="13" fill="#1f2328" text-anchor="middle">33.6</text>
 <rect x="700" y="1252" width="130" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
@@ -295,9 +295,9 @@
 <rect x="74" y="1275" width="256" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
 <text x="202.0" y="1291" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">Chosen by score drop</text>
 <rect x="330" y="1275" width="120" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
-<text x="390.0" y="1291" font-size="13" fill="#1f2328" text-anchor="middle">73.09</text>
+<text x="390.0" y="1291" font-size="13" fill="#1f2328" text-anchor="middle">71.40</text>
 <rect x="450" y="1275" width="120" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
-<text x="510.0" y="1291" font-size="13" fill="#1f2328" text-anchor="middle">60.80</text>
+<text x="510.0" y="1291" font-size="13" fill="#1f2328" text-anchor="middle">60.17</text>
 <rect x="570" y="1275" width="130" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
 <text x="635.0" y="1291" font-size="13" fill="#1f2328" text-anchor="middle">36.2</text>
 <rect x="700" y="1275" width="130" height="23" rx="0" fill="#ffffff" stroke="#8c959f"/>
@@ -305,9 +305,9 @@
 <rect x="74" y="1298" width="256" height="23" rx="0" fill="#eaf2ff" stroke="#8c959f"/>
 <text x="202.0" y="1314" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">Chosen by heatmap (ours)</text>
 <rect x="330" y="1298" width="120" height="23" rx="0" fill="#eaf2ff" stroke="#8c959f"/>
-<text x="390.0" y="1314" font-size="13" fill="#1f2328" text-anchor="middle">72.32</text>
+<text x="390.0" y="1314" font-size="13" fill="#1f2328" text-anchor="middle">71.25</text>
 <rect x="450" y="1298" width="120" height="23" rx="0" fill="#eaf2ff" stroke="#8c959f"/>
-<text x="510.0" y="1314" font-size="13" fill="#1f2328" text-anchor="middle">59.98</text>
+<text x="510.0" y="1314" font-size="13" fill="#1f2328" text-anchor="middle">60.17</text>
 <rect x="570" y="1298" width="130" height="23" rx="0" fill="#eaf2ff" stroke="#8c959f"/>
 <text x="635.0" y="1314" font-size="13" fill="#1f2328" text-anchor="middle">36.2</text>
 <rect x="700" y="1298" width="130" height="23" rx="0" fill="#eaf2ff" stroke="#8c959f"/>

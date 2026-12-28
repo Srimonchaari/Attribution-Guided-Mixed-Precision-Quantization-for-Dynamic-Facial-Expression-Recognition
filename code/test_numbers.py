@@ -62,6 +62,14 @@ def test_five_folds() -> None:
         assert readme_part(read("step5_all_folds")) in README
 
 
+def test_method_picture() -> None:
+    """The scores inside the method picture are the means of the five folds."""
+    picture = (ROOT / "thesis/method_picture.svg").read_text()
+    for model in read("step5_all_folds")["models"].values():
+        for kind in ("WAR", "UAR"):
+            assert f">{model[kind]['mean']:.2f}<" in picture
+
+
 def test_graphs(monkeypatch, tmp_path) -> None:
     """Draw every graph again and compare it with the saved one."""
 

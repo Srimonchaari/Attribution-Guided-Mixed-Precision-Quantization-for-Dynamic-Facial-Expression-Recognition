@@ -12,25 +12,52 @@
 | Step | What we do | Task sheet | Status |
 | --- | --- | --- | --- |
 | 0 | Get the data | | Done |
-| 1 | Run the full model, score and heatmaps | T1, T2 | Done for fold 1 |
-| 2 | Shrink everything the same way, compare scores and heatmaps | T2 | Done for fold 1 |
-| 3 | Shrink selected blocks one at a time, compare heatmap change with sensitivity | T3 | Done for fold 1 |
-| 4 | Keep the important blocks precise | T4 | Done for fold 1 |
-| 5 | Compare the three small models at comparable budgets | T5 | First result for fold 1 |
-| 6 | Report scores, size and CPU latency, then write | T6 | Started |
+| 1 | Run the full model, score and heatmaps | T1, T2 | Done. Scores: 5 folds, heatmap check: fold 1 |
+| 2 | Shrink everything the same way, compare scores and heatmaps | T2 | Done. Scores: 5 folds, heatmaps: fold 1 |
+| 3 | Shrink selected blocks one at a time, compare heatmap change with sensitivity | T3 | Done for 5 folds |
+| 4 | Keep the important blocks precise | T4 | Done for 5 folds |
+| 5 | Compare the three small models at comparable budgets | T5 | Done for 5 folds |
+| 6 | Report scores, size and CPU latency, then write | T6 | Scores, size and CPU time done. Writing is next |
 
 T1 to T7 are the numbers in the picture. T7 (choose without test data) holds for steps 3 and 4.
-Step 1, full model on the 2,341 test clips of fold 1:
+
+**Result so far:** choosing blocks by heatmap change works as well as choosing by score drop, but not better.
+Both keep more of the score than 3 bit in all blocks. We did not test a random choice of blocks yet.
+
+<!-- five folds -->
+All five folds, 11,697 test clips, mean of the folds. The rules were fixed
+before folds 2 to 5 were tested. In the small models the first and last
+layer and the activations have 8 bit. Simulated, sizes are calculated.
+
+| Model | Size | WAR | UAR | UAR in folds 1 to 5 |
+| --- | --- | --- | --- | --- |
+| Full model, authors |  | 74.43 | 63.41 | 62.59, 61.96, 64.00, 63.07, 65.42 |
+| Full model | 339.5 MB | 74.45 | 63.31 | 62.20, 62.05, 63.91, 62.95, 65.42 |
+| All blocks 8 bit | 86.0 MB | 74.53 | 63.23 | 61.65, 61.83, 63.96, 62.88, 65.82 |
+| All blocks 4 bit | 44.1 MB | 73.87 | 62.46 | 61.77, 61.07, 62.67, 62.19, 64.62 |
+| All blocks 3 bit | 33.6 MB | 67.70 | 57.42 | 57.58, 55.69, 56.64, 58.24, 58.93 |
+| 4 blocks at 4 bit, chosen by heatmap change | 36.2 MB | 71.25 | 60.17 | 59.98, 58.19, 59.78, 60.79, 62.11 |
+| 4 blocks at 4 bit, chosen by score drop | 36.2 MB | 71.40 | 60.17 | 60.80, 58.64, 59.14, 60.26, 62.00 |
+
+UAR by heatmap change minus UAR by score drop: 0.00 points
+(95 percent range -0.45 to 0.47). The range contains 0, so there is no clear winner.
+
+![UAR of every model in all five folds](thesis/graph_five_folds.svg)
+<!-- end of five folds -->
+
+The recall for each emotion is in [results/step5_all_folds.json](results/step5_all_folds.json).
+
+<details>
+<summary><b>Fold 1 in detail</b></summary>
+
+Full model on the 2,341 test clips of fold 1:
 
 | | WAR | UAR |
 | --- | --- | --- |
 | Our run | 74.97 | 62.20 |
 | Authors | 74.88 | 62.59 |
 
-Heatmap check on 100 training clips: hiding the red places lowers the model's confidence by
-22 points, hiding random places by 7. So the heatmap marks places the model uses.
-
-First comparison of small models on the same test clips (step 5). The first and last layer and the
+The small models on the same test clips. The first and last layer and the
 activations have 8 bit. The shrinking is simulated and the sizes are calculated.
 
 | Model | Size | WAR | UAR |
@@ -41,27 +68,14 @@ activations have 8 bit. The shrinking is simulated and the sizes are calculated.
 | 4 blocks at 4 bit, chosen by heatmap change | 36.2 MB | 72.32 | 59.98 |
 | 4 blocks at 4 bit, chosen by score drop | 36.2 MB | 73.09 | 60.80 |
 
-One fold only. Here the choice by score drop is slightly better.
+In fold 1 alone the choice by score drop is slightly better. Over all five folds this is gone.
 
-<!-- five folds -->
-All five folds, 11,697 test clips, mean of the folds. The rules were fixed
-before folds 2 to 5 were tested. Simulated, sizes are calculated.
+![Size and UAR of the small models on the test clips](thesis/graph_size_and_score.svg)
 
-| Model | WAR | UAR | UAR in folds 1 to 5 |
-| --- | --- | --- | --- |
-| Full model, authors | 74.43 | 63.41 | 62.59, 61.96, 64.00, 63.07, 65.42 |
-| Full model | 74.45 | 63.31 | 62.20, 62.05, 63.91, 62.95, 65.42 |
-| All blocks 8 bit | 74.53 | 63.23 | 61.65, 61.83, 63.96, 62.88, 65.82 |
-| All blocks 4 bit | 73.87 | 62.46 | 61.77, 61.07, 62.67, 62.19, 64.62 |
-| All blocks 3 bit | 67.70 | 57.42 | 57.58, 55.69, 56.64, 58.24, 58.93 |
-| 4 blocks at 4 bit, chosen by heatmap change | 71.25 | 60.17 | 59.98, 58.19, 59.78, 60.79, 62.11 |
-| 4 blocks at 4 bit, chosen by score drop | 71.40 | 60.17 | 60.80, 58.64, 59.14, 60.26, 62.00 |
+</details>
 
-UAR by heatmap change minus UAR by score drop: 0.00 points
-(95 percent range -0.45 to 0.47). The range contains 0, so there is no clear winner.
-
-![UAR of every model in all five folds](thesis/graph_five_folds.svg)
-<!-- end of five folds -->
+Heatmap check on 100 training clips: hiding the red places lowers the model's confidence by
+22 points, hiding random places by 7. So the heatmap marks places the model uses.
 
 CPU time and size of really shrunk models (Apple M5, one thread, one clip, median of 12 rounds):
 
@@ -96,11 +110,7 @@ leaves my computer. No Intel processor was tested yet.
 
 ![CPU time of all models on six computers](thesis/graph_cpu_time.svg)
 
-The recall for each emotion is in [results/step5_test.json](results/step5_test.json).
-
-![Size and UAR of the small models on the test clips](thesis/graph_size_and_score.svg)
-
-How the blocks were chosen, with validation clips only:
+How the rule for choosing blocks was found, on fold 1 with validation clips only:
 
 ![Heatmap change and UAR drop for each block at 2 bit](thesis/graph_heatmap_and_score.svg)
 
