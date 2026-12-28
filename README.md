@@ -110,8 +110,8 @@ mixed models are about 1.7 to 2.1 times faster than the full model. On the older
 So the speed depends on the processor and the tool. These runs use random weights and a random clip, so no DFEW data
 leaves my computer. No Intel processor was tested yet.
 
-**How did we find the important blocks?** We press one block at a time and look what breaks.
-Pressing block 1 breaks the model. Both tests also protect block 14. The other two choices differ.
+**How did we find the important blocks?** We shrink one block at a time and measure the damage.
+Shrinking block 1 breaks the model. Both ways protect blocks 1 and 14. Their other two blocks differ.
 
 ![Heatmap change and lost score points for each of the 16 blocks](thesis/graph_two_tests.svg)
 

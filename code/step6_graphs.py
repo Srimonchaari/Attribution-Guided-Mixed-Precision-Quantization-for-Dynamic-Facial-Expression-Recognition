@@ -1,7 +1,7 @@
 """Step 6: draw the charts for the README. Every number is read from a result file.
 
-Every chart has the same parts: the answer as title, one line that explains it, bars
-with names and units, and at the bottom how to read it and where the data comes from.
+Every chart explains itself: the answer as title, the question, what we did, what the
+colours mean, a name on every bar, and at the bottom which videos were used.
 """
 
 import json
@@ -10,29 +10,20 @@ import matplotlib
 
 matplotlib.use("svg")
 import matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle
 
 from step1_baseline import ROOT
 
 BLUE, ORANGE, GREY = "#257de0", "#f47230", "#a3a3a3"
 INK, SOFT = "#191919", "#5c5c5c"
+WIDTH, LINE = 9.6, 0.27  # inches
 COMPUTERS = {  # the ones where our model is faster come first
-    "step6_cpu_openvino_github_linux_x64_4": "AMD EPYC 9V74\n(newer)",
-    "step6_cpu_openvino_github_linux_x64_2": "AMD EPYC 9V45\n(newer)",
-    "step6_cpu_openvino_github_linux_x64_1": "AMD EPYC 7763\n(older)",
-    "step6_cpu_time_github_linux_arm": "ARM Neoverse V3",
-    "step6_cpu_time_github_mac_m1": "Apple M1\n(shared computer)",
+    "step6_cpu_openvino_github_linux_x64_4": "AMD EPYC 9V74\n(newer server)",
+    "step6_cpu_openvino_github_linux_x64_2": "AMD EPYC 9V45\n(newer server)",
+    "step6_cpu_openvino_github_linux_x64_1": "AMD EPYC 7763\n(older server)",
+    "step6_cpu_time_github_linux_arm": "ARM Neoverse V3\n(server)",
+    "step6_cpu_time_github_mac_m1": "Apple M1\n(GitHub Mac)",
     "step6_cpu_time": "Apple M5\n(my Mac)",
-}
-MODELS = {
-    "full": ("Full model", INK),
-    "all_8_bit": ("All blocks 8 bit", GREY),
-    "all_4_bit": ("All blocks 4 bit", GREY),
-    "all_3_bit": ("All blocks 3 bit", GREY),
-    "score_drop_way": (
-        "4 blocks protected\nby score drop (usual)",
-        ORANGE,
-    ),
-    "heatmap_way": ("4 blocks protected\nby heatmap (ours)", BLUE),
 }
 
 
@@ -41,17 +32,43 @@ def read(name: str) -> dict:
     return json.loads((ROOT / f"results/{name}.json").read_text())
 
 
-def page(answer: str, explain: str, how: str, data: str, height: float, columns=1):
-    """Start a chart: the answer on top, how to read it and the data at the bottom."""
-    figure, axes = plt.subplots(1, columns, figsize=(9, height), squeeze=False)
+def block_names(numbers: list[int]) -> str:
+    """Write block numbers in order, for example 1, 3, 14, 15."""
+    return ", ".join(str(number) for number in sorted(numbers))
+
+
+def page(title: str, top: list, key: list, bottom: list, tall: float, columns=1):
+    """Start a chart. top and bottom hold (word, text), key holds (colour, text)."""
+    head = 0.75 + LINE * (len(top) + len(key)) + 0.5
+    foot = 0.3 + LINE * len(bottom)
+    height = head + tall + foot
+    figure, axes = plt.subplots(1, columns, figsize=(WIDTH, height), squeeze=False)
     figure.subplots_adjust(
-        left=0.23, right=0.96, top=1 - 1.25 / height, bottom=1.0 / height, wspace=0.12
+        left=0.25, right=0.97, top=1 - head / height, bottom=foot / height, wspace=0.1
     )
-    figure.text(0.03, 1 - 0.38 / height, answer, fontsize=15, weight="bold", color=INK)
-    figure.text(0.03, 1 - 0.7 / height, explain, fontsize=11, color=INK)
-    figure.text(0.03, 0.48 / height, "How to read:", weight="bold", color=INK)
-    figure.text(0.165, 0.48 / height, how, color=INK)
-    figure.text(0.03, 0.2 / height, data, fontsize=9, color=SOFT)
+
+    def write(x: float, y: float, text: str, size: float = 10.5, weight="normal"):
+        place = y / height
+        figure.text(x, place, text, size=size, weight=weight, color=INK, va="center")
+
+    write(0.03, height - 0.35, title, size=15, weight="bold")
+    y = height - 0.75
+    for word, text in top:
+        write(0.03, y, word, weight="bold")
+        write(0.17, y, text)
+        y -= LINE
+    write(0.03, y, "Colours", weight="bold")
+    for colour, text in key:
+        box = Rectangle((0.145, (y - 0.08) / height), 0.016, 0.16 / height)
+        box.set(color=colour, transform=figure.transFigure)
+        figure.add_artist(box)
+        write(0.17, y, text)
+        y -= LINE
+    y = foot - 0.3
+    for word, text in bottom:
+        write(0.03, y, word, weight="bold")
+        write(0.17, y, text)
+        y -= LINE
     for axis in axes[0]:
         axis.set_xticks([])
         axis.tick_params(length=0, labelcolor=INK)
@@ -60,18 +77,23 @@ def page(answer: str, explain: str, how: str, data: str, height: float, columns=
     return figure, axes[0]
 
 
-def bars(axis, title: str, values: list, colours: list, words: list, top: float):
-    """Draw lying bars from 0. Each bar has its number and unit written next to it."""
-    rows = range(len(values))
-    axis.barh(rows, [min(v, top) for v in values], color=colours, height=0.66)
-    for row, value, word in zip(rows, values, words, strict=True):
-        axis.text(min(value, top) + top * 0.02, row, word, va="center", color=INK)
+def bars(axis, title: str, values: list, colours: list, words: list, room=1.35) -> None:
+    """Draw lying bars from 0 in their real length, with the words next to them."""
+    top = max(values)
+    axis.barh(range(len(values)), values, color=colours, height=0.68)
+    for row, (value, word) in enumerate(zip(values, words, strict=True)):
+        axis.text(value + top * 0.02, row, word, va="center", color=INK)
     axis.set_title(title, loc="left", fontsize=11, weight="bold", color=INK, pad=6)
-    axis.set(xlim=(0, top * 1.32), ylim=(len(values) - 0.4, -0.6))
+    axis.set(xlim=(0, top * room), ylim=(len(values) - 0.4, -0.6), yticks=[])
 
 
 def save(figure, name: str) -> None:
-    """Save as svg, the same file for the same numbers."""
+    """Save as svg, the same file for the same numbers. Stop if a text is cut off."""
+    figure.canvas.draw()
+    texts = figure.texts + [text for axis in figure.axes for text in axis.texts]
+    for text in texts:
+        if text.get_window_extent().x1 > figure.bbox.x1 - 5:
+            raise ValueError(f"{name}: this text is cut off: {text.get_text()}")
     path = ROOT / f"thesis/{name}.svg"
     figure.savefig(path, metadata={"Date": None}, facecolor="white")
     plt.close(figure)
@@ -80,38 +102,87 @@ def save(figure, name: str) -> None:
 def five_folds() -> None:
     """Chart 1: score and size of every model, mean of all five folds."""
     models = read("step5_all_folds")["models"]
-    names, colours = zip(*MODELS.values(), strict=True)
-    scores = [models[key]["UAR"]["mean"] for key in MODELS]
+    rows = {
+        "full": ("Full model\n(original, 32 bit)", INK),
+        "all_8_bit": ("All 16 blocks\nat 8 bit", GREY),
+        "all_4_bit": ("All 16 blocks\nat 4 bit", GREY),
+        "all_3_bit": ("All 16 blocks\nat 3 bit", GREY),
+        "score_drop_way": ("Mixed, usual way\n(by score drop)", ORANGE),
+        "heatmap_way": ("Mixed, our way\n(by heatmap)", BLUE),
+    }
+    names, colours = zip(*rows.values(), strict=True)
+    scores = [models[key]["UAR"]["mean"] for key in rows]
     full_size = read("step2_first_look")["32_bit"]["size_mb"]
-    sizes = [models[key].get("size_mb", full_size) for key in MODELS]
+    sizes = [models[key].get("size_mb", full_size) for key in rows]
+    smaller, lost = full_size / sizes[-1], scores[0] - scores[-1]
     figure, (left, right) = page(
-        "Both ways of choosing blocks end with the same score",
-        f"The blue and orange models are {full_size / sizes[-1]:.0f} times smaller "
-        f"than the full model and lose about {scores[0] - scores[-1]:.0f} points.",
-        "a longer score bar is better, a shorter size bar is better.",
-        "Mean of 5 folds, 11,697 test clips. Score = UAR, all emotions count the same. "
-        "Simulated, sizes are calculated.",
-        5.6,
+        "Our way and the usual way get the same score",
+        [
+            (
+                "Question",
+                "Can heatmaps choose the important blocks as well as the usual way?",
+            ),
+            (
+                "Answer",
+                f"Yes. Both mixed models are {smaller:.0f} times smaller than the",
+            ),
+            (
+                "",
+                f"original and lose {lost:.0f} points.",
+            ),
+        ],
+        [
+            (INK, "The original model. Nothing is shrunk."),
+            (GREY, "Every block is shrunk the same way. Fewer bits = smaller."),
+            (ORANGE, "Usual way: 4 blocks stay at 4 bit, the other 12 get 3 bit."),
+            (BLUE, "Our way: the same, but the heatmap chooses the 4 blocks."),
+        ],
+        [
+            ("Tested on", "All 5 folds (test rounds) together: 11,697 test videos."),
+            ("", "Each video was tested once."),
+            ("Score", "Right answers in percent, mean of the 7 emotions (UAR)."),
+            ("Note", "The shrinking is simulated and the sizes are calculated."),
+        ],
+        3.7,
         2,
     )
     words = [f"{score:.1f}" for score in scores]
-    bars(left, "Score (out of 100)", scores, list(colours), words, max(scores))
+    bars(left, "Score (longer is better)", scores, list(colours), words)
     words = [f"{size:.0f} MB" for size in sizes]
-    bars(right, "Size of the model", sizes, list(colours), words, full_size)
+    bars(right, "Size (shorter is better)", sizes, list(colours), words)
     left.set_yticks(range(len(names)), names)
-    right.set_yticks([])
     save(figure, "graph_five_folds")
 
 
 def cpu_time() -> None:
-    """Chart 2: time for one video clip, full model and our model on six computers."""
+    """Chart 2: time for one video, full model and our model on six computers."""
     figure, (axis,) = page(
-        "Our small model is faster on newer AMD computers, but not everywhere",
-        "Time to check one video clip. Black: full model. Blue: our small model.",
-        "a shorter bar is faster. Compare black with blue on the same computer.",
-        "One thread, middle value of 12 runs. Tool: OpenVINO on AMD, torchao on the "
-        "others. All but the M5 with random weights.",
-        6.6,
+        "Our small model is faster on 2 of 6 computers",
+        [
+            ("Question", "Is our small model also faster than the original model?"),
+            (
+                "Answer",
+                "Only on the two newer AMD servers. On the others it is slower.",
+            ),
+            ("What we did", "Both models check one video on the same computer."),
+        ],
+        [
+            (INK, "Full model: the original, 32 bit"),
+            (BLUE, "Our model: 4 blocks at 4 bit, 12 blocks at 3 bit"),
+        ],
+        [
+            ("How to read", "The number is the time in seconds. Shorter is faster."),
+            (
+                "Tested on",
+                "1 video, 12 times on each computer. The middle time is shown.",
+            ),
+            (
+                "Note",
+                "One processor thread. Speed only, no scores. All computers except",
+            ),
+            ("", "the M5 use random weights. AMD: OpenVINO, others: torchao."),
+        ],
+        5.0,
     )
     longest = 0.0
     for row, file in enumerate(COMPUTERS):
@@ -120,54 +191,72 @@ def cpu_time() -> None:
             models[key]["ms_per_clip_median"] / 1000 for key in ("full", "heatmap_way")
         )
         longest = max(longest, full, ours)
-        label = "  full model" if row == 0 else ""
-        axis.barh([row - 0.19, row + 0.19], [full, ours], 0.34, color=[INK, BLUE])
-        axis.text(
-            full + 0.06, row - 0.19, f"{full:.2f} s" + label, va="center", color=INK
-        )
-        times = full / ours if ours < full else ours / full
-        word = "faster" if ours < full else "slower"
-        label = ("  our small model," if row == 0 else ",") + " "
-        text = f"{ours:.2f} s{label}{times:.1f} times {word}"
-        weight = "bold" if ours < full else "normal"
-        axis.text(
-            ours + 0.06, row + 0.19, text, va="center", color=INK, fontweight=weight
-        )
+        faster = ours < full
+        times = full / ours if faster else ours / full
+        axis.barh([row - 0.19, row + 0.19], [full, ours], 0.35, color=[INK, BLUE])
+        word = "faster" if faster else "slower"
+        texts = [f"Full model: {full:.2f} s", f"Our model: {ours:.2f} s"]
+        texts[1] += f", {times:.1f} times {word}"
+        for value, text, place in zip([full, ours], texts, (-0.19, 0.19), strict=True):
+            bold = "bold" if faster and place > 0 else "normal"
+            axis.text(value + 0.06, row + place, text, va="center", weight=bold)
+    if sum(1 for text in axis.texts if "faster" in text.get_text()) != 2:
+        raise ValueError("the title says 2 computers, the result files do not")
     axis.set_yticks(range(len(COMPUTERS)), COMPUTERS.values())
-    axis.set(xlim=(0, longest * 1.35), ylim=(len(COMPUTERS) - 0.5, -0.5))
+    axis.set(xlim=(0, longest * 1.62), ylim=(len(COMPUTERS) - 0.5, -0.5))
     save(figure, "graph_cpu_time")
 
 
 def two_tests() -> None:
-    """Chart 3: what happens when one block is pressed to 2 bit, for all 16 blocks."""
-    blocks = read("step3_one_block_2bit")["blocks"]
+    """Chart 3: what happens when one block is shrunk to 2 bit, for all 16 blocks."""
+    data = read("step3_one_block_2bit")
     orders = read("step4_healing")["orders"]
+    lost = data["blocks"][0]["uar_drop"]
+    heat, drop = orders["heatmap"][:4], orders["score_drop"][:4]
     figure, (left, right) = page(
-        "Block 1 is by far the most important block in both tests",
-        "We press one block to 2 bit and look what breaks. "
-        "Coloured: the 4 blocks each test wants to protect.",
-        "a longer bar means pressing this block hurts more.",
-        "Fold 1, 350 validation clips, simulated. Heatmap: 0 = same, 1 = not alike. "
-        "Blocks 11 and 12 tie, confidence decides.",
-        7.0,
+        "Block 1 is the most important block",
+        [
+            ("Question", "The model has 16 blocks. Which ones must we protect?"),
+            (
+                "What we did",
+                "We shrink ONE block to 2 bit and keep the other 15 normal.",
+            ),
+            ("", "Then we measure the damage. We repeat this for each block."),
+            (
+                "Answer",
+                f"Shrinking block 1 costs {lost:.0f} points. Both ways protect it.",
+            ),
+        ],
+        [
+            (BLUE, f"The 4 blocks our way protects: {block_names(heat)}"),
+            (ORANGE, f"The 4 blocks the usual way protects: {block_names(drop)}"),
+            (GREY, "Not chosen, because the damage is smaller"),
+        ],
+        [
+            ("How to read", "A long bar = big damage = this block is important."),
+            (
+                "Tested on",
+                f"Fold 1 (one of 5 test rounds), {data['clips']} validation videos.",
+            ),
+            ("Heatmap", "It shows where the model looks. 0 = same place as before,"),
+            ("", "1 = a completely different picture."),
+            ("Note", "Simulated. Blocks 11 and 12 lose the same, so the drop in the"),
+            ("", "model's confidence decides between them."),
+        ],
+        5.4,
         2,
     )
-    sides = [
-        (left, "heatmap_change", "heatmap", "How much the heatmap changes", BLUE, 0.35),
-        (right, "uar_drop", "score_drop", "How many score points are lost", ORANGE, 9),
-    ]
-    for axis, key, order, title, colour, top in sides:
-        values = [block[key] for block in blocks]
-        chosen = orders[order][:4]
-        colours = [colour if b["block"] in chosen else GREY for b in blocks]
-        digits = 2 if key == "heatmap_change" else 0
-        words = [f"{value:.{digits}f}" for value in values]
-        words[0] += "  (bar is cut)"
-        bars(axis, title, values, colours, words, top)
-        axis.text(top * 0.94, 0, "//", va="center", color="white", weight="bold")
-        axis.set_xlim(0, top * 1.5)
+    blocks = data["blocks"]
+    colours = [BLUE if block["block"] in heat else GREY for block in blocks]
+    values = [block["heatmap_change"] for block in blocks]
+    words = [f"{value:.2f}" for value in values]
+    bars(left, "Our way: heatmap change", values, colours, words)
+    colours = [ORANGE if block["block"] in drop else GREY for block in blocks]
+    values = [block["uar_drop"] for block in blocks]
+    words = [f"{value:.0f} points" for value in values]
+    words = ["1 point" if word == "1 points" else word for word in words]
+    bars(right, "Usual way: score points lost", values, colours, words, 1.45)
     left.set_yticks(range(16), [f"Block {block['block']}" for block in blocks])
-    right.set_yticks([])
     save(figure, "graph_two_tests")
 
 
@@ -175,29 +264,55 @@ def healing() -> None:
     """Chart 4: how much of the lost score comes back when blocks are protected."""
     data = read("step4_healing")
     heat, drop = data["uar"]["heatmap"], data["uar"]["score_drop"]
+    by_heat, by_drop = data["orders"]["heatmap"][:4], data["orders"]["score_drop"][:4]
+    full = data["full_model_uar"]
     rows = [
-        ("No block protected", heat[0], GREY),
-        ("Only block 1", heat[1], GREY),
-        ("4 blocks, chosen\nby score drop", drop[4], ORANGE),
-        ("4 blocks, chosen\nby heatmap", heat[4], BLUE),
-        ("All 16 blocks", heat[16], GREY),
-        ("Full model", data["full_model_uar"], INK),
+        ("Full model\n(nothing is shrunk)", full, INK),
+        ("No block protected\n(all 16 at 3 bit)", heat[0], GREY),
+        ("Protect block 1", heat[1], GREY),
+        (f"Protect blocks\n{block_names(by_drop)}", drop[4], ORANGE),
+        (f"Protect blocks\n{block_names(by_heat)}", heat[4], BLUE),
+        ("Protect all 16\n(all at 4 bit)", heat[16], GREY),
     ]
     names, scores, colours = zip(*rows, strict=True)
-    share = (heat[1] - heat[0]) / (scores[-1] - heat[0])
-    figure, (axis,) = page(
-        "Protecting only block 1 already brings back half of the lost score",
-        "All blocks are pressed to 3 bit. A protected block gets 4 bit.",
-        "a longer bar is better. The words show how much came back.",
-        "Fold 1, 350 validation clips the model knows from training, so scores are "
-        "higher than in the test. Simulated.",
-        5.2,
-    )
-    if round(share, 1) != 0.5:
+    lost, back = full - heat[0], heat[1] - heat[0]
+    if round(back / lost, 1) != 0.5:
         raise ValueError("the title says half, the result file does not")
-    words = [f"{score:.1f}   (+{score - heat[0]:.1f} points)" for score in scores]
-    words[0] = f"{scores[0]:.1f}"
-    bars(axis, "Score (out of 100)", list(scores), list(colours), words, max(scores))
+    figure, (axis,) = page(
+        "Protecting block 1 brings back half of the lost score",
+        [
+            ("Question", "How much does it help to protect the important blocks?"),
+            (
+                "What we did",
+                "We shrink all 16 blocks to 3 bit. Then we protect some of them:",
+            ),
+            ("", "a protected block gets 4 bit, so it stays more exact."),
+            (
+                "Answer",
+                f"Shrinking costs {lost:.1f} points. Block 1 brings back {back:.1f}.",
+            ),
+        ],
+        [
+            (ORANGE, "The 4 blocks the usual way chooses (by score drop)"),
+            (BLUE, "The 4 blocks our way chooses (by heatmap)"),
+        ],
+        [
+            ("How to read", "The number is the score. Longer is better."),
+            (
+                "Tested on",
+                f"Fold 1 (one of 5 test rounds), {data['clips']} validation videos.",
+            ),
+            ("Note", "The model saw these videos in training, so all scores here are"),
+            ("", "higher than in the real test. Simulated."),
+        ],
+        3.9,
+    )
+    words = [
+        f"{score:.1f}  ({score - heat[0]:.1f} points came back)" for score in scores
+    ]
+    words[0] = f"{full:.1f}"
+    words[1] = f"{heat[0]:.1f}  ({lost:.1f} points lost)"
+    bars(axis, "Score out of 100", list(scores), list(colours), words, 1.5)
     axis.set_yticks(range(len(names)), names)
     save(figure, "graph_healing")
 
