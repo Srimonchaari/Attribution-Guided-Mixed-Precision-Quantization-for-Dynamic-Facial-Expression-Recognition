@@ -1,0 +1,26 @@
+{
+  "name": "Checks are mandatory on main",
+  "target": "branch",
+  "enforcement": "active",
+  "conditions": { "ref_name": { "include": ["~DEFAULT_BRANCH"], "exclude": [] } },
+  "bypass_actors": [],
+  "rules": [
+    { "type": "deletion" },
+    { "type": "non_fast_forward" },
+    {
+      "type": "required_status_checks",
+      "parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          { "context": "1. Code style" },
+          { "context": "2. Code types" },
+          { "context": "3. Small tests" },
+          { "context": "4. Numbers match" },
+          { "context": "5. No private data" },
+          { "context": "6. Thesis text" }
+        ]
+      }
+    }
+  ]
+}

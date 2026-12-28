@@ -1,0 +1,81 @@
+# Six checks on every push, on every branch. .github/ruleset.json makes them mandatory for main.
+# No DFEW data and no trained weights are used.
+name: Checks
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  code_style:
+    name: 1. Code style
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.14" }
+      - run: pip install ruff==0.17.8
+      - run: ruff check code
+      - run: ruff format --check code
+
+  code_types:
+    name: 2. Code types
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.14" }
+      - run: pip install torch==2.16.0 torchvision --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install pyright==1.1.414 pytest==9.2.0 torchao==0.18.0 openvino==2026.5.1 timm==1.0.32 einops==0.8.2 numpy==2.5.5 pillow==13.0.0 matplotlib==3.11.2
+      - run: pyright
+
+  small_tests:
+    name: 3. Small tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.14" }
+      - run: pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install pytest==9.2.0 numpy==2.5.5 pillow==13.0.0 matplotlib==3.11.2
+      - run: pytest -v code/test_shrinking.py
+
+  numbers_match:
+    name: 4. Numbers match
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.14" }
+      - run: pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install pytest==9.2.0 numpy==2.5.5 pillow==13.0.0 matplotlib==3.11.2
+      - run: pytest -v code/test_numbers.py
+
+  no_private_data:
+    name: 5. No private data
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.14" }
+      - run: pip install pytest==9.2.0
+      - run: pytest -v code/test_private.py
+
+  thesis_text:
+    name: 6. Thesis text
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.14" }
+      - run: pip install pytest==9.2.0
+      - run: pytest -v -rs code/test_thesis.py

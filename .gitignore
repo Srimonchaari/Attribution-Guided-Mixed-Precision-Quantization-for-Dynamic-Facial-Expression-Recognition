@@ -25,3 +25,6 @@ results/*.csv
 
 # faces from DFEW, keep them local
 results/heatmaps/
+
+# Thesis text: BTU asks me to sign that it was not published before.
+thesis/text/

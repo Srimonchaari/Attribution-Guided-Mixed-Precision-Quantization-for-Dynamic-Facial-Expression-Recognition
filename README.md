@@ -1,6 +1,7 @@
 # Attribution Guided Mixed Precision Quantization for Dynamic Facial Expression Recognition
 
 ![Python 3.10+, PyTorch, Ruff, Pyright, status testing](thesis/labels.svg)
+[![Checks](https://github.com/Srimonchaari/Attribution-Guided-Mixed-Precision-Quantization-for-Dynamic-Facial-Expression-Recognition/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/Srimonchaari/Attribution-Guided-Mixed-Precision-Quantization-for-Dynamic-Facial-Expression-Recognition/actions/workflows/checks.yml)
 
 **In one line:** make a face emotion video model smaller, and test if heatmaps can show which parts must stay precise.
 
