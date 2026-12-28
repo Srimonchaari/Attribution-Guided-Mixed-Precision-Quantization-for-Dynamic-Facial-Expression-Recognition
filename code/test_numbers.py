@@ -3,6 +3,7 @@
 import pytest
 
 import step6_graphs
+import step6_method_figures
 from step1_baseline import ROOT
 from step5_all_folds import readme_part
 from step6_graphs import read
@@ -62,16 +63,8 @@ def test_five_folds() -> None:
         assert readme_part(read("step5_all_folds")) in README
 
 
-def test_method_picture() -> None:
-    """The scores inside the method picture are the means of the five folds."""
-    picture = (ROOT / "thesis/method_picture.svg").read_text()
-    for model in read("step5_all_folds")["models"].values():
-        for kind in ("WAR", "UAR"):
-            assert f">{model[kind]['mean']:.2f}<" in picture
-
-
 def test_graphs(monkeypatch, tmp_path) -> None:
-    """Draw every graph again and compare it with the saved one."""
+    """Draw every chart and method figure again and compare it with the saved one."""
 
     def save(figure, name: str) -> None:
         figure.savefig(
@@ -79,12 +72,15 @@ def test_graphs(monkeypatch, tmp_path) -> None:
         )
         step6_graphs.plt.close(figure)
 
-    monkeypatch.setattr(step6_graphs, "save", save)
-    step6_graphs.main()
+    thesis = ROOT / "thesis"
+    for script in (step6_graphs, step6_method_figures):
+        monkeypatch.setattr(script, "save", save)
+        script.main()
     drawn = sorted(tmp_path.glob("*.svg"))
-    assert [f.name for f in drawn] == [
-        f.name for f in sorted((ROOT / "thesis").glob("graph_*.svg"))
-    ]
+    saved = sorted([*thesis.glob("graph_*.svg"), *thesis.glob("*_picture.svg")])
+    assert [file.name for file in drawn] == [file.name for file in saved]
     for file in drawn:
-        same = file.read_text() == (ROOT / "thesis" / file.name).read_text()
-        assert same, f"{file.name} is old, run code/step6_graphs.py"
+        same = file.read_text() == (thesis / file.name).read_text()
+        assert same, (
+            f"{file.name} is old, run step6_graphs.py and step6_method_figures.py"
+        )

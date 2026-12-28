@@ -5,7 +5,18 @@
 
 **In one line:** make a face emotion video model smaller, and test if heatmaps can show which parts must stay precise.
 
-![How the thesis works, steps T1 to T7](thesis/method_picture.svg)
+![Method in three panels: test every block alone, give the 4 most sensitive blocks more bits, compare on unseen clips](thesis/method_picture.svg)
+
+**Figure 1. The method.** (a) We shrink one block to 2 bit and measure how much the heatmap changes and how much the score drops.
+(b) The 4 blocks with the largest change get 4 bit, the other 12 get 3 bit. (c) All models are tested on clips that were not used to choose.
+Blue is the heatmap way, orange is the usual way. UAR is the mean recall of the 7 emotions. T1 to T7 are the points of the task sheet.
+
+![The model MAE DFER from face video to 7 emotion scores, and the four steps inside one block](thesis/model_picture.svg)
+
+**Figure 2. The model.** (a) A face video is cut into tokens, goes through 16 blocks and ends in 7 scores. The heatmap is read after block 15.
+(b) The four steps inside every block. The cube, the regions and the summary tokens follow MAE DFER (Sun et al., 2023). Skip connections and normalization are left out.
+
+The faces and heatmaps in both figures are drawn examples, because the DFEW videos may not be published.
 
 ## Where we are
 
@@ -19,7 +30,7 @@
 | 5 | Compare the three small models at comparable budgets | T5 | Done for 5 folds |
 | 6 | Report scores, size and CPU latency, then write | T6 | Scores, size and CPU time done. Writing is next |
 
-T1 to T7 are the numbers in the picture. T7 (choose without test data) holds for steps 3 and 4.
+T1 to T7 also stand in Figure 1. T7 (choose without test data) holds for steps 3 and 4.
 
 **Result so far:** choosing blocks by heatmap change works as well as choosing by score drop, but not better.
 Both keep more of the score than 3 bit in all blocks. We did not test a random choice of blocks yet.
