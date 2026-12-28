@@ -13,7 +13,7 @@ models/*
 !.gitkeep
 
 # Private: not ours to publish, or working notes.
-task_sheet.pdf
+/task_sheet.pdf
 notes/
 archive/private/
 

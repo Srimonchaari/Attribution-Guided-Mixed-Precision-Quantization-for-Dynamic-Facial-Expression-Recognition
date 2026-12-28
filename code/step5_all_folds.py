@@ -1,7 +1,7 @@
 """Step 5: join the test results of all five folds. The rules are in D38.
 
 The main number is the mean over the folds of UAR heatmap way minus score drop way.
-It also writes the table of all folds into the README, between two hidden marks.
+It also writes the table of all folds into docs/results.md, between two hidden marks.
 """
 
 import csv
@@ -98,19 +98,19 @@ def recall_table(models: dict) -> list[str]:
 
 
 def readme_part(result: dict) -> str:
-    """Write the README table from the joined result."""
+    """Write the results table from the joined result."""
     gap_now = result["uar_gaps"]["heatmap_way_minus_score_drop_way"]
     low, high = gap_now["95_percent_range"]
     lines = [
         f"Heatmap way minus score drop way: {gap_now['mean']:.2f} UAR points",
         f"(95 percent range {low:.2f} to {high:.2f}). {verdict(gap_now)}",
         "",
-        "![Score and size of every model, five folds](thesis/graph_five_folds.svg)",
+        "![Score and size of every model, five folds](../thesis/graph_five_folds.svg)",
         "",
-        "<details>",
-        "<summary><b>All numbers: WAR, UAR and every fold</b></summary>",
+        "**Figure R2. Score and size.** Mean of 5 folds, 11,697 test clips. "
+        "The shrinking is simulated.",
         "",
-        "Mean of all five folds, 11,697 test clips:",
+        "**Table R2. All scores.** Mean of all five folds, 11,697 test clips.",
         "",
         "| Model | Size | WAR | UAR | UAR in folds 1 to 5 |",
         "| --- | --- | --- | --- | --- |",
@@ -135,24 +135,17 @@ def readme_part(result: dict) -> str:
         "The first and last layer and the activations have 8 bit in every small model.",
         "The sizes are calculated. We fixed the rules before we tested folds 2 to 5.",
         "",
-        "</details>",
-        "",
-        "<details>",
-        "<summary><b>Recall for each emotion</b></summary>",
-        "",
-        "Correct clips of each emotion in percent, mean of the five folds.",
+        "**Table R3. Recall:** correct clips of each emotion in percent, 5 folds.",
         "",
         *recall_table(result["models"]),
-        "",
-        "</details>",
         "",
     ]
     return START + "\n".join(lines) + END
 
 
 def update_readme(part: str) -> None:
-    """Replace the old table in the README, or add it before the CPU times."""
-    file = ROOT / "README.md"
+    """Replace the old table in docs/results.md, or add it before the CPU times."""
+    file = ROOT / "docs/results.md"
     text = file.read_text()
     if START in text:
         before, rest = text.split(START)

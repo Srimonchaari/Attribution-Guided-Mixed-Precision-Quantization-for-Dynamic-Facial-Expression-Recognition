@@ -13,7 +13,8 @@ from step1_baseline import ROOT
 from step5_all_folds import readme_part
 from step6_graphs import read
 
-README = (ROOT / "README.md").read_text()
+FRONT = (ROOT / "README.md").read_text()
+README = FRONT + "".join(p.read_text() for p in sorted((ROOT / "docs").glob("*.md")))
 NAMES = {
     "all_8_bit": "Uniform 8 bit",
     "all_4_bit": "Uniform 4 bit",
@@ -66,6 +67,47 @@ def test_five_folds() -> None:
     """The table of all folds is the one made from the joined result."""
     if (ROOT / "results/step5_all_folds.json").exists():
         assert readme_part(read("step5_all_folds")) in README
+
+
+def test_first_table() -> None:
+    """Table 1 of the README: size, WAR and UAR of every model."""
+    models = read("step5_all_folds")["models"]
+    front = FRONT.replace("*", "")
+    size = read("step2_first_look")["32_bit"]["size_mb"]
+    for key, name in {
+        "full": "Full model, 32 bit",
+        "all_8_bit": "8 bit in every block",
+        "all_4_bit": "4 bit in every block",
+        "heatmap_way": "Heatmap way",
+        "score_drop_way": "Usual way (score drop)",
+        "all_3_bit": "3 bit in every block",
+    }.items():
+        model = models[key]
+        mb, war, uar = (
+            model.get("size_mb", size),
+            model["WAR"]["mean"],
+            model["UAR"]["mean"],
+        )
+        assert f"| {name} | {mb:.1f} | {war:.2f} | {uar:.2f} |" in front
+
+
+def test_links() -> None:
+    """Every link to a file or a heading of our pages works, and no page is folded."""
+    pages = [ROOT / "README.md", *(ROOT / "docs").glob("*.md")]
+    for page in pages:
+        text = page.read_text()
+        links = re.findall(r"\]\(([^)\s]+)\)", text)
+        links += re.findall(r'(?:src|href)="([^"]+)"', text)
+        for link in links:
+            if link.startswith("http"):
+                continue
+            name, _, heading = link.partition("#")
+            file = page.parent / name if name else page
+            assert file.exists(), f"{page.name}: {link}"
+            if heading:
+                lines = re.findall(r"^#+ (.+)$", file.read_text(), re.MULTILINE)
+                marks = [re.sub(r"[^\w\- ]", "", x.lower()) for x in lines]
+                assert heading in [m.replace(" ", "-") for m in marks], link
 
 
 def test_answer() -> None:

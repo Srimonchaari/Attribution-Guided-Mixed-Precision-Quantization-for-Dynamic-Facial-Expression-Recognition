@@ -1,7 +1,7 @@
 """Step 6: draw the charts for the README. Every number is read from a result file.
 
-Every chart explains itself: the answer as title, the question, what we did, what the
-colours mean, a name on every bar, and at the bottom which videos were used.
+Every chart has the answer as title, the meaning of the colours, a name on every bar and
+how to read it. What we did and which clips we used stand in the caption below it.
 """
 
 import json
@@ -123,35 +123,16 @@ def five_folds() -> None:
     scores = [models[key]["UAR"]["mean"] for key in rows]
     full_size = read("step2_first_look")["32_bit"]["size_mb"]
     sizes = [models[key].get("size_mb", full_size) for key in rows]
-    smaller, lost = full_size / sizes[-1], scores[0] - scores[-1]
     figure, (left, right) = page(
         "Our way and the usual way get the same score",
-        [
-            (
-                "Question",
-                "Can heatmaps choose the important blocks as well as the usual way?",
-            ),
-            (
-                "Answer",
-                f"Yes. Both mixed models are {smaller:.0f} times smaller than the",
-            ),
-            (
-                "",
-                f"original and lose {lost:.0f} points.",
-            ),
-        ],
+        [],
         [
             (INK, "The original model. Nothing is shrunk."),
             (GREY, "Every block is shrunk the same way. Fewer bits = smaller."),
             (ORANGE, "Usual way: 4 blocks stay at 4 bit, the other 12 get 3 bit."),
             (BLUE, "Our way: the same, but the heatmap chooses the 4 blocks."),
         ],
-        [
-            ("Tested on", "All 5 folds (test rounds) together: 11,697 test videos."),
-            ("", "Each video was tested once."),
-            ("Score", "Right answers in percent, mean of the 7 emotions (UAR)."),
-            ("Note", "The shrinking is simulated and the sizes are calculated."),
-        ],
+        [("Score", "Right answers in percent, mean of the 7 emotions (UAR).")],
         3.7,
         2,
     )
@@ -167,30 +148,12 @@ def cpu_time() -> None:
     """Chart 2: time for one video, full model and our model on six computers."""
     figure, (axis,) = page(
         "Our small model is faster on 2 of 6 computers",
-        [
-            ("Question", "Is our small model also faster than the original model?"),
-            (
-                "Answer",
-                "Only on the two newer AMD servers. On the others it is slower.",
-            ),
-            ("What we did", "Both models check one video on the same computer."),
-        ],
+        [],
         [
             (INK, "Full model: the original, 32 bit"),
             (BLUE, "Our model: 4 blocks at 4 bit, 12 blocks at 3 bit"),
         ],
-        [
-            ("How to read", "The number is the time in seconds. Shorter is faster."),
-            (
-                "Tested on",
-                "1 video, 12 times on each computer. The middle time is shown.",
-            ),
-            (
-                "Note",
-                "One processor thread. Speed only, no scores. All computers except",
-            ),
-            ("", "the M5 use random weights. AMD: OpenVINO, others: torchao."),
-        ],
+        [("How to read", "The number is the time in seconds. Shorter is faster.")],
         5.0,
     )
     longest = 0.0
@@ -220,38 +183,16 @@ def two_tests() -> None:
     """Chart 3: what happens when one block is shrunk to 2 bit, for all 16 blocks."""
     data = read("step3_one_block_2bit")
     orders = read("step4_healing")["orders"]
-    lost = data["blocks"][0]["uar_drop"]
     heat, drop = orders["heatmap"][:4], orders["score_drop"][:4]
     figure, (left, right) = page(
         "Block 1 is the most important block",
-        [
-            ("Question", "The model has 16 blocks. Which ones must we protect?"),
-            (
-                "What we did",
-                "We shrink ONE block to 2 bit and keep the other 15 normal.",
-            ),
-            ("", "Then we measure the damage. We repeat this for each block."),
-            (
-                "Answer",
-                f"Shrinking block 1 costs {lost:.0f} points. Both ways protect it.",
-            ),
-        ],
+        [],
         [
             (BLUE, f"The 4 blocks our way protects: {block_names(heat)}"),
             (ORANGE, f"The 4 blocks the usual way protects: {block_names(drop)}"),
             (GREY, "Not chosen, because the damage is smaller"),
         ],
-        [
-            ("How to read", "A long bar = big damage = this block is important."),
-            (
-                "Tested on",
-                f"Fold 1 (one of 5 test rounds), {data['clips']} validation videos.",
-            ),
-            ("Heatmap", "It shows where the model looks. 0 = same place as before,"),
-            ("", "1 = a completely different picture."),
-            ("Note", "Simulated. Blocks 11 and 12 lose the same, so the drop in the"),
-            ("", "model's confidence decides between them."),
-        ],
+        [("How to read", "A long bar = big damage = this block is important.")],
         5.4,
         2,
     )
@@ -279,35 +220,12 @@ def healing() -> None:
         raise ValueError("the title says half, the result file does not")
     figure, (axis,) = page(
         "Protecting block 1 brings back half of the lost score",
-        [
-            ("Question", "How many of the 16 blocks should we protect?"),
-            (
-                "What we did",
-                "We shrink all 16 blocks to 3 bit. Then we protect them one",
-            ),
-            ("", "by one with 4 bit. The block with the largest heatmap change"),
-            ("", "comes first."),
-            (
-                "Answer",
-                f"The first block helps most: +{back:.1f} points. More blocks give",
-            ),
-            ("", "a better score, but a larger model. We chose 4."),
-        ],
+        [],
         [
             (BLUE, "Our way: the heatmap chooses which block comes next"),
             (INK, "Full model: the original, nothing is shrunk"),
         ],
-        [
-            ("How to read", "Higher is better. Further right is a larger model."),
-            ("Score", "Right answers in percent, mean of the 7 emotions (UAR)."),
-            ("", "The score axis starts at 68, so small steps look large."),
-            (
-                "Tested on",
-                f"Fold 1 (one of 5 test rounds), {data['clips']} validation videos.",
-            ),
-            ("Note", "The model saw these videos in training, so all scores here are"),
-            ("", "higher than in the real test. Simulated, sizes are calculated."),
-        ],
+        [("How to read", "Higher is better. Further right is a larger model.")],
         5.0,
         under=0.85,
     )
@@ -350,7 +268,6 @@ def random_blocks() -> None:
     """Chart 5: points won by our choice and by random blocks, mean of five folds."""
     data, models = read("step5_random"), read("step5_all_folds")["models"]
     base = models["all_3_bit"]["UAR"]["mean"]
-    size = models["heatmap_way"]["size_mb"]
 
     def mean(with_1: tuple) -> float:
         """Mean of the random sets inside each fold, then over the folds."""
@@ -372,30 +289,13 @@ def random_blocks() -> None:
     won = [score - base for score in scores]
     figure, (axis,) = page(
         "Better than chance, because of block 1",
-        [
-            ("Question", "Is our choice of 4 blocks better than 4 random blocks?"),
-            ("What we did", "We protect 4 blocks (4 bit). The other 12 get 3 bit."),
-            ("", "We choose the 4 blocks in our way, the usual way or by chance."),
-            (
-                "Answer",
-                f"Yes, by {won[0] - won[2]:.2f} points. But random sets with block 1",
-            ),
-            ("", "do about as well. So finding block 1 is what helps."),
-        ],
+        [],
         [
             (BLUE, "Our way: the heatmap chooses the 4 blocks"),
             (ORANGE, "Usual way: the score drop chooses the 4 blocks"),
             (GREY, "Random: chance chooses the 4 blocks"),
         ],
-        [
-            ("How to read", "Points won compared with protecting no block"),
-            ("", f"(all 16 blocks at 3 bit, score {base:.1f}). Longer is better."),
-            ("Tested on", "All 5 folds (test rounds) together: 11,697 test videos,"),
-            ("", f"10 random sets in each fold. All these models have {size} MB."),
-            ("Score", "Right answers in percent, mean of the 7 emotions (UAR)."),
-            ("Note", "Simulated. Scores are averaged inside each fold first. We added"),
-            ("", "this for the sets with and without block 1 after the result."),
-        ],
+        [("How to read", "Longer is better. 0 = no block is protected.")],
         3.4,
     )
     words = [

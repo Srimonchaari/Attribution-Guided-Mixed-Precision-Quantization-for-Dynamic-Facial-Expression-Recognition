@@ -38,6 +38,13 @@ KINDS = set(
 FREE_FRAMES = "thesis/example_frames.png"
 FREE_HASH = "34f001cc46a2debe441623da55ce4e58db452e4d40c06ceb9d0b869cb9400b4d"
 SHOW_FREE_FRAMES = ["thesis/method_picture.svg", "thesis/model_picture.svg"]
+# The task sheet, public since 2026-12-28 by my decision: the sheet and its page 1.
+TASK_SHEET = "docs/task_sheet.pdf"
+TASK_PICTURE = "docs/task_sheet_page_1.png"
+TASK_FILES = {
+    TASK_SHEET: "bbfce2b1161212da0c1a36b4bfb8003406338f2ccf44471738975c86d4ab2cff",
+    TASK_PICTURE: "14289889f892d97e7a8be81ba93ca1cb49eaf3b4acbd779b06d2148717e2bbdf",
+}
 MOST = 20  # a longer list could hold one answer or label for each clip
 
 
@@ -64,8 +71,8 @@ def test_no_private_folder() -> None:
 
 
 def test_no_private_kind_of_file() -> None:
-    """No pictures, videos, model files, packed files, tables or task sheet."""
-    names = [f for f in tracked() if f != FREE_FRAMES]
+    """No pictures, videos, model files, packed files, tables or other PDFs."""
+    names = [f for f in tracked() if f != FREE_FRAMES and f not in TASK_FILES]
     assert [f for f in names if Path(f).suffix.lower() in KINDS] == []
     assert [f for f in names if Path(f).name == "task_sheet.pdf"] == []
 
@@ -74,6 +81,12 @@ def test_free_frames() -> None:
     """The one allowed picture is still the free one."""
     picture = (ROOT / FREE_FRAMES).read_bytes()
     assert hashlib.sha256(picture).hexdigest() == FREE_HASH
+
+
+def test_task_sheet() -> None:
+    """The public task sheet and its picture are the ones I allowed."""
+    for name, code in TASK_FILES.items():
+        assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == code
 
 
 def test_no_picture_inside_svg() -> None:
