@@ -1,9 +1,19 @@
-"""Step 2: set aside validation clips from the training clips of DFEW fold 1."""
+"""Step 2: set aside validation clips from the training clips of one DFEW fold."""
 
 import json
 import random
 
-from step1_baseline import DATA, EMOTIONS, ROOT, SEED, pick_clips, predict, score
+from step1_baseline import (
+    DATA,
+    EMOTIONS,
+    ENDING,
+    FOLD,
+    ROOT,
+    SEED,
+    pick_clips,
+    predict,
+    score,
+)
 
 PER_EMOTION = 50
 
@@ -28,16 +38,16 @@ def main() -> None:
     if overlap:
         raise ValueError(f"{overlap} validation clips are also test clips")
     lines = [f"{folder.name} {label}" for folder, label in clips]
-    (DATA / "dfew_fold1_validation.csv").write_text("\n".join(lines) + "\n")
+    (DATA / f"dfew_fold{FOLD}_validation.csv").write_text("\n".join(lines) + "\n")
     result = score(predict(clips, "mps")) | {
         "split": "validation, taken from train",
-        "fold": 1,
+        "fold": FOLD,
         "per_emotion": PER_EMOTION,
         "also_in_test": overlap,
         "device": "mps",
     }
     text = json.dumps(result, indent=2)
-    (ROOT / "results/step2_validation_full_model.json").write_text(text + "\n")
+    (ROOT / f"results/step2_validation_full_model{ENDING}.json").write_text(text + "\n")
     print(text)
 
 

@@ -1,4 +1,4 @@
-"""Step 5: compare the small models on the test clips. The plan is D33.
+"""Step 5: compare the small models on the test clips. The plan is D33 and D38.
 
 Simulated: weights and activations are rounded but stored as 32 bit numbers.
 The size is calculated and speed is not measured here.
@@ -14,6 +14,8 @@ import torch
 
 from step1_baseline import (
     EMOTIONS,
+    ENDING,
+    FOLD,
     ROOT,
     SEED,
     load_clip,
@@ -23,6 +25,7 @@ from step1_baseline import (
 )
 from step2_shrink_all import shrunk_flow
 from step2_uniform import shrink_mixed
+from step4_healing import orders
 
 DRAWS = 2000
 PLAN = {
@@ -32,6 +35,14 @@ PLAN = {
     "heatmap_way": [4 if block in (1, 15, 3, 14) else 3 for block in range(1, 17)],
     "score_drop_way": [4 if block in (1, 14, 16, 12) else 3 for block in range(1, 17)],
 }
+
+
+def plan() -> dict[str, list[int]]:
+    """Return the bits of each model. The two ways pick their 4 blocks in this fold."""
+    ways = {}
+    for name, order in orders().items():
+        ways[f"{name}_way"] = [4 if i + 1 in order[:4] else 3 for i in range(16)]
+    return PLAN | ways
 
 
 def answers(models: dict, clips: list) -> dict[str, list[int]]:
@@ -72,10 +83,16 @@ def main() -> None:
     labels = np.array([label for _, label in clips])
     model = load_model().to("mps")
     models, sizes = {}, {}
-    for name, bits in PLAN.items():
+    chosen = plan()
+    for name, bits in chosen.items():
         models[name], sizes[name] = shrink_mixed(model, bits)
     seen = answers(models, clips)
-    result: dict = {"split": split, "fold": 1, "simulated": True, "activation_bits": 8}
+    result: dict = {
+        "split": split,
+        "fold": FOLD,
+        "simulated": True,
+        "activation_bits": 8,
+    }
     for name, guesses in seen.items():
         rows = [
             [folder.name, EMOTIONS[label], EMOTIONS[guess], 0.0]
@@ -83,7 +100,7 @@ def main() -> None:
         ]
         scores = score(rows)
         del scores["seconds_per_clip"]
-        result[name] = {"size_mb": sizes[name], "block_bits": PLAN[name]} | scores
+        result[name] = {"size_mb": sizes[name], "block_bits": chosen[name]} | scores
     right = {name: np.array(guesses) == labels for name, guesses in seen.items()}
     result["uar_gaps"] = {
         "heatmap_way_minus_score_drop_way": uar_gap(
@@ -100,13 +117,13 @@ def main() -> None:
     if split != "test":
         print(text)
         return
-    with (ROOT / "results/step5_test.csv").open("w", newline="") as file:
+    with (ROOT / f"results/step5_test{ENDING}.csv").open("w", newline="") as file:
         writer = csv.writer(file)
         writer.writerow(["clip", "true", *seen])
         for i, (folder, label) in enumerate(clips):
             guesses = [EMOTIONS[seen[name][i]] for name in seen]
             writer.writerow([folder.name, EMOTIONS[label], *guesses])
-    (ROOT / "results/step5_test.json").write_text(text + "\n")
+    (ROOT / f"results/step5_test{ENDING}.json").write_text(text + "\n")
 
 
 if __name__ == "__main__":

@@ -8,7 +8,7 @@ import torch
 from step1_baseline import EMOTIONS, ROOT, score
 from step2_shrink_all import round_flow, round_weight
 from step2_uniform import shrink_mixed
-from step5_test import PLAN
+from step5_test import PLAN, plan
 
 
 class Tiny(torch.nn.Module):
@@ -80,6 +80,7 @@ def test_scores_by_hand() -> None:
 
 def test_both_ways_have_the_same_budget() -> None:
     """Both ways upgrade 4 blocks, and the saved test used exactly this plan."""
+    assert plan() == PLAN, "the rule gives other blocks for fold 1"
     saved = json.loads((ROOT / "results/step5_test.json").read_text())
     assert PLAN["heatmap_way"].count(4) == PLAN["score_drop_way"].count(4) == 4
     assert saved["heatmap_way"]["size_mb"] == saved["score_drop_way"]["size_mb"]

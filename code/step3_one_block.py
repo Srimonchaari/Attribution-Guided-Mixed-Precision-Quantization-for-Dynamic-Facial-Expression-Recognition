@@ -12,7 +12,15 @@ import sys
 import numpy as np
 import torch
 
-from step1_baseline import EMOTIONS, ROOT, SEED, load_clip, load_model, pick_clips
+from step1_baseline import (
+    EMOTIONS,
+    ENDING,
+    ROOT,
+    SEED,
+    load_clip,
+    load_model,
+    pick_clips,
+)
 from step1_heatmap import BLOCK, grad_cam
 from step2_shrink_all import round_weight
 
@@ -119,7 +127,7 @@ def main() -> None:
         ),
         "blocks": blocks,
     }
-    name = "step3_one_block" + ("" if bits == BITS else f"_{bits}bit")
+    name = "step3_one_block" + ("" if bits == BITS else f"_{bits}bit") + ENDING
     with (ROOT / f"results/{name}.csv").open("w", newline="") as file:
         head = ["block", "clip", "predicted", "confidence_drop", "heatmap_change"]
         csv.writer(file).writerows([head, *rows])

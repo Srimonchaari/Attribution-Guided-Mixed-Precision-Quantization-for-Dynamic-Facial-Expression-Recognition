@@ -10,7 +10,7 @@ import json
 import numpy as np
 import torch
 
-from step1_baseline import ROOT, SEED, load_clip, load_model, pick_clips
+from step1_baseline import ENDING, ROOT, SEED, load_clip, load_model, pick_clips
 from step2_uniform import shrink_mixed
 
 LOW, HIGH, BATCH, DRAWS = 3, 4, 10, 2000
@@ -18,7 +18,7 @@ LOW, HIGH, BATCH, DRAWS = 3, 4, 10, 2000
 
 def orders() -> dict[str, list[int]]:
     """Return the blocks, most important first. Equal score drops: use confidence."""
-    text = (ROOT / "results/step3_one_block_2bit.json").read_text()
+    text = (ROOT / f"results/step3_one_block_2bit{ENDING}.json").read_text()
     blocks = json.loads(text)["blocks"]
     by_heat = sorted(blocks, key=lambda b: -b["heatmap_change"])
     by_score = sorted(blocks, key=lambda b: (-b["uar_drop"], -b["confidence_drop"]))
@@ -77,7 +77,7 @@ def main() -> None:
         },
     }
     text = json.dumps(result, indent=2)
-    (ROOT / "results/step4_healing.json").write_text(text + "\n")
+    (ROOT / f"results/step4_healing{ENDING}.json").write_text(text + "\n")
     print(json.dumps(result))
 
 
