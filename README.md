@@ -3,76 +3,57 @@
 ![Python 3.10+, PyTorch, Ruff, Pyright, status writing](thesis/labels.svg)
 [![Checks](https://github.com/Srimonchaari/Attribution-Guided-Mixed-Precision-Quantization-for-Dynamic-Facial-Expression-Recognition/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/Srimonchaari/Attribution-Guided-Mixed-Precision-Quantization-for-Dynamic-Facial-Expression-Recognition/actions/workflows/checks.yml)
 
-We make a video model that reads emotions from faces smaller.
+Our model watches a face video and says which of 7 emotions it sees. We make it smaller.
 We test if heatmaps can show which parts of the model must stay precise.
 
 **Master's thesis** by Srimonchaari Padmanabhan Babu, BTU Cottbus-Senftenberg.
 **Status, December 2026:** the main tests are done, the writing starts now.
-**You want to review it?** Go to [For reviewers](#for-reviewers).
 
-## The question
+## The answer in 30 seconds
 
-> Can quantization-induced attribution changes guide the selection of higher-precision
-> model components to improve the accuracy–efficiency trade-off in Dynamic Facial
-> Expression Recognition?
+**Question:** when we shrink a model, can heatmaps tell us which parts need more bits?
 
-In simple words: when we shrink one part of the model, it may look at the wrong place in the face.
-Can this tell us which parts to protect?
+**Answer: partly. Heatmaps choose as well as the usual way, but not better.** Three reasons:
 
-## The answer
+| | Reason | Proof |
+| --- | --- | --- |
+| 1 | **Same score** | The difference is 0.00 points, with the same model size. ([Result 1](#1-both-ways-end-with-the-same-score)) |
+| 2 | **Same key part** | Both ways find block 1, the most important part. Both ways score 1.35 points higher than 4 random blocks. ([Results 2 to 4](#2-block-1-matters-most)) |
+| 3 | **Smaller model** | The model gets about 9 times smaller: from 339.5 MB to 36.2 MB. It loses 3.14 points: UAR goes from 63.31 to 60.17. ([Result 1](#1-both-ways-end-with-the-same-score)) |
 
-**Partly. The parts chosen by heatmaps are worth protecting, but the usual way (score drop) works just as well.
-Both ways beat chance, because both find the most important part: block 1.**
+**Points** are UAR: the average share of correct answers over the 7 emotions. 100 is best. Mean of 5 test rounds (folds), 11,697 clips.
+**Usual way** means score drop: shrink a part and see how much the score falls.
 
-| | What we found |
+**What does this mean in practice?**
+
+* **Protecting 4 blocks helps.** It wins back 2.75 points compared with 3 bit in every block, for 2.6 MB more.
+* **It makes sense only if 44.1 MB is too large.** With 44.1 MB, 4 bit in every block is the better choice (UAR 62.46).
+  And if 86.0 MB is small enough, 8 bit keeps almost the full score (UAR 63.23).
+* **Smaller is not always faster.** The model is 1.7 to 2.1 times faster on two newer AMD processors, but 6.5 times slower on my Mac.
+
+## Contents
+
+| Click | What you find there |
 | --- | --- |
-| **Size** | The model gets about 9 times smaller: from 339.5 MB to 36.2 MB. |
-| **Score** | It loses 3.14 points: UAR goes from 63.31 to 60.17. |
-| **Does protecting help?** | Yes. It wins back 2.75 points compared with 3 bit in every block, for 2.6 MB more. |
-| **Heatmap way or usual way** | No clear winner. The difference is 0.00 points. |
-| **Better than chance** | Yes. Both ways score 1.35 points higher than 4 random blocks. |
-| **Speed** | 1.7 to 2.1 times faster on two newer AMD processors, but 6.5 times slower on my Mac. |
-
-UAR is the average share of correct answers over the 7 emotions. 100 is best. Mean of 5 test rounds (folds), 11,697 clips.
-
-**Good to know:** if 86.0 MB is small enough, 8 bit in every block is the better choice. It keeps almost the full score (UAR 63.23).
-With 44.1 MB, 4 bit in every block is the better choice (UAR 62.46).
-
-## For reviewers
-
-| Time | Read this |
-| --- | --- |
-| 1 minute | [The answer](#the-answer) and Figure 1 |
-| 5 minutes | Also [Results](#results) and [Limits](#limits) |
-| 15 minutes | Also [Does it fit the task?](#does-it-fit-the-task) and the code in [code/](code/) |
-
-Your feedback on these questions helps me most:
-
-1. Is the answer clear, and do the numbers support it?
-2. Is the comparison between the two ways fair?
-3. Which limit is the most serious one, and is one missing?
-4. What did you not understand?
-
-Please [open an issue](https://github.com/Srimonchaari/Attribution-Guided-Mixed-Precision-Quantization-for-Dynamic-Facial-Expression-Recognition/issues/new), one for each point.
-
-<details>
-<summary><b>Check the numbers yourself, without the data</b></summary>
-
-You need no graphics card. The tests compare this page and the charts with the files in `results/`:
-
-```bash
-git clone https://github.com/Srimonchaari/Attribution-Guided-Mixed-Precision-Quantization-for-Dynamic-Facial-Expression-Recognition.git thesis
-cd thesis
-python3 -m venv .venv && source .venv/bin/activate
-pip install torch==2.16.0 pytest==9.2.0 einops==0.8.2 numpy==2.5.5 pillow==13.0.0 matplotlib==3.11.2
-pytest code
-```
-
-This needs Python 3.14, the version we test with. Some tests are skipped, because the thesis text is not in this repository.
-
-</details>
+| [How it works](#how-it-works) | The method in 3 steps and one picture |
+| [Results](#results) | [1. Same score](#1-both-ways-end-with-the-same-score) · [2. Block 1](#2-block-1-matters-most) · [3. How many blocks](#3-protecting-block-1-alone-brings-back-half-of-the-lost-score) · [4. Better than chance](#4-choosing-is-better-than-chance-because-of-block-1) · [5. Speed](#5-smaller-does-not-always-mean-faster) · [6. Heatmap check](#6-the-heatmaps-show-places-the-model-uses) |
+| [Questions people asked](#questions-people-asked) | Short answers, for example: does the mouth get more bits? |
+| [The model](#the-model) | The model, the data and the heatmap we use |
+| [Limits](#limits) | What we did not test |
+| [Papers](#papers) | The papers we read and what we took from each |
+| [Does it fit the task?](#does-it-fit-the-task) | Every point of the task sheet and its result |
+| [For reviewers](#for-reviewers) | 4 questions for you, and how to check the numbers |
+| [More detail](#more-detail) | Words, fold 1, run it yourself, folders |
 
 ## How it works
+
+Three words you need:
+
+* **Block:** the model has 16 blocks. The video goes through them one after the other.
+* **Bits:** the space for each number in the model. The original has 32 bit. Fewer bits make the model smaller, but less exact.
+* **Heatmap:** it shows where in the video the model looks.
+
+The method has three steps:
 
 1. **Test.** Shrink one block of the model at a time. See how much the heatmap changes and how much the score drops.
 2. **Choose.** The 4 blocks with the largest change get 4 bit. The other 12 blocks get 3 bit. ([Why 4?](#why-4-blocks))
@@ -81,55 +62,6 @@ This needs Python 3.14, the version we test with. Some tests are skipped, becaus
 ![Method in three panels: test every block alone, give the 4 most sensitive blocks more bits, compare on unseen clips](thesis/method_picture.svg)
 
 **Figure 1. The method.** Blue is the heatmap way, orange is the usual way (score drop). T1 to T7 are the points of the task sheet.
-
-## Questions people asked
-
-<details>
-<summary><b>Do the mouth and the eyes get more bits than the hair?</b></summary>
-
-No. The bits belong to a block, not to a place in the face. Every block works on the whole face.
-The heatmap only tells us which block matters: if we shrink a block and the model looks somewhere else, this block is important.
-
-</details>
-
-<details>
-<summary><b>How does a heatmap become one number?</b></summary>
-
-The video is cut into 800 small pieces, and the heatmap gives each piece a value: how much did it help the answer?
-We compare the 800 values before and after we shrink a block. Heatmap change = 1 minus the correlation.
-0 means the model looks at the same places. Near 1 means it looks somewhere else.
-
-</details>
-
-<details>
-<summary><b>How is the heatmap made? Does it need training?</b></summary>
-
-No training. We use Grad CAM, a known method. It uses the gradient: if a piece changes a little, how much does the score of the emotion change?
-The heatmap covers all 16 frames, not only one. We also checked it by hiding parts of the face ([result 6](#6-the-heatmaps-show-places-the-model-uses)).
-
-</details>
-
-<details>
-<summary><b>Why do you test with 2 bit, if the final model has 3 and 4 bit?</b></summary>
-
-2 bit is a stress test, like a crash test for a car. The damage is large, so we see clearly which block is weak.
-In the final model block 1 has 4 bit. Block 1 alone at 4 bit changes the heatmap by only 0.06 and costs 0.6 points (fold 1, validation clips).
-
-</details>
-
-<details>
-<summary><b>Why a mix of 3 and 4 bit?</b></summary>
-
-4 bit in every block costs little, 3 bit in every block costs a lot. So this is the range where it matters which blocks we protect.
-
-</details>
-
-<details>
-<summary><b>Why not remove the unimportant blocks?</b></summary>
-
-That is another method, called pruning. The task is quantization, so every block stays and only gets fewer bits.
-
-</details>
 
 ## Results
 
@@ -286,6 +218,55 @@ confidence by 22 points, hiding random places by 7. So the marked places matter 
 The heatmaps also react when we shrink all blocks (350 validation clips, fold 1).
 The mean change is 0.00 at 8 bit, 0.11 at 4 bit and 0.45 at 3 bit.
 
+## Questions people asked
+
+<details>
+<summary><b>Do the mouth and the eyes get more bits than the hair?</b></summary>
+
+No. The bits belong to a block, not to a place in the face. Every block works on the whole face.
+The heatmap only tells us which block matters: if we shrink a block and the model looks somewhere else, this block is important.
+
+</details>
+
+<details>
+<summary><b>How does a heatmap become one number?</b></summary>
+
+The video is cut into 800 small pieces, and the heatmap gives each piece a value: how much did it help the answer?
+We compare the 800 values before and after we shrink a block. Heatmap change = 1 minus the correlation.
+0 means the model looks at the same places. Near 1 means it looks somewhere else.
+
+</details>
+
+<details>
+<summary><b>How is the heatmap made? Does it need training?</b></summary>
+
+No training. We use Grad CAM, a known method. It uses the gradient: if a piece changes a little, how much does the score of the emotion change?
+The heatmap covers all 16 frames, not only one. We also checked it by hiding parts of the face ([result 6](#6-the-heatmaps-show-places-the-model-uses)).
+
+</details>
+
+<details>
+<summary><b>Why do you test with 2 bit, if the final model has 3 and 4 bit?</b></summary>
+
+2 bit is a stress test, like a crash test for a car. The damage is large, so we see clearly which block is weak.
+In the final model block 1 has 4 bit. Block 1 alone at 4 bit changes the heatmap by only 0.06 and costs 0.6 points (fold 1, validation clips).
+
+</details>
+
+<details>
+<summary><b>Why a mix of 3 and 4 bit?</b></summary>
+
+4 bit in every block costs little, 3 bit in every block costs a lot. So this is the range where it matters which blocks we protect.
+
+</details>
+
+<details>
+<summary><b>Why not remove the unimportant blocks?</b></summary>
+
+That is another method, called pruning. The task is quantization, so every block stays and only gets fewer bits.
+
+</details>
+
 ## The model
 
 ![The model MAE DFER from face video to 7 emotion scores, and the four steps inside one block](thesis/model_picture.svg)
@@ -310,23 +291,6 @@ Clip: [Smiling](https://commons.wikimedia.org/wiki/File:20140529_-_Smiling.webm)
 
 </details>
 
-## Related work
-
-Other papers use heatmaps or similar maps to choose the bits. We test this on a video model for emotions.
-
-<details>
-<summary><b>Three papers and how our work is different</b></summary>
-
-| Paper | What it does | How our work is different |
-| --- | --- | --- |
-| [HAWQ](https://arxiv.org/abs/1905.03696), 2019 | Chooses the bits by a mathematical sensitivity (Hessian) | We use the score drop as sensitivity, which is simpler |
-| [GMPQ](https://arxiv.org/abs/2108.02720), 2021 | Searches for the bits so that the attribution of the small model stays like the original | We measure the heatmap change of one block at a time, without a search |
-| [Mix-QViT](https://arxiv.org/abs/2501.06357), 2025 | Chooses the bits by layer importance (LRP) and sensitivity together | We keep the two apart, to compare them |
-
-The heatmap method is [Grad-CAM](https://arxiv.org/abs/1610.02391).
-
-</details>
-
 ## Limits
 
 * 4 bit in every block scores 2.29 points higher than the heatmap way, but it needs 44.1 MB, not 36.2 MB.
@@ -337,7 +301,56 @@ The heatmap method is [Grad-CAM](https://arxiv.org/abs/1610.02391).
 * The usual way is the score drop. We did not compare with HAWQ.
 * We tested one model and one dataset, and no Intel processor.
 
+## Papers
+
+Other papers use heatmaps or similar maps to choose the bits. We test this on a video model for emotions.
+
+| Title | Year | What we took from it |
+| --- | --- | --- |
+| [MAE-DFER: Efficient Masked Autoencoder for Self-supervised Dynamic Facial Expression Recognition](https://arxiv.org/abs/2307.02227) | 2023 | The model, its weights and the scores we compare our run with |
+| [DFEW: A Large-Scale Database for Recognizing Dynamic Facial Expressions in the Wild](https://arxiv.org/abs/2008.05924) | 2020 | The videos, the 5 folds and the scores WAR and UAR |
+| [Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization](https://arxiv.org/abs/1610.02391) | 2017 | How we make the heatmap |
+| [HAWQ: Hessian AWare Quantization of Neural Networks with Mixed-Precision](https://arxiv.org/abs/1905.03696) | 2019 | The basic idea: sensitive parts get more bits |
+| [HAWQ-V2: Hessian Aware trace-Weighted Quantization of Neural Networks](https://arxiv.org/abs/1911.03852) | 2020 | Keep the first and the last layer at 8 bit |
+| [PTQ4ViT: Post-Training Quantization for Vision Transformers with Twin Uniform Quantization](https://arxiv.org/abs/2111.12293) | 2022 | Shrink a finished Transformer without new training |
+| [Quantization Effects on Neural Networks Perception](https://arxiv.org/abs/2403.09939) | 2024 | Shrinking changes the heatmap, and correlation can measure the change |
+| [Generalizable Mixed-Precision Quantization via Attribution Rank Preservation](https://arxiv.org/abs/2108.02720) (GMPQ) | 2021 | Heatmaps can help to choose the bits |
+| [Mix-QViT: Mixed-Precision Vision Transformer Quantization Driven by Layer Importance and Quantization Sensitivity](https://arxiv.org/abs/2501.06357) | 2025 | Low bits such as 2, 3 and 4 make sense to test in a Transformer |
+
+<details>
+<summary><b>Papers we also read</b></summary>
+
+| Title | Year | What we learned |
+| --- | --- | --- |
+| [Dynamic Network Quantization for Efficient Video Inference](https://arxiv.org/abs/2108.10394) (VideoIQ) | 2021 | Shrinking a video model evenly to 2 bit costs accuracy |
+| [Transformer Interpretability Beyond Attention Visualization](https://arxiv.org/abs/2012.09838) | 2021 | Another heatmap method, made for Transformers. We did not use it |
+| [Prompting Visual-Language Models for Dynamic Facial Expression Recognition](https://arxiv.org/abs/2308.13382) (DFER-CLIP) | 2023 | Another emotion model for video. We chose MAE-DFER |
+| Contemporary Advances in Neural Network Quantization: A Survey (Li et al., IJCNN) | 2024 | Without new training, 8 bit works well and fewer bits can cost a lot |
+| A Pruning-then-Quantization Model Compression Framework for Facial Emotion Recognition (Sun et al.) | 2023 | Another way to make an emotion model smaller |
+| [Mix-QVLA: Task-Evidence-Aware Mixed-Precision Quantization of Vision-Language-Action Models](https://arxiv.org/abs/2606.19565) | 2026 | A similar idea for robot models: the change of such maps can guide the bits |
+| [MixFrag: Fragility-Guided Mixed-Precision Post-Training Quantization for Vision Transformers](https://arxiv.org/abs/2607.28589) | 2026 | Read after our tests, in parts. It also shrinks one part at a time and compares with random |
+
+</details>
+
+<details>
+<summary><b>How our work is different from the closest papers</b></summary>
+
+| Paper | What it does | How our work is different |
+| --- | --- | --- |
+| HAWQ, 2019 | Chooses the bits by a mathematical sensitivity (Hessian) | We use the score drop as sensitivity, which is simpler |
+| GMPQ, 2021 | Searches for the bits so that the attribution of the small model stays like the original | We measure the heatmap change of one block at a time, without a search |
+| Mix-QViT, 2025 | Chooses the bits by layer importance (LRP) and sensitivity together | We keep the two apart, to compare them |
+| Mix-QVLA, 2026 | Uses the change of similar maps, for robot models | We use a video model for emotions |
+
+</details>
+
 ## Does it fit the task?
+
+The research question from the task sheet:
+
+> Can quantization-induced attribution changes guide the selection of higher-precision
+> model components to improve the accuracy–efficiency trade-off in Dynamic Facial
+> Expression Recognition?
 
 Yes, every point of the task sheet (T1 to T7) has a result. The writing is still open.
 The task sheet does not name the model, the dataset, the numbers of bits or how to measure sensitivity. These choices are ours. They are proposed and not yet confirmed.
@@ -356,6 +369,36 @@ The task sheet does not name the model, the dataset, the numbers of bits or how 
 | all | T7 | Choose the parts without test data | 350 validation clips in each fold | Done |
 
 **Extra:** the test with random blocks ([result 4](#4-choosing-is-better-than-chance-because-of-block-1)) is not in the task sheet. It checks if choosing helps at all.
+
+</details>
+
+## For reviewers
+
+Short on time? [The answer in 30 seconds](#the-answer-in-30-seconds) and Figure 1 are enough.
+
+Your feedback on these questions helps me most:
+
+1. Is the answer clear, and do the numbers support it?
+2. Is the comparison between the two ways fair?
+3. Which limit is the most serious one, and is one missing?
+4. What did you not understand?
+
+Please [open an issue](https://github.com/Srimonchaari/Attribution-Guided-Mixed-Precision-Quantization-for-Dynamic-Facial-Expression-Recognition/issues/new), one for each point.
+
+<details>
+<summary><b>Check the numbers yourself, without the data</b></summary>
+
+You need no graphics card. The tests compare this page and the charts with the files in `results/`:
+
+```bash
+git clone https://github.com/Srimonchaari/Attribution-Guided-Mixed-Precision-Quantization-for-Dynamic-Facial-Expression-Recognition.git thesis
+cd thesis
+python3 -m venv .venv && source .venv/bin/activate
+pip install torch==2.16.0 pytest==9.2.0 einops==0.8.2 numpy==2.5.5 pillow==13.0.0 matplotlib==3.11.2
+pytest code
+```
+
+This needs Python 3.14, the version we test with. Some tests are skipped, because the thesis text is not in this repository.
 
 </details>
 
