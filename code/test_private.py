@@ -6,7 +6,14 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FOLDERS = ("data/", "models/", "notes/", "archive/private/", "results/heatmaps/")
+FOLDERS = (
+    "data/",
+    "models/",
+    "notes/",
+    "archive/",
+    "thesis/slide_style/",
+    "results/heatmaps/",
+)
 KINDS = set(
     [
         ".jpg",

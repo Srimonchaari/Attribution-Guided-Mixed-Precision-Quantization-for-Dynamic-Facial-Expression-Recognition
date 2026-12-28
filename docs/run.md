@@ -62,5 +62,4 @@ docs/      results, questions, papers and the task sheet
 thesis/    figures and charts
 data/      the dataset (not in git)
 models/    the model (not in git)
-archive/   old work
 ```
