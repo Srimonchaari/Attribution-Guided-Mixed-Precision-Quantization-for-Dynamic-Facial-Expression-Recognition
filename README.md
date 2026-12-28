@@ -21,8 +21,8 @@ Can this tell us which parts to protect?
 
 ## The answer
 
-**Partly. Protecting the parts that the heatmaps choose helps, but the usual way helps just as much.
-Both ways beat a random choice, because both find the most important part: block 1.**
+**Partly. The parts chosen by heatmaps are worth protecting, but the usual way (score drop) works just as well.
+Both ways beat chance, because both find the most important part: block 1.**
 
 | | What we found |
 | --- | --- |
@@ -33,12 +33,10 @@ Both ways beat a random choice, because both find the most important part: block
 | **Better than chance** | Yes. Both ways score 1.35 points higher than 4 random blocks. |
 | **Speed** | 1.7 to 2.1 times faster on two newer AMD processors, but 6.5 times slower on my Mac. |
 
-The usual way chooses the parts by how much the score drops when a part is shrunk.
-The scores are the mean of five test rounds (folds) with 11,697 test clips.
-UAR is the average share of correct answers over the 7 emotions, so rare emotions count too. 100 is best.
+UAR is the average share of correct answers over the 7 emotions. 100 is best. Mean of 5 test rounds (folds), 11,697 clips.
 
 **Good to know:** if 86.0 MB is small enough, 8 bit in every block is the better choice. It keeps almost the full score (UAR 63.23).
-With 44.1 MB, 4 bit in every block is the better choice (UAR 62.46). In our tests, mixed precision only helps below that size.
+With 44.1 MB, 4 bit in every block is the better choice (UAR 62.46).
 
 ## For reviewers
 
@@ -143,7 +141,7 @@ The mean of the five folds is 0.69 (0.48 to 0.87). At 3 and 4 bit we only tested
 
 ### 4. Choosing is better than chance, because of block 1
 
-We also protected 4 random blocks: 10 random sets in each fold, 50 sets in total, all 36.2 MB.
+We also protected 4 random blocks: 50 random sets, 10 in each fold, all 36.2 MB.
 
 ![Points won by our way, the usual way and random blocks, with and without block 1](thesis/graph_random_blocks.svg)
 
@@ -152,11 +150,16 @@ We also protected 4 random blocks: 10 random sets in each fold, 50 sets in total
 | All random sets | +1.35 | 0.76 to 1.97 | Better than chance |
 | Only random sets with block 1 | +0.06 | -0.47 to 0.63 | No clear difference |
 
-So finding block 1 is what helps. We see no clear gain from how the other three blocks are chosen.
 The score drop way gives the same picture (+1.35 and +0.06).
-9 of the 50 random sets score as high as the heatmap way or higher. All 9 contain block 1.
+We added the second comparison after we saw the result.
 
-We fixed the first comparison before the test. We added the second one after we saw the result.
+<details>
+<summary><b>More about the random sets</b></summary>
+
+9 of the 50 random sets score as high as the heatmap way or higher. All 9 contain block 1.
+We see no clear gain from how the other three blocks are chosen.
+
+</details>
 
 ### 5. Smaller does not always mean faster
 
@@ -233,6 +236,9 @@ Clip: [Smiling](https://commons.wikimedia.org/wiki/File:20140529_-_Smiling.webm)
 
 Using heatmaps or similar maps to choose the bits is not new. We test the idea on a video model for emotions.
 
+<details>
+<summary><b>Three papers and how our work is different</b></summary>
+
 | Paper | What it does | How our work is different |
 | --- | --- | --- |
 | [HAWQ](https://arxiv.org/abs/1905.03696), 2019 | Chooses the bits by a mathematical sensitivity (Hessian) | We use the score drop as sensitivity, which is simpler |
@@ -240,6 +246,8 @@ Using heatmaps or similar maps to choose the bits is not new. We test the idea o
 | [Mix-QViT](https://arxiv.org/abs/2501.06357), 2025 | Chooses the bits by layer importance (LRP) and sensitivity together | We keep the two apart, to compare them |
 
 The heatmap method is [Grad-CAM](https://arxiv.org/abs/1610.02391).
+
+</details>
 
 ## Limits
 
@@ -253,7 +261,11 @@ The heatmap method is [Grad-CAM](https://arxiv.org/abs/1610.02391).
 
 ## Does it fit the task?
 
-T1 to T7 are the points of the task sheet of this thesis.
+Yes, every point of the task sheet (T1 to T7) has a result. The writing is still open.
+The task sheet does not name the model, the dataset, the numbers of bits or how to measure sensitivity. These choices are ours. They are proposed and not yet confirmed.
+
+<details>
+<summary><b>Every point and where to find the result</b></summary>
 
 | Step | Task sheet | What the task asks | What we did | Status |
 | --- | --- | --- | --- | --- |
@@ -265,9 +277,9 @@ T1 to T7 are the points of the task sheet of this thesis.
 | 6 | T6 | Report WAR, UAR, recall for each emotion, size and CPU time | All five ([result 1](#1-both-ways-end-with-the-same-score), [result 5](#5-smaller-does-not-always-mean-faster)) | Scores, size and CPU time done. Writing is next |
 | all | T7 | Choose the parts without test data | 350 validation clips in each fold | Done |
 
-**Our own choices:** the task sheet does not name the model, the dataset, the numbers of bits or how to measure sensitivity. These choices are proposed and not yet confirmed.
-
 **Extra:** the test with random blocks ([result 4](#4-choosing-is-better-than-chance-because-of-block-1)) is not in the task sheet. It checks if choosing helps at all.
+
+</details>
 
 ## More detail
 
