@@ -234,7 +234,7 @@ Clip: [Smiling](https://commons.wikimedia.org/wiki/File:20140529_-_Smiling.webm)
 
 ## Related work
 
-Using heatmaps or similar maps to choose the bits is not new. We test the idea on a video model for emotions.
+Other papers use heatmaps or similar maps to choose the bits. We test this on a video model for emotions.
 
 <details>
 <summary><b>Three papers and how our work is different</b></summary>
