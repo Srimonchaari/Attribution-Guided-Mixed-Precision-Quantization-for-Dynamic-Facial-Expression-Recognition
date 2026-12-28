@@ -19,11 +19,11 @@ AUTHORS = {  # their README, one number for each fold
 }
 NAMES = {
     "full": "Full model",
-    "all_8_bit": "All blocks 8 bit",
-    "all_4_bit": "All blocks 4 bit",
-    "all_3_bit": "All blocks 3 bit",
-    "heatmap_way": "4 blocks at 4 bit, chosen by heatmap change",
-    "score_drop_way": "4 blocks at 4 bit, chosen by score drop",
+    "all_8_bit": "Uniform 8 bit",
+    "all_4_bit": "Uniform 4 bit",
+    "all_3_bit": "Uniform 3 bit",
+    "heatmap_way": "Heatmap way",
+    "score_drop_way": "Score drop way",
 }
 START, END = "<!-- five folds -->\n", "<!-- end of five folds -->\n"
 PAIRS = [
@@ -85,12 +85,29 @@ def verdict(main_gap: dict) -> str:
     return f"The range does not contain 0, so the choice by {better} is better here."
 
 
+def recall_table(models: dict) -> list[str]:
+    """Write one row for each model with the recall of each emotion."""
+    lines = [
+        "| Model | " + " | ".join(name.capitalize() for name in EMOTIONS) + " |",
+        "| --- |" + " --- |" * len(EMOTIONS),
+    ]
+    for key, model in models.items():
+        cells = " | ".join(f"{model['recall'][name]:.2f}" for name in EMOTIONS)
+        lines.append(f"| {NAMES[key]} | {cells} |")
+    return lines
+
+
 def readme_part(result: dict) -> str:
     """Write the README table from the joined result."""
+    gap_now = result["uar_gaps"]["heatmap_way_minus_score_drop_way"]
+    low, high = gap_now["95_percent_range"]
     lines = [
-        "All five folds, 11,697 test clips, mean of the folds. The rules were fixed",
-        "before folds 2 to 5 were tested. In the small models the first and last",
-        "layer and the activations have 8 bit. Simulated, sizes are calculated.",
+        f"Heatmap way minus score drop way: {gap_now['mean']:.2f} UAR points",
+        f"(95 percent range {low:.2f} to {high:.2f}). {verdict(gap_now)}",
+        "",
+        "![Score and size of every model, five folds](thesis/graph_five_folds.svg)",
+        "",
+        "Mean of all five folds, 11,697 test clips:",
         "",
         "| Model | Size | WAR | UAR | UAR in folds 1 to 5 |",
         "| --- | --- | --- | --- | --- |",
@@ -110,14 +127,19 @@ def readme_part(result: dict) -> str:
         war, uar = (float(np.mean(scores[kind])) for kind in ("WAR", "UAR"))
         folds = ", ".join(f"{value:.2f}" for value in scores["UAR"])
         lines.append(f"| {name} | {size} | {war:.2f} | {uar:.2f} | {folds} |")
-    gap_now = result["uar_gaps"]["heatmap_way_minus_score_drop_way"]
-    low, high = gap_now["95_percent_range"]
     lines += [
         "",
-        f"UAR by heatmap change minus UAR by score drop: {gap_now['mean']:.2f} points",
-        f"(95 percent range {low:.2f} to {high:.2f}). {verdict(gap_now)}",
+        "The first and last layer and the activations have 8 bit in every small model.",
+        "The sizes are calculated. We fixed the rules before we tested folds 2 to 5.",
         "",
-        "![Score and size of every model, five folds](thesis/graph_five_folds.svg)",
+        "<details>",
+        "<summary><b>Recall for each emotion</b></summary>",
+        "",
+        "Correct clips of each emotion in percent, mean of the five folds.",
+        "",
+        *recall_table(result["models"]),
+        "",
+        "</details>",
         "",
     ]
     return START + "\n".join(lines) + END

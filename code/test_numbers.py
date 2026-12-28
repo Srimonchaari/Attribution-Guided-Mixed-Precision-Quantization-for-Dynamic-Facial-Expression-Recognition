@@ -15,11 +15,11 @@ from step6_graphs import read
 
 README = (ROOT / "README.md").read_text()
 NAMES = {
-    "all_8_bit": "All blocks 8 bit",
-    "all_4_bit": "All blocks 4 bit",
-    "all_3_bit": "All blocks 3 bit",
-    "heatmap_way": "4 blocks at 4 bit, chosen by heatmap change",
-    "score_drop_way": "4 blocks at 4 bit, chosen by score drop",
+    "all_8_bit": "Uniform 8 bit",
+    "all_4_bit": "Uniform 4 bit",
+    "all_3_bit": "Uniform 3 bit",
+    "heatmap_way": "Heatmap way",
+    "score_drop_way": "Score drop way",
 }
 
 
@@ -66,6 +66,58 @@ def test_five_folds() -> None:
     """The table of all folds is the one made from the joined result."""
     if (ROOT / "results/step5_all_folds.json").exists():
         assert readme_part(read("step5_all_folds")) in README
+
+
+def test_answer() -> None:
+    """The numbers in the short answer and in the limits."""
+    models = read("step5_all_folds")["models"]
+    gaps = read("step5_all_folds")["uar_gaps"]
+    full, ours = models["full"]["UAR"]["mean"], models["heatmap_way"]["UAR"]["mean"]
+    size = read("step2_first_look")["32_bit"]["size_mb"]
+    small = models["heatmap_way"]["size_mb"]
+    eight, four = models["all_8_bit"], models["all_4_bit"]
+    gap = gaps["heatmap_way_minus_score_drop_way"]["mean"]
+    lost = -gaps["heatmap_way_minus_all_4_bit"]["mean"]
+    for text in (
+        f"about {size / small:.0f} times smaller: from {size} MB to {small} MB",
+        f"loses {full - ours:.2f} points: UAR goes from {full} to {ours}",
+        f"The difference is {gap:.2f} points",
+        f"if {eight['size_mb']} MB is small enough",
+        f"almost the full score (UAR {eight['UAR']['mean']})",
+        f"scores {lost:.2f} points higher than the heatmap way",
+        f"needs {four['size_mb']} MB, not {small} MB",
+    ):
+        assert text in README
+
+
+def test_answer_speed() -> None:
+    """How much faster or slower the small model is, in the short answer."""
+
+    def ratio(name: str) -> float:
+        models = read(name)["models"]
+        full, small = models["full"], models["heatmap_way"]
+        return full["ms_per_clip_median"] / small["ms_per_clip_median"]
+
+    amd = [ratio(f"step6_cpu_openvino_github_linux_x64_{n}") for n in (2, 4)]
+    assert f"{min(amd):.1f} to {max(amd):.1f} times faster on two newer AMD" in README
+    assert f"{1 / ratio('step6_cpu_time'):.1f} times slower on my Mac" in README
+
+
+def test_block_and_heatmap_numbers() -> None:
+    """Block 1, the half that comes back, the uniform heatmaps and the example."""
+    first = read("step3_one_block_2bit")["blocks"][0]
+    change, drop = first["heatmap_change"], first["uar_drop"]
+    assert f"({change:.2f} of 1) and the UAR drops by {drop:.0f} points" in README
+    healing = read("step4_healing")
+    low, one = healing["uar"]["heatmap"][:2]
+    assert round((one - low) / (healing["full_model_uar"] - low), 2) == 0.5
+    uniform = read("step2_uniform")
+    a, b, c = (uniform[f"all_blocks_{n}_bit"]["heatmap_change"] for n in (8, 4, 3))
+    text = f"is {a:.2f} at 8 bit, {b:.2f} at 4 bit and {c:.2f} at 3 bit"
+    assert text in " ".join(README.split())
+    example = read("step6_example_clip")
+    assert f"says happy ({example['full_model']['chance']:.0f} %)" in README
+    assert f"the heatmap changes by {example['heatmap_change']}" in README
 
 
 def split_pictures(svg: str) -> tuple[str, list[bytes]]:
