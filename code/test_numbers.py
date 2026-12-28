@@ -118,6 +118,37 @@ def test_random_blocks() -> None:
     assert f"Only {count} of the {data['random_sets']} random sets contain" in README
 
 
+def test_two_orders() -> None:
+    """How well heatmap change and score drop agree on the order of the blocks."""
+    files = ["step3_one_block_2bit"]
+    files += [f"step3_one_block_2bit_fold{fold}" for fold in range(2, 6)]
+    match = [read(file)["order_match_heatmap_and_uar_drop"] for file in files]
+    mean = sum(match) / len(match)
+    text = f"is {mean:.2f} ({min(match):.2f} to {max(match):.2f})"
+    assert text in README
+    orders = read("step3_compare_orders")
+    three, four = (
+        orders[f"{bits}_bit"]["order_match_heatmap_and_wrong_answers"]["value"]
+        for bits in (3, 4)
+    )
+    assert f"the match is weaker: {three:.2f} and {four:.2f}" in README
+
+
+def test_which_size() -> None:
+    """The gain over 3 bit in every block, and the choice at 44 MB."""
+    data = read("step5_all_folds")
+    models = data["models"]
+    ours, three, four = (
+        models[key] for key in ("heatmap_way", "all_3_bit", "all_4_bit")
+    )
+    gain = round(ours["UAR"]["mean"] - three["UAR"]["mean"], 2)
+    more = ours["size_mb"] - three["size_mb"]
+    assert f"wins back {gain:.2f} points compared with 3 bit" in README
+    assert f"for {more:.1f} MB more" in README
+    text = f"With {four['size_mb']} MB, 4 bit in every block is the better choice"
+    assert f"{text} (UAR {four['UAR']['mean']})" in README
+
+
 def test_answer_speed() -> None:
     """How much faster or slower the small model is, in the short answer."""
 

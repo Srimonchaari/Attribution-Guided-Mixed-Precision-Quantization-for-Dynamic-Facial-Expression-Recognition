@@ -3,8 +3,12 @@
 ![Python 3.10+, PyTorch, Ruff, Pyright, status writing](thesis/labels.svg)
 [![Checks](https://github.com/Srimonchaari/Attribution-Guided-Mixed-Precision-Quantization-for-Dynamic-Facial-Expression-Recognition/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/Srimonchaari/Attribution-Guided-Mixed-Precision-Quantization-for-Dynamic-Facial-Expression-Recognition/actions/workflows/checks.yml)
 
-**Master's thesis.** We make a video model that reads emotions from faces smaller.
+We make a video model that reads emotions from faces smaller.
 We test if heatmaps can show which parts of the model must stay precise.
+
+**Master's thesis** by Srimonchaari Padmanabhan Babu, BTU Cottbus-Senftenberg.
+**Status, December 2026:** the main tests are done, the writing starts now.
+**You want to review it?** Go to [For reviewers](#for-reviewers).
 
 ## The question
 
@@ -17,21 +21,58 @@ Can this tell us which parts to protect?
 
 ## The answer
 
-**Heatmaps choose the parts about as well as the usual way, but not better.
+**Partly. Protecting the parts that the heatmaps choose helps, but the usual way helps just as much.
 Both ways beat a random choice, because both find the most important part: block 1.**
 
 | | What we found |
 | --- | --- |
 | **Size** | The model gets about 9 times smaller: from 339.5 MB to 36.2 MB. |
 | **Score** | It loses 3.14 points: UAR goes from 63.31 to 60.17. |
+| **Does protecting help?** | Yes. It wins back 2.75 points compared with 3 bit in every block, for 2.6 MB more. |
 | **Heatmap way or usual way** | No clear winner. The difference is 0.00 points. |
 | **Better than chance** | Yes. Both ways score 1.35 points higher than 4 random blocks. |
 | **Speed** | 1.7 to 2.1 times faster on two newer AMD processors, but 6.5 times slower on my Mac. |
 
-The scores are the mean of five folds with 11,697 test clips.
+The usual way chooses the parts by how much the score drops when a part is shrunk.
+The scores are the mean of five test rounds (folds) with 11,697 test clips.
 UAR is the average share of correct answers over the 7 emotions, so rare emotions count too. 100 is best.
 
 **Good to know:** if 86.0 MB is small enough, 8 bit in every block is the better choice. It keeps almost the full score (UAR 63.23).
+With 44.1 MB, 4 bit in every block is the better choice (UAR 62.46). In our tests, mixed precision only helps below that size.
+
+## For reviewers
+
+| Time | Read this |
+| --- | --- |
+| 1 minute | [The answer](#the-answer) and Figure 1 |
+| 5 minutes | Also [Results](#results) and [Limits](#limits) |
+| 15 minutes | Also [Does it fit the task?](#does-it-fit-the-task) and the code in [code/](code/) |
+
+Your feedback on these questions helps me most:
+
+1. Is the answer clear, and do the numbers support it?
+2. Is the comparison between the two ways fair?
+3. Which limit is the most serious one, and is one missing?
+4. What did you not understand?
+
+Please [open an issue](https://github.com/Srimonchaari/Attribution-Guided-Mixed-Precision-Quantization-for-Dynamic-Facial-Expression-Recognition/issues/new), one for each point.
+
+<details>
+<summary><b>Check the numbers yourself, without the data</b></summary>
+
+You need no graphics card. The tests compare this page and the charts with the files in `results/`:
+
+```bash
+git clone https://github.com/Srimonchaari/Attribution-Guided-Mixed-Precision-Quantization-for-Dynamic-Facial-Expression-Recognition.git thesis
+cd thesis
+python3 -m venv .venv && source .venv/bin/activate
+pip install torch==2.16.0 pytest==9.2.0 einops==0.8.2 numpy==2.5.5 pillow==13.0.0 matplotlib==3.11.2
+pytest code
+```
+
+This needs Python 3.14, the version we test with. Some tests are skipped, because the thesis text is not in this repository.
+
+</details>
 
 ## How it works
 
@@ -89,6 +130,10 @@ Correct clips of each emotion in percent, mean of the five folds.
 
 With block 1 at 2 bit the heatmap changes almost completely (0.98 of 1) and the UAR drops by 72 points.
 (Fold 1, 350 validation clips.) Both ways protect block 1 in all five folds. They only partly agree on the other three blocks.
+
+**Is a large heatmap change also a large score drop?** Mostly yes at 2 bit, the setting we use to choose.
+We put the 16 blocks in order by heatmap change and by score drop and compare the two orders (Spearman, 1 = same order, 0 = no relation).
+The mean of the five folds is 0.69 (0.48 to 0.87). At 3 and 4 bit we only tested fold 1. There the match is weaker: 0.20 and 0.45.
 
 ![Heatmap change and lost score points for each of the 16 blocks](thesis/graph_two_tests.svg)
 
@@ -184,29 +229,45 @@ Clip: [Smiling](https://commons.wikimedia.org/wiki/File:20140529_-_Smiling.webm)
 
 </details>
 
+## Related work
+
+Using heatmaps or similar maps to choose the bits is not new. We test the idea on a video model for emotions.
+
+| Paper | What it does | How our work is different |
+| --- | --- | --- |
+| [HAWQ](https://arxiv.org/abs/1905.03696), 2019 | Chooses the bits by a mathematical sensitivity (Hessian) | We use the score drop as sensitivity, which is simpler |
+| [GMPQ](https://arxiv.org/abs/2108.02720), 2021 | Searches for the bits so that the attribution of the small model stays like the original | We measure the heatmap change of one block at a time, without a search |
+| [Mix-QViT](https://arxiv.org/abs/2501.06357), 2025 | Chooses the bits by layer importance (LRP) and sensitivity together | We keep the two apart, to compare them |
+
+The heatmap method is [Grad-CAM](https://arxiv.org/abs/1610.02391).
+
 ## Limits
 
 * 4 bit in every block scores 2.29 points higher than the heatmap way, but it needs 44.1 MB, not 36.2 MB.
 * The scores come from simulated shrinking: the numbers are rounded, but still stored with 32 bit.
 * The published model has already seen our validation clips in its training. The test clips are new to it.
 * The random test came after we knew the scores of the two ways. Only 17 of the 50 random sets contain block 1.
+* The heatmap is read after block 15. So block 16 can change it only through the gradients, and the heatmap way may rate block 16 too low.
+* The usual way is the score drop. We did not compare with HAWQ.
 * We tested one model and one dataset, and no Intel processor.
 
-## Where we are
+## Does it fit the task?
 
-| Step | What we do | Task sheet | Status |
-| --- | --- | --- | --- |
-| 0 | Get the data | | Done |
-| 1 | Run the full model, score and heatmaps | T1, T2 | Done. Scores: 5 folds, heatmap check: fold 1 |
-| 2 | Shrink everything the same way, compare scores and heatmaps | T2 | Done. Scores: 5 folds, heatmaps: fold 1 |
-| 3 | Shrink selected blocks one at a time, compare heatmap change with sensitivity | T3 | Done for 5 folds |
-| 4 | Keep the important blocks precise | T4 | Done for 5 folds |
-| 5 | Compare the three small models at comparable budgets | T5 | Done for 5 folds. Extra check with random blocks done |
-| 6 | Report scores, size and CPU latency, then write | T6 | Scores, size and CPU time done. Writing is next |
+T1 to T7 are the points of the task sheet of this thesis.
 
-T7 (choose without test data) holds for steps 3 and 4. The three small models in step 5 are uniform 3 bit, the heatmap way and the score drop way.
+| Step | Task sheet | What the task asks | What we did | Status |
+| --- | --- | --- | --- | --- |
+| 1 | T1 | Use an established model | MAE DFER, unchanged. Our score is close to the authors' ([result 1](#1-both-ways-end-with-the-same-score)) | Done. Scores: 5 folds, heatmap check: fold 1 |
+| 2 | T2 | Compare the full model with a uniformly shrunk one, score and heatmaps | 8, 4 and 3 bit ([result 1](#1-both-ways-end-with-the-same-score), [result 6](#6-the-heatmaps-show-places-the-model-uses)) | Done. Scores: 5 folds, heatmaps: fold 1 |
+| 3 | T3 | Shrink parts one at a time, compare heatmap change with sensitivity | All 16 blocks ([result 2](#2-block-1-matters-most)) | Done for 5 folds |
+| 4 | T4 | Keep selected parts more precise | 4 blocks at 4 bit, 12 at 3 bit | Done for 5 folds |
+| 5 | T5 | Compare with uniform and sensitivity guided at comparable budgets | 36.2 MB for both ways, 33.6 MB for uniform 3 bit ([result 1](#1-both-ways-end-with-the-same-score)) | Done for 5 folds. Extra check with random blocks done |
+| 6 | T6 | Report WAR, UAR, recall for each emotion, size and CPU time | All five ([result 1](#1-both-ways-end-with-the-same-score), [result 5](#5-smaller-does-not-always-mean-faster)) | Scores, size and CPU time done. Writing is next |
+| all | T7 | Choose the parts without test data | 350 validation clips in each fold | Done |
 
-The task sheet does not name the model, the dataset, the numbers of bits or how to measure sensitivity. These are our choices and still proposed.
+**Our own choices:** the task sheet does not name the model, the dataset, the numbers of bits or how to measure sensitivity. These choices are proposed and not yet confirmed.
+
+**Extra:** the test with random blocks ([result 4](#4-choosing-is-better-than-chance-because-of-block-1)) is not in the task sheet. It checks if choosing helps at all.
 
 ## More detail
 
@@ -315,3 +376,8 @@ archive/   old work
 ```
 
 </details>
+
+## Licence
+
+The code has no licence yet. You may read and review it, but please ask before you use it in your own work.
+The [DFEW](https://dfew-dataset.github.io/) data and the [MAE DFER](https://github.com/sunlicai/MAE-DFER) model belong to their authors and have their own rules.
