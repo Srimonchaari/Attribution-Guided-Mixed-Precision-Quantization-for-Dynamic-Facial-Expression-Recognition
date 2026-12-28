@@ -117,7 +117,7 @@ def readme_part(result: dict) -> str:
         f"UAR by heatmap change minus UAR by score drop: {gap_now['mean']:.2f} points",
         f"(95 percent range {low:.2f} to {high:.2f}). {verdict(gap_now)}",
         "",
-        "![UAR of every model in all five folds](thesis/graph_five_folds.svg)",
+        "![Score and size of every model, five folds](thesis/graph_five_folds.svg)",
         "",
     ]
     return START + "\n".join(lines) + END

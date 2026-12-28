@@ -42,7 +42,7 @@ layer and the activations have 8 bit. Simulated, sizes are calculated.
 UAR by heatmap change minus UAR by score drop: 0.00 points
 (95 percent range -0.45 to 0.47). The range contains 0, so there is no clear winner.
 
-![UAR of every model in all five folds](thesis/graph_five_folds.svg)
+![Score and size of every model, five folds](thesis/graph_five_folds.svg)
 <!-- end of five folds -->
 
 The recall for each emotion is in [results/step5_all_folds.json](results/step5_all_folds.json).
@@ -70,14 +70,16 @@ activations have 8 bit. The shrinking is simulated and the sizes are calculated.
 
 In fold 1 alone the choice by score drop is slightly better. Over all five folds this is gone.
 
-![Size and UAR of the small models on the test clips](thesis/graph_size_and_score.svg)
-
 </details>
 
 Heatmap check on 100 training clips: hiding the red places lowers the model's confidence by
 22 points, hiding random places by 7. So the heatmap marks places the model uses.
 
-CPU time and size of really shrunk models (Apple M5, one thread, one clip, median of 12 rounds):
+**Is the small model faster?** It depends on the computer.
+
+![Seconds for one video clip on six computers, full model and our model](thesis/graph_cpu_time.svg)
+
+All models on my Mac: CPU time and size of really shrunk models (Apple M5, one thread, one clip, median of 12 rounds):
 
 | Model | Real size | CPU time |
 | --- | --- | --- |
@@ -108,13 +110,14 @@ mixed models are about 1.7 to 2.1 times faster than the full model. On the older
 So the speed depends on the processor and the tool. These runs use random weights and a random clip, so no DFEW data
 leaves my computer. No Intel processor was tested yet.
 
-![CPU time of all models on six computers](thesis/graph_cpu_time.svg)
+**How did we find the important blocks?** We press one block at a time and look what breaks.
+Pressing block 1 breaks the model. Both tests also protect block 14. The other two choices differ.
 
-How the rule for choosing blocks was found, on fold 1 with validation clips only:
+![Heatmap change and lost score points for each of the 16 blocks](thesis/graph_two_tests.svg)
 
-![Heatmap change and UAR drop for each block at 2 bit](thesis/graph_heatmap_and_score.svg)
+**How much does protecting help?** Half of the lost score comes back with block 1 alone.
 
-![UAR after each block upgraded from 3 to 4 bit](thesis/graph_healing.svg)
+![Score when 0, 1, 4 or 16 blocks are protected](thesis/graph_healing.svg)
 
 The graphs are drawn from the files in results/ by code/step6_graphs.py. No values are estimated by hand.
 
