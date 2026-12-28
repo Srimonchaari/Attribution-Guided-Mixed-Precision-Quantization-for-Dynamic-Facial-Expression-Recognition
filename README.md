@@ -16,7 +16,9 @@ Blue is the heatmap way, orange is the usual way. UAR is the mean recall of the 
 **Figure 2. The model.** (a) A face video is cut into tokens, goes through 16 blocks and ends in 7 scores. The heatmap is read after block 15.
 (b) The four steps inside every block. The cube, the regions and the summary tokens follow MAE DFER (Sun et al., 2023). Skip connections and normalization are left out.
 
-The faces and heatmaps in both figures are drawn examples, because the DFEW videos may not be published.
+The frames and heatmaps in both figures are real. The clip is not from DFEW, because DFEW videos may not be published, and it is not used for any score.
+The full model says happy (85 %). With only block 1 at 2 bit it says disgust, and the heatmap changes by 0.96. This is one example, not a test result.
+Clip: [Smiling](https://commons.wikimedia.org/wiki/File:20140529_-_Smiling.webm) by Clément Bucco-Lechat, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), cut to the face, heatmap added. Figures 1 and 2 have the same licence.
 
 ## Where we are
 

@@ -2,12 +2,13 @@
 
 Rules from Marshall et al. 2025 (PLOS ONE, doi 10.1371/journal.pone.0318800): one
 kind of arrow, input and output shown, one example all through, colour only with a
-meaning. The faces and heatmaps are drawn, because DFEW faces may not be published.
+meaning. The frames and heatmaps are real, from one free clip that is not in DFEW.
 """
 
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import Circle, Ellipse, FancyBboxPatch, Polygon, Rectangle
+from matplotlib.patches import FancyBboxPatch, Polygon, Rectangle
+from PIL import Image
 
 from step1_baseline import ROOT
 from step6_graphs import BLUE, INK, ORANGE, SOFT, read, save
@@ -60,42 +61,29 @@ def arrow(axis, *points):
     axis.annotate("", end, start, arrowprops=style)
 
 
-def face(axis, x, y, size, smile, heat=None, layer=2):
-    """Draw one video frame with a simple face, and a heatmap if heat is given."""
-    middle, s = x + size / 2, size / 10
-    look = {"ec": INK, "lw": 0.9, "zorder": layer}
-    axis.add_patch(Rectangle((x, y), size, size, fc="white", **look))
-    head = Ellipse((middle, y + 5 * s), 6.2 * s, 8 * s, fc=PALE, **look)
-    axis.add_patch(head)
-    for side in (-1, 1):
-        eye = (middle + side * 1.4 * s, y + 5.7 * s)
-        axis.add_patch(Circle(eye, 0.33 * s, fc=INK, zorder=layer))
-        brow = np.array([0.8, 2.0]) * side * s + middle
-        axis.plot(brow, [y + 6.8 * s] * 2, color=INK, lw=0.9, zorder=layer)
-    line = np.linspace(-1, 1, 15)
-    mouth = y + 3.1 * s + smile * s * (line**2 - 0.5)
-    axis.plot(middle + 1.5 * s * line, mouth, color=INK, lw=1.1, zorder=layer)
+def photo(axis, x, y, size, number, heat=None, layer=2):
+    """Show one real frame. With a heatmap the frame is grey and the heat is blue."""
+    strip = Image.open(ROOT / "thesis/example_frames.png")
+    side = strip.height
+    frame = strip.crop((number * side, 0, (number + 1) * side, side))
+    pixels = np.array(frame)
     if heat:
-        heatmap(axis, x, y, s, heat)
-
-
-def heatmap(axis, x, y, s, spots):
-    """Lay 10 x 10 blue squares over a face. Each spot is (column, row, width)."""
-    for row in range(10):
-        for column in range(10):
-            power = max(
-                np.exp(-((column - a) ** 2 + (row - b) ** 2) / w) for a, b, w in spots
-            )
-            if power > 0.08:
-                spot = Rectangle((x + column * s, y + row * s), s, s, lw=0)
-                spot.set(zorder=3, fc=BLUE, alpha=round(0.75 * float(power), 3))
-                axis.add_patch(spot)
+        small = Image.fromarray((np.array(heat) * 255).astype("uint8"))
+        warm = np.array(small.resize((side, side), Image.Resampling.BICUBIC)) / 255
+        warm = 0.9 * warm[..., None]
+        grey = 130 + 0.5 * np.array(frame.convert("L").convert("RGB"))  # pale
+        blue = np.array([37, 125, 224])  # the colour BLUE
+        pixels = (grey * (1 - warm) + blue * warm).astype("uint8")
+    place = (x, x + size, y, y + size)
+    axis.imshow(pixels, extent=place, aspect="auto", interpolation="none", zorder=layer)
+    edge = Rectangle((x, y), size, size, fc="none", ec=INK, lw=0.9, zorder=layer)
+    axis.add_patch(edge)
 
 
 def video(axis, x, y, size=8):
-    """Draw a pile of frames. The front one is the last one, the face is happy."""
-    for step, smile in enumerate((0, 0.5, 1.1)):
-        face(axis, x + step * 1.7, y + (2 - step) * 1.7, size, smile, layer=2 + step)
+    """Show three real frames as a pile. The front one is the last one."""
+    for step in range(3):
+        photo(axis, x + step * 1.7, y + (2 - step) * 1.7, size, step, layer=2 + step)
 
 
 def small_model(axis, x, y, shrunk=None):
@@ -117,7 +105,7 @@ def test_blocks(axis) -> None:
     words(axis, 9.7, 52.6, "Face video")
     for y, name, block in (
         (71, "Full model, 32 bit", None),
-        (53, "Block k at 2 bit", 5),
+        (53, "Block k at 2 bit", 0),
     ):
         arrow(axis, (15.6, 62), (19, 62), (19, y), (23.7, y))
         small_model(axis, 24, y, block)
@@ -131,9 +119,10 @@ def test_blocks(axis) -> None:
             (77.5, turn),
             (77.5, y + (2.6 if turn > y else -2.6)),
         )
-    words(axis, 35.8, 47.8, "Repeat for k = 1 to 16", colour=SOFT)
-    face(axis, 53.5, 66.8, 8.4, 1.1, [(4.5, 2.6, 5)])
-    face(axis, 53.5, 48.8, 8.4, 1.1, [(2.2, 6.5, 5), (7.5, 1.5, 3)])
+    words(axis, 35.8, 47.8, "Repeat for k = 1 to 16, shown: k = 1", colour=SOFT)
+    example = read("step6_example_clip")
+    photo(axis, 53.5, 66.8, 8.4, 2, example["full_model"]["heatmap"])
+    photo(axis, 53.5, 48.8, 8.4, 2, example["block_shrunk"]["heatmap"])
     words(axis, 63, 71, "Heatmap", ha="left")
     words(axis, 63, 53, "Heatmap", ha="left")
     box(axis, 73, 68.4, 9, 5.2, "UAR")
@@ -266,16 +255,17 @@ def whole_model(axis) -> None:
         words(axis, x, 51.5, text, weight="bold")
     arrow(axis, (71.3, 49), (71.3, 53.4))
     words(axis, 71.3, 54.6, "Heatmap", weight="bold")
+    chance = read("step6_example_clip")["full_model"]["chance"]
     under = {
         7.7: "16 frames\n160 × 160",
         21.5: "Cuts the video\ninto pieces",
         37.9: "8 × 10 × 10 tokens\nin 8 regions",
         54: "8 × 101 tokens\n512 numbers each",
         78: "Mean of the\nsummary\ntokens",
-        86.3: "7 scores",
     }
     for x, text in under.items():
         words(axis, x, 37.4, text, 8.5, SOFT)
+    words(axis, 83.4, 36.6, f"Happy:\n{chance:.0f} %", 8.5, SOFT, ha="left")
 
 
 def squares(axis, x, y, dark=False, size=1.3) -> None:

@@ -1,5 +1,6 @@
 """Check 5: is there any private file in the public repo? Needs only pytest."""
 
+import hashlib
 import json
 import subprocess
 from pathlib import Path
@@ -33,6 +34,10 @@ KINDS = set(
         ".xlsx",
     ]
 )
+# The only allowed face: three frames of a free clip (CC BY-SA 3.0), not from DFEW.
+FREE_FRAMES = "thesis/example_frames.png"
+FREE_HASH = "34f001cc46a2debe441623da55ce4e58db452e4d40c06ceb9d0b869cb9400b4d"
+SHOW_FREE_FRAMES = ["thesis/method_picture.svg", "thesis/model_picture.svg"]
 MOST = 20  # a longer list could hold one answer or label for each clip
 
 
@@ -60,16 +65,26 @@ def test_no_private_folder() -> None:
 
 def test_no_private_kind_of_file() -> None:
     """No pictures, videos, model files, packed files, tables or task sheet."""
-    names = tracked()
+    names = [f for f in tracked() if f != FREE_FRAMES]
     assert [f for f in names if Path(f).suffix.lower() in KINDS] == []
     assert [f for f in names if Path(f).name == "task_sheet.pdf"] == []
 
 
+def test_free_frames() -> None:
+    """The one allowed picture is still the free one."""
+    picture = (ROOT / FREE_FRAMES).read_bytes()
+    assert hashlib.sha256(picture).hexdigest() == FREE_HASH
+
+
 def test_no_picture_inside_svg() -> None:
-    """A face could also hide inside an svg."""
+    """A face could also hide inside an svg. test_graphs checks the two allowed ones."""
     drawings = [f for f in tracked() if f.endswith((".svg", ".drawio"))]
     texts = {f: (ROOT / f).read_text() for f in drawings}
-    assert [f for f, text in texts.items() if "data:image" in text] == []
+    assert [
+        f
+        for f, text in texts.items()
+        if "data:image" in text and f not in SHOW_FREE_FRAMES
+    ] == []
 
 
 def test_results_hold_no_single_clips() -> None:

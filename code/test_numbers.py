@@ -1,6 +1,11 @@
 """Check 4: are the README scores and the graphs the same as the result files?"""
 
+import base64
+import io
+import re
+
 import pytest
+from PIL import Image
 
 import step6_graphs
 import step6_method_figures
@@ -63,6 +68,19 @@ def test_five_folds() -> None:
         assert readme_part(read("step5_all_folds")) in README
 
 
+def split_pictures(svg: str) -> tuple[str, list[bytes]]:
+    """Return the svg without its pictures, and the pixels of each picture.
+
+    Two computers can pack the same pixels in a different way.
+    """
+    pattern = r"data:image/png;base64,([^\"]+)"
+    packed = re.findall(pattern, svg)
+    pictures = [Image.open(io.BytesIO(base64.b64decode(p))) for p in packed]
+    # the name of a picture is made from its packed form
+    text = re.sub(r"image[0-9a-f]{10}", "image", re.sub(pattern, "", svg))
+    return text, [picture.convert("RGBA").tobytes() for picture in pictures]
+
+
 def test_graphs(monkeypatch, tmp_path) -> None:
     """Draw every chart and method figure again and compare it with the saved one."""
 
@@ -80,7 +98,8 @@ def test_graphs(monkeypatch, tmp_path) -> None:
     saved = sorted([*thesis.glob("graph_*.svg"), *thesis.glob("*_picture.svg")])
     assert [file.name for file in drawn] == [file.name for file in saved]
     for file in drawn:
-        same = file.read_text() == (thesis / file.name).read_text()
+        saved_text = (thesis / file.name).read_text()
+        same = split_pictures(file.read_text()) == split_pictures(saved_text)
         assert same, (
             f"{file.name} is old, run step6_graphs.py and step6_method_figures.py"
         )
