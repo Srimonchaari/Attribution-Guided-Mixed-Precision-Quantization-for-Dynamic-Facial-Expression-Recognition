@@ -86,6 +86,38 @@ With block 1 at 2 bit the heatmap changes almost completely (0.98 of 1) and the 
 **Figure R3. One block at 2 bit, the other 15 normal.** Fold 1, 350 validation clips. Blue and orange: the 4 blocks each way protects.
 Heatmap change: 0 is the same picture, 1 a completely different one. Blocks 11 and 12 lose the same number of points, so the drop in confidence decides between them.
 
+**Table R4. The 4 blocks each way chooses.**
+
+| Fold | Heatmap way | Score drop way | Blocks in both |
+| --- | --- | --- | --- |
+| 1 | 1, 3, 14, 15 | 1, 12, 14, 16 | 2 |
+| 2 | 1, 3, 14, 15 | 1, 12, 14, 16 | 2 |
+| 3 | 1, 3, 14, 15 | 1, 12, 14, 16 | 2 |
+| 4 | 1, 3, 14, 15 | 1, 12, 13, 16 | 1 |
+| 5 | 1, 3, 14, 15 | 1, 12, 14, 15 | 3 |
+
+### Different blocks, but the same score. Why?
+
+Both ways choose block 1, and block 1 brings most of the gain.
+Random sets with block 1 score almost the same as our choice ([result 4](#4-choosing-is-better-than-chance-because-of-block-1)). So the other three blocks make no clear difference.
+
+### Does each way have only one solution?
+
+With the same clips, yes: each way always gives the same 4 blocks. With other clips the choice can change.
+So we drew the 350 validation clips again, 2,000 times in each fold, and let each way choose again.
+
+**Table R5. How often is the choice the same with other clips?** Mean of 5 folds.
+
+| Way | Same 4 blocks again | Same 4 blocks as the heatmap way | With block 1 |
+| --- | --- | --- | --- |
+| Heatmap way | 99.9 % | | 100.0 % |
+| Score drop way | 25.8 % | 2.3 % | 100.0 % |
+| Confidence drop only | 65.4 % | 0.0 % | 100.0 % |
+
+The heatmap way is more stable. This does not make it better: the score is the same.
+One likely reason: the score only counts right and wrong clips, and the heatmap change is a finer measure.
+We added this check after a review, when we already knew the results.
+
 ### Is a large heatmap change also a large score drop?
 
 Mostly yes at 2 bit, the setting we use to choose.
@@ -123,7 +155,7 @@ We also protected 4 random blocks: 50 random sets, 10 in each fold, all 36.2 MB.
 
 **Figure R5. Points won compared with 3 bit in every block.** Mean of 5 folds, 11,697 test clips, 50 random sets. All these models have 36.2 MB.
 
-**Table R4. Our choice against random blocks, in UAR points.**
+**Table R6. Our choice against random blocks, in UAR points.**
 
 | Heatmap way compared with | Difference in UAR | 95 percent range | What it means |
 | --- | --- | --- | --- |
@@ -147,9 +179,20 @@ The speed depends on the processor and on the software.
 **Figure R6. Time for one video clip.** One processor thread, median of 12 rounds. AMD: OpenVINO, the others: torchao.
 All computers except the M5 use random weights.
 
+### Why can a smaller model be slower?
+
+Size is the space the numbers need. Speed is how fast the processor can calculate with them. These are two different things.
+The likely reasons for our times, which we did not test directly:
+
+* **Unpacking.** The small numbers must be unpacked before the processor can use them. This costs time.
+* **Newer AMD processors** have [special commands for 8 bit numbers](https://hc2023.hotchips.org/assets/program/conference/day1/CPU1/HC_Zen4_Epyc_Final_20230825%20-%20Embargoed%20until%20Aug%2029%202023.pdf) (VNNI). The older AMD 7763 does not have them.
+* **My Mac** is already very fast with 32 bit numbers, so the small model has little to win and still pays for the unpacking.
+
+Compare the full and the small model on the same computer only, because the computers use different tools.
+
 ### All CPU times
 
-**Table R5. My Mac (Apple M5).** One thread, one clip, median of 12 rounds. The models are really shrunk here.
+**Table R7. My Mac (Apple M5).** One thread, one clip, median of 12 rounds. The models are really shrunk here.
 
 | Model | Real size | CPU time |
 | --- | --- | --- |
@@ -163,7 +206,7 @@ All computers except the M5 use random weights.
 These sizes are a little larger than in result 1, mainly because the first layer stays at 32 bit in all CPU tests.
 The tool is [torchao](https://github.com/pytorch/ao) 0.18.0, built from source for its ARM parts.
 
-**Table R6. The same test on GitHub's computers,** in ms for one clip.
+**Table R8. The same test on GitHub's computers,** in ms for one clip.
 
 | Computer | Tool | Full | Uniform 8 bit | Uniform 4 bit | Uniform 3 bit | Heatmap way | Score drop way |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -204,7 +247,7 @@ The task sheet does not name the model, the dataset, the numbers of bits or how 
 
 ### Every point and where to find the result
 
-**Table R7. The task sheet, point by point.**
+**Table R9. The task sheet, point by point.**
 
 | Step | Task sheet | What the task asks | What we did | Status |
 | --- | --- | --- | --- | --- |
@@ -220,14 +263,14 @@ The task sheet does not name the model, the dataset, the numbers of bits or how 
 
 ## Fold 1 in detail
 
-**Table R8. Full model** on the 2,341 test clips of fold 1.
+**Table R10. Full model** on the 2,341 test clips of fold 1.
 
 | | WAR | UAR |
 | --- | --- | --- |
 | Our run | 74.97 | 62.20 |
 | Authors | 74.88 | 62.59 |
 
-**Table R9. The small models** on the same clips.
+**Table R11. The small models** on the same clips.
 
 | Model | Size | WAR | UAR |
 | --- | --- | --- | --- |

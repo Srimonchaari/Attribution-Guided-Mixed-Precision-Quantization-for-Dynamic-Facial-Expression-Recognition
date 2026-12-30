@@ -14,7 +14,7 @@ This page is for everyone who wants to know if heatmaps can show which parts of 
 **Partly. Heatmaps choose as well as the usual way, but not better.** Three reasons:
 
 1. **Same score.** The difference is 0.00 points, with the same model size.
-2. **Same key part.** Both ways find block 1, the most important part. Both ways score 1.35 points higher than 4 random blocks.
+2. **Same key part.** Both ways find block 1, which brings most of the gain. This explains the same score: the other 3 blocks differ, but make [no clear difference](docs/results.md#different-blocks-but-the-same-score-why). Both ways score 1.35 points higher than 4 random blocks.
 3. **Smaller model.** The model gets about 9 times smaller: from 339.5 MB to 36.2 MB. It loses 3.14 points: UAR goes from 63.31 to 60.17.
 
 Points are UAR: the average share of correct answers over the 7 emotions. 100 is best.
@@ -36,13 +36,13 @@ The research question is in the box:
 
 <a href="docs/task_sheet.pdf"><img src="docs/task_sheet_page_1.png" width="620" alt="Page 1 of the task sheet. In the box: Can quantization-induced attribution changes guide the selection of higher-precision model components to improve the accuracy–efficiency trade-off in Dynamic Facial Expression Recognition?"></a>
 
-**In simple words:** when we shrink one part of the model, it may look at other places in the video. Can this tell us which parts need more bits?
+**In simple words:** when we give one part of the model fewer bits, other places in the video may count most for its answer. Can this change tell us which parts need more bits?
 
 ## How it works
 
 * **Block:** the model has 16 blocks. The video goes through them one after the other.
 * **Bits:** the space for each number in the model. Fewer bits make the model smaller, but less exact.
-* **Heatmap:** it shows where in the video the model looks.
+* **Heatmap:** it shows which places in the video count most for the model's answer.
 
 The method has three steps:
 
@@ -73,7 +73,7 @@ The face is from a [free clip](docs/results.md#what-we-use), not from the datase
 * **Protecting 4 blocks helps.** It wins back 2.75 points compared with 3 bit in every block, for 2.6 MB more.
 * **It makes sense only if 44.1 MB is too large.** With 44.1 MB, 4 bit in every block is the better choice (UAR 62.46).
   And if 86.0 MB is small enough, 8 bit keeps almost the full score (UAR 63.23).
-* **Smaller is not always faster.** The model is 1.7 to 2.1 times faster on two newer AMD processors, but 6.5 times slower on my Mac.
+* **Smaller does not always mean faster.** Fewer bits save memory. The speed depends on the processor: 1.7 to 2.1 times faster on two newer AMD processors, but 6.5 times slower on my Mac. [Why?](docs/results.md#why-can-a-smaller-model-be-slower)
 
 ![Score and model size when 0 to 16 blocks have 4 bit](thesis/graph_healing.svg)
 
@@ -87,9 +87,9 @@ Make Table 1 with `python code/step5_all_folds.py` and the figures with `python 
 
 ## Limits
 
-* We tested one model ([MAE DFER](https://github.com/sunlicai/MAE-DFER)) and one dataset ([DFEW](https://dfew-dataset.github.io/)).
+* We tested one model ([MAE DFER](https://github.com/sunlicai/MAE-DFER)) and one dataset ([DFEW](https://dfew-dataset.github.io/)). So the result is true for this case. We do not know yet if it is the same for other models or data.
 * The scores come from simulated shrinking: the numbers are rounded, but still stored with 32 bit.
-* The usual way is the score drop. We did not compare with HAWQ.
+* The usual way is the score drop. We did not run HAWQ, a known method that finds sensitive parts with a mathematical measure. [What is HAWQ?](docs/questions.md#what-is-hawq-and-did-you-use-it)
 * The task sheet does not name the model, the dataset, the bits or how to measure sensitivity. These are our choices, not yet confirmed.
 
 ## Papers

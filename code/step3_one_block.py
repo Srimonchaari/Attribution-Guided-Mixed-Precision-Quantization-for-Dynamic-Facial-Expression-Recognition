@@ -1,7 +1,7 @@
 """Step 3: shrink one block at a time to a few bits and measure two things.
 
 Score drop: how much the answers get worse (sensitivity).
-Heatmap change: how much the place the model looks at moves (attribution).
+Heatmap change: how much the places that count for the answer change (attribution).
 Simulated, weights only, first view of each validation clip.
 """
 

@@ -47,6 +47,7 @@ After all five folds:
 ```bash
 python code/step5_all_folds.py        # result 1
 python code/step5_random_join.py      # result 4
+python code/step5_stable_choice.py    # result 2, Table R5
 python code/step6_graphs.py           # charts
 python code/step6_method_figures.py   # Figure 1 and Figure R1
 python code/step6_task_picture.py     # picture of the task sheet

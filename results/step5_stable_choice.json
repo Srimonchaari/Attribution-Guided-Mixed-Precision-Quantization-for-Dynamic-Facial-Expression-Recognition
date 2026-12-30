@@ -1,0 +1,193 @@
+{
+  "plan": "D51",
+  "draws": 2000,
+  "seed": 0,
+  "ways": {
+    "heatmap_way": {
+      "same_blocks_again_percent": 99.9,
+      "same_as_heatmap_way_percent": 99.9,
+      "with_block_1_percent": 100.0,
+      "folds": [
+        {
+          "blocks": [
+            1,
+            3,
+            14,
+            15
+          ],
+          "same_blocks_again": 1994,
+          "same_as_heatmap_way": 1994,
+          "with_block_1": 2000
+        },
+        {
+          "blocks": [
+            1,
+            3,
+            14,
+            15
+          ],
+          "same_blocks_again": 1998,
+          "same_as_heatmap_way": 1998,
+          "with_block_1": 2000
+        },
+        {
+          "blocks": [
+            1,
+            3,
+            14,
+            15
+          ],
+          "same_blocks_again": 2000,
+          "same_as_heatmap_way": 2000,
+          "with_block_1": 2000
+        },
+        {
+          "blocks": [
+            1,
+            3,
+            14,
+            15
+          ],
+          "same_blocks_again": 2000,
+          "same_as_heatmap_way": 2000,
+          "with_block_1": 2000
+        },
+        {
+          "blocks": [
+            1,
+            3,
+            14,
+            15
+          ],
+          "same_blocks_again": 2000,
+          "same_as_heatmap_way": 2000,
+          "with_block_1": 2000
+        }
+      ]
+    },
+    "score_drop_way": {
+      "same_blocks_again_percent": 25.8,
+      "same_as_heatmap_way_percent": 2.3,
+      "with_block_1_percent": 100.0,
+      "folds": [
+        {
+          "blocks": [
+            1,
+            12,
+            14,
+            16
+          ],
+          "same_blocks_again": 467,
+          "same_as_heatmap_way": 6,
+          "with_block_1": 2000
+        },
+        {
+          "blocks": [
+            1,
+            12,
+            14,
+            16
+          ],
+          "same_blocks_again": 576,
+          "same_as_heatmap_way": 0,
+          "with_block_1": 2000
+        },
+        {
+          "blocks": [
+            1,
+            12,
+            14,
+            16
+          ],
+          "same_blocks_again": 646,
+          "same_as_heatmap_way": 46,
+          "with_block_1": 2000
+        },
+        {
+          "blocks": [
+            1,
+            12,
+            13,
+            16
+          ],
+          "same_blocks_again": 351,
+          "same_as_heatmap_way": 0,
+          "with_block_1": 2000
+        },
+        {
+          "blocks": [
+            1,
+            12,
+            14,
+            15
+          ],
+          "same_blocks_again": 543,
+          "same_as_heatmap_way": 174,
+          "with_block_1": 2000
+        }
+      ]
+    },
+    "confidence_drop_only": {
+      "same_blocks_again_percent": 65.4,
+      "same_as_heatmap_way_percent": 0.0,
+      "with_block_1_percent": 100.0,
+      "folds": [
+        {
+          "blocks": [
+            1,
+            12,
+            15,
+            16
+          ],
+          "same_blocks_again": 1116,
+          "same_as_heatmap_way": 0,
+          "with_block_1": 2000
+        },
+        {
+          "blocks": [
+            1,
+            14,
+            15,
+            16
+          ],
+          "same_blocks_again": 1087,
+          "same_as_heatmap_way": 0,
+          "with_block_1": 2000
+        },
+        {
+          "blocks": [
+            1,
+            14,
+            15,
+            16
+          ],
+          "same_blocks_again": 996,
+          "same_as_heatmap_way": 0,
+          "with_block_1": 2000
+        },
+        {
+          "blocks": [
+            1,
+            12,
+            15,
+            16
+          ],
+          "same_blocks_again": 1390,
+          "same_as_heatmap_way": 0,
+          "with_block_1": 2000
+        },
+        {
+          "blocks": [
+            1,
+            14,
+            15,
+            16
+          ],
+          "same_blocks_again": 1952,
+          "same_as_heatmap_way": 0,
+          "with_block_1": 2000
+        }
+      ]
+    }
+  }
+}

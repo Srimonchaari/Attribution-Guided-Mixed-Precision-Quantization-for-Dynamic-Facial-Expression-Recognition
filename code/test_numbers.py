@@ -160,6 +160,30 @@ def test_random_blocks() -> None:
     assert f"Only {count} of the {data['random_sets']} random sets contain" in README
 
 
+def test_stable_choice() -> None:
+    """The blocks each way chooses, and how often it chooses them again."""
+    ways = read("step5_stable_choice")["ways"]
+    models = read("step5_all_folds")["models"]
+    pairs = []
+    for way in ("heatmap_way", "score_drop_way"):
+        pairs.append([fold["blocks"] for fold in ways[way]["folds"]])
+        assert pairs[-1] == models[way]["blocks_at_4_bit"]
+    for fold, (ours, usual) in enumerate(zip(*pairs, strict=True), start=1):
+        first, second = (", ".join(map(str, blocks)) for blocks in (ours, usual))
+        both = len(set(ours) & set(usual))
+        assert f"| {fold} | {first} | {second} | {both} |" in README
+    for way, name in {
+        "heatmap_way": "Heatmap way",
+        "score_drop_way": "Score drop way",
+        "confidence_drop_only": "Confidence drop only",
+    }.items():
+        data = ways[way]
+        same = f"{data['same_as_heatmap_way_percent']} % "
+        same = "" if way == "heatmap_way" else same
+        row = f"| {name} | {data['same_blocks_again_percent']} % | {same}"
+        assert f"{row}| {data['with_block_1_percent']} % |" in README
+
+
 def test_two_orders() -> None:
     """How well heatmap change and score drop agree on the order of the blocks."""
     files = ["step3_one_block_2bit"]
